@@ -1,0 +1,571 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Page header -->
+<div class="page-hdr">
+  <h1 class="pt"><span class="c">/</span>projects</h1>
+  <p class="ps">List of my projects</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     #complete-apps  — fully deployed / functional
+══════════════════════════════════════════════ -->
+<section class="sec" id="complete-apps">
+  <h2 class="sh"><span class="c">#</span>complete-apps</h2>
+
+  <div class="proj-grid">
+
+<!-- 9 — Antarixsh (Private) -->
+    <article class="proj-card reveal" id="proj-antarixsh">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_antarixsh.jpg') }}" alt="Antarixsh DSA Tracker">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private Repo</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">full-stack</span>
+        </div>
+        <h3 class="proj-card__name">Antarixsh</h3>
+        <p class="proj-card__desc">DSA questions tracker and dashboard for competitive programming patterns and streak tracking.</p>
+        <div class="proj-card__btns">
+          <a href="https://antarixsh.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="btn-antarixsh-live">Live ↔</a>
+          <a href="https://github.com/park-bit/Antarixsh" class="btn" target="_blank" rel="noopener" id="btn-antarixsh-github">Github (Private) ↔</a>
+        </div>
+      </div>
+    </article>
+<!-- LeetTrack -->
+      
+    <article class="proj-card  reveal" id="proj-leettrack">
+<div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_leettrack.jpg') }}" alt="LeetTrack Banner">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+        </div>
+        <h3 class="proj-card__name">LeetTrack</h3>
+        <p class="proj-card__desc">Leetcode Tracking Bot for Discord. Original repo- https://gitlab.com/park-bit/dsa-chan</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/LeetTrack" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+<!-- Chain100 -->
+      
+    <article class="proj-card  reveal" id="proj-chain100">
+<div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_chain100.jpg') }}" alt="Chain100 Banner">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">GitHub API</span>
+          <span class="tag">automation</span>
+          <span class="tag">CLI</span>
+        </div>
+        <h3 class="proj-card__name">Chain100</h3>
+        <p class="proj-card__desc">IPTV app with public streaming sources.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/Chain100" class="btn" target="_blank" rel="noopener" id="btn-chain-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+<!-- llm-rag-document-qna -->
+      
+    <article class="proj-card  reveal" id="proj-llm-rag-document-qna">
+<div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_llmragv1.jpg') }}" alt="llm-rag-document-qna Banner">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">C</span>
+        </div>
+        <h3 class="proj-card__name">llm-rag-document-qna</h3>
+        <p class="proj-card__desc">[v1] Early experimental RAG pipeline for document Q&A</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/llm-rag-document-qna" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1 — Scrawny-Spend -->
+    <article class="proj-card reveal" id="proj-scrawny-spend">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_scrawny.jpg') }}" alt="Scrawny-Spend Dashboard">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">full-stack</span>
+          <span class="tag">machine-learning</span>
+        </div>
+        <h3 class="proj-card__name">Scrawny-Spend</h3>
+        <p class="proj-card__desc">AI-powered expense tracker with smart ML categorization, spending analytics and visual breakdowns.</p>
+        <div class="proj-card__btns">
+          <a href="https://scrawnyspend.netlify.app/" class="btn btn--live" target="_blank" rel="noopener" id="btn-scrawny-live">Live ↔</a>
+          <a href="https://github.com/park-bit/Scrawny-Spend" class="btn" target="_blank" rel="noopener" id="btn-scrawny-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 — SQLide -->
+    <article class="proj-card reveal" id="proj-sqlide">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_sqlide.jpg') }}" alt="SQLide IDE Screenshot">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">SQLite WASM</span>
+          <span class="tag">Monaco Editor</span>
+        </div>
+        <h3 class="proj-card__name">SQLide</h3>
+        <p class="proj-card__desc">Browser-based online SQL IDE built with SQLite WASM and Monaco Editor — zero backend, runs entirely in-browser.</p>
+        <div class="proj-card__btns">
+          <a href="https://sql-ide.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="btn-sqlide-live">Live ↔</a>
+          <a href="https://github.com/park-bit/SQLide" class="btn" target="_blank" rel="noopener" id="btn-sqlide-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 — ssup-woofer -->
+    <article class="proj-card reveal" id="proj-ssup-woofer">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_ssup.jpg') }}" alt="ssup-woofer DSP Engine">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">2.1-audio</span>
+          <span class="tag">audio-dsp</span>
+          <span class="tag">bluetooth-audio</span>
+        </div>
+        <h3 class="proj-card__name">ssup-woofer</h3>
+        <p class="proj-card__desc">Real-time DSP engine for Windows that routes low frequencies to Bluetooth speakers with latency compensation and bass saturation.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/ssup-woofer" class="btn" target="_blank" rel="noopener" id="btn-ssup-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 — LLM RAG QnA v3 -->
+    <article class="proj-card reveal" id="proj-rag-qna">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_rag.jpg') }}" alt="LLM RAG QnA Interface">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">LLM</span>
+        </div>
+        <h3 class="proj-card__name">LLM RAG QnA v3</h3>
+        <p class="proj-card__desc">Production-grade RAG pipeline for document question-answering with multi-document support, re-ranking and source citations.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/llm-rag-qna-ver3" class="btn" target="_blank" rel="noopener" id="btn-rag-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 — BingeRecc -->
+    <article class="proj-card reveal" id="proj-bingerecc">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_binge.jpg') }}" alt="BingeRecc Movie Recommender">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">collaborative-filter</span>
+          <span class="tag">ML</span>
+        </div>
+        <h3 class="proj-card__name">BingeRecc</h3>
+        <p class="proj-card__desc">Movie recommendation engine using collaborative filtering with a Streamlit UI and similarity scoring.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/BingeRecc" class="btn" target="_blank" rel="noopener" id="btn-binge-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 — PasMa Desktop -->
+    <article class="proj-card reveal" id="proj-pasma">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_pasma.jpg') }}" alt="PasMa Desktop Password Manager">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Tkinter</span>
+          <span class="tag">AES encryption</span>
+          <span class="tag">desktop</span>
+        </div>
+        <h3 class="proj-card__name">PasMa Desktop</h3>
+        <p class="proj-card__desc">Desktop password manager with AES encryption, vault management, and clipboard auto-clear on timeout.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/PasMa-desktop" class="btn" target="_blank" rel="noopener" id="btn-pasma-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 — GlowIQ -->
+    <article class="proj-card reveal" id="proj-glowiq">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_glowiq.jpg') }}" alt="GlowIQ Skin Analysis">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">computer-vision</span>
+          <span class="tag">ML</span>
+        </div>
+        <h3 class="proj-card__name">GlowIQ</h3>
+        <p class="proj-card__desc">ML-powered skin analysis app that detects oiliness, hydration and texture from facial images with personalized routine recommendations.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/glowiq" class="btn" target="_blank" rel="noopener" id="btn-glowiq-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 — DocMeant -->
+    <article class="proj-card reveal" id="proj-docmeant">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_docmeant.jpg') }}" alt="DocMeant RAG Pipeline">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">RAG</span>
+        </div>
+        <h3 class="proj-card__name">DocMeant</h3>
+        <p class="proj-card__desc">Configurable document RAG pipeline with visual flow editor. Supports chunk tuning, embedding models and retrieval strategies.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/DocMeant" class="btn" target="_blank" rel="noopener" id="btn-docmeant-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    
+
+    <!-- 10 — S0ulmon (Private) -->
+    <article class="proj-card reveal" id="proj-s0ulmon">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_s0ulmon.jpg') }}" alt="S0ulmon Solar Aggregator">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private Repo</span>
+          <span class="tag">Python</span>
+          <span class="tag">IoT</span>
+          <span class="tag">Data Pipeline</span>
+        </div>
+        <h3 class="proj-card__name">S0ulmon</h3>
+        <p class="proj-card__desc">Production-quality Python backend aggregator for solar generation data from RENAC Power and ShineMonitor into a unified dashboard.</p>
+        <div class="proj-card__btns">
+          <a href="https://s0ulmon.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="btn-s0ulmon-live">Live ↔</a>
+          <a href="https://github.com/park-bit/S0ulmon" class="btn" target="_blank" rel="noopener" id="btn-s0ulmon-github">Github (Private) ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 — wyvern-downloader -->
+    <article class="proj-card reveal" id="proj-wyvern">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_wyvern.jpg') }}" alt="wyvern-downloader App">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">yt-dlp</span>
+          <span class="tag">Tkinter</span>
+          <span class="tag">desktop</span>
+        </div>
+        <h3 class="proj-card__name">wyvern-downloader</h3>
+        <p class="proj-card__desc">Clean desktop media downloader built on yt-dlp with format selection, download queue management and progress tracking.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/wyvern-downloader" class="btn" target="_blank" rel="noopener" id="btn-wyvern-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /proj-grid -->
+</section>
+
+<!-- ══════════════════════════════════════════════
+     #small-projects  — bots, utilities, tools
+══════════════════════════════════════════════ -->
+<section class="sec" id="small-projects">
+  <h2 class="sh"><span class="c">#</span>small-projects</h2>
+
+  <div class="proj-grid proj-grid--sm">
+
+    <!-- minecraft-gemini-bot -->
+    <article class="proj-card proj-card--sm reveal" id="proj-mc-bot">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">Minecraft</span>
+          <span class="tag">bot</span>
+        </div>
+        <h3 class="proj-card__name">minecraft-gemini-bot</h3>
+        <p class="proj-card__desc">AI-powered Minecraft bot using Gemini API for in-game text understanding and intelligent command generation.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/minecraft-gemini-bot" class="btn" target="_blank" rel="noopener" id="btn-mc-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    
+
+    <!-- my-flask-namecard -->
+    <article class="proj-card proj-card--sm reveal" id="proj-namecard">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">HTML CSS</span>
+        </div>
+        <h3 class="proj-card__name">flask-namecard</h3>
+        <p class="proj-card__desc">Minimal personal namecard web app built with Flask — the predecessor to this portfolio site.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/my-flask-namecard" class="btn" target="_blank" rel="noopener" id="btn-namecard-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FORgitAD -->
+    <article class="proj-card proj-card--sm reveal" id="proj-forgitad">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Git</span>
+          <span class="tag">automation</span>
+          <span class="tag">CLI</span>
+        </div>
+        <h3 class="proj-card__name">FORgitAD</h3>
+        <p class="proj-card__desc">Git workflow automation framework — streamlines common git ad-hoc operations into composable CLI commands.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/FORgitAD" class="btn" target="_blank" rel="noopener" id="btn-forgitad-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- dsASAP -->
+    <article class="proj-card proj-card--sm reveal" id="proj-dsasap">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">algorithms</span>
+          <span class="tag">DSA</span>
+        </div>
+        <h3 class="proj-card__name">dsASAP</h3>
+        <p class="proj-card__desc">Data structures & algorithms quick-reference — implementations with complexity analysis and usage examples.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/dsASAP" class="btn" target="_blank" rel="noopener" id="btn-dsasap-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- neetcode submissions -->
+    <article class="proj-card proj-card--sm reveal" id="proj-neetcode">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">LeetCode</span>
+          <span class="tag">competitive</span>
+        </div>
+        <h3 class="proj-card__name">neetcode-grind</h3>
+        <p class="proj-card__desc">Curated NeetCode problem solutions with notes on patterns, edge cases and time/space complexity trade-offs.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/neetcode-submissions" class="btn" target="_blank" rel="noopener" id="btn-neetcode-github">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AudioPlaybackConnectorFork -->
+    <article class="proj-card proj-card--sm reveal" id="proj-audioplaybackconnectorfork">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">C++</span>
+        </div>
+        <h3 class="proj-card__name">AudioPlaybackConnectorFork</h3>
+        <p class="proj-card__desc">Bluetooth audio playback (A2DP Sink) connector for Windows 10 2004+ Forked from ysc3839</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/AudioPlaybackConnectorFork" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- consistent -->
+    <article class="proj-card proj-card--sm reveal" id="proj-consistent">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Go</span>
+        </div>
+        <h3 class="proj-card__name">consistent</h3>
+        <p class="proj-card__desc">Consistent hashing with bounded loads in Golang</p>
+        <div class="proj-card__btns">
+          <a href="https://research.googleblog.com/2017/04/consistent-hashing-with-bounded-loads.html" class="btn btn--live" target="_blank" rel="noopener">Live ↔</a>
+          <a href="https://github.com/park-bit/consistent" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CrinDOS -->
+    <article class="proj-card proj-card--sm reveal" id="proj-crindos">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private</span>
+          <span class="tag">C++</span>
+        </div>
+        <h3 class="proj-card__name">CrinDOS</h3>
+        <p class="proj-card__desc">A windows port for Cloudstream app.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/CrinDOS" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- DisCHAD -->
+    <article class="proj-card proj-card--sm reveal" id="proj-dischad">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private</span>
+          <span class="tag">TypeScript</span>
+        </div>
+        <h3 class="proj-card__name">DisCHAD</h3>
+        <p class="proj-card__desc"></p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/DisCHAD" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ek-stream-web -->
+    <article class="proj-card proj-card--sm reveal" id="proj-ek-stream-web">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Code</span>
+        </div>
+        <h3 class="proj-card__name">Ek-stream-web</h3>
+        <p class="proj-card__desc">Fork of Stremio with enhanced UI </p>
+        <div class="proj-card__btns">
+          <a href="https://web.stremio.com" class="btn btn--live" target="_blank" rel="noopener">Live ↔</a>
+          <a href="https://github.com/park-bit/Ek-stream-web" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ekstream-shell -->
+    <article class="proj-card proj-card--sm reveal" id="proj-ekstream-shell">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Code</span>
+        </div>
+        <h3 class="proj-card__name">ekstream-shell</h3>
+        <p class="proj-card__desc">Shell for Ek-stream for desktop native workflow.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/ekstream-shell" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ELstrm -->
+    <article class="proj-card proj-card--sm reveal" id="proj-elstrm">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">JavaScript</span>
+        </div>
+        <h3 class="proj-card__name">ELstrm</h3>
+        <p class="proj-card__desc">IPTV-player for android TV</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/ELstrm" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- KarutaSniperFork -->
+    <article class="proj-card proj-card--sm reveal" id="proj-karutasniperfork">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+        </div>
+        <h3 class="proj-card__name">KarutaSniperFork</h3>
+        <p class="proj-card__desc">A bot to automate collecting cards for the discord game Karuta forked from NoMeansNoWasTaken</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/KarutaSniperFork" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    
+
+    
+
+    <!-- my-beginner-projects -->
+    <article class="proj-card proj-card--sm reveal" id="proj-my-beginner-projects">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+        </div>
+        <h3 class="proj-card__name">my-beginner-projects</h3>
+        <p class="proj-card__desc">These were the things I coded when I was learning python</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/my-beginner-projects" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- park-bit -->
+    <article class="proj-card proj-card--sm reveal" id="proj-park-bit">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Code</span>
+        </div>
+        <h3 class="proj-card__name">park-bit</h3>
+        <p class="proj-card__desc">about me</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/park-bit" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- QuantXiPT -->
+    <article class="proj-card proj-card--sm reveal" id="proj-quantxipt">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private</span>
+          <span class="tag">Code</span>
+        </div>
+        <h3 class="proj-card__name">QuantXiPT</h3>
+        <p class="proj-card__desc">Quants Solver LLM.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/QuantXiPT" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- sqlide-domain-is-a-dev -->
+    <article class="proj-card proj-card--sm reveal" id="proj-sqlide-domain-is-a-dev">
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">JavaScript</span>
+        </div>
+        <h3 class="proj-card__name">sqlide-domain-is-a-dev</h3>
+        <p class="proj-card__desc">domain request to is-a-dev</p>
+        <div class="proj-card__btns">
+          <a href="https://docs.is-a.dev" class="btn btn--live" target="_blank" rel="noopener">Live ↔</a>
+          <a href="https://github.com/park-bit/sqlide-domain-is-a-dev" class="btn" target="_blank" rel="noopener">Github ↔</a>
+        </div>
+      </div>
+    </article>
+  </div><!-- /proj-grid--sm -->
+</section>
+
+{% endblock %}

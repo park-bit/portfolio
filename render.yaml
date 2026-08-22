@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: portfolio
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      # NOTE: Ensure to add your real GITHUB_PAT and GITHUB_USERNAME 
+      # in the Render Dashboard environment variables for security.
+      - key: GITHUB_USERNAME
+        sync: false
+      - key: GITHUB_PAT
+        sync: false

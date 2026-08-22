@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero wrap" id="home">
+  <!-- LEFT: text -->
+  <div class="hero__text">
+    <h1>
+      Hi, I'm <strong>Parth B</strong><br>
+      &lt; AI <span class="c">·</span> ML <span class="c">·</span> DS &gt; &amp;<br>
+      DevOps engineer
+    </h1>
+    <p class="hero__bio">
+      The Honored One — turning caffeine into models and ideas into<br>
+      production-ready systems ; )
+    </p>
+    <div class="hero__ctas">
+      <a href="/contacts" class="btn btn--cta" id="hero-contact-btn">Contact me !!</a>
+      <a href="/projects" class="btn" id="hero-projects-btn">View works →</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: avatar + geometric decorations -->
+  <div class="hero__img-wrap">
+    <div class="hero__rect2"></div>
+    <div class="hero__rect1"></div>
+    <img
+      class="hero__avatar"
+      src="{{ profile.avatar_url }}"
+      alt="Parth B"
+      id="hero-avatar"
+    >
+    <div class="hero__dots"></div>
+    <div class="hero__dots2"></div>
+    <div class="hero__status" id="hero-status">
+      <span class="dot-green"></span>
+      <span id="status-text">Exploring LLM tooling</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     QUOTE
+══════════════════════════════════════════════ -->
+<section class="quote-sec" id="quote-section">
+  <div class="quote-inner">
+    <span class="quote-mark">&ldquo;</span>
+    <div class="quote-body">
+      <p class="quote-text" id="quote-text">With great power comes great electricity bill</p>
+      <span class="quote-author" id="quote-author">— Dr. Who</span>
+    </div>
+    <span class="quote-mark quote-mark--close">&rdquo;</span>
+  </div>
+  <div class="quote-rect1"></div>
+  <div class="quote-rect2"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     #projects (featured — 3 live/deployed)
+══════════════════════════════════════════════ -->
+<section class="sec" id="projects">
+  <div class="sh-row">
+    <h2 class="sh"><span class="c">#</span>projects</h2>
+    <a href="/projects" class="view-all" id="view-all-projects">View all <span>→</span></a>
+  </div>
+
+  <div class="proj-grid">
+
+    <!-- Scrawny-Spend -->
+    <article class="proj-card reveal" id="feat-scrawny">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_scrawny.jpg') }}" alt="Scrawny-Spend Dashboard">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">full-stack</span>
+          <span class="tag">ML</span>
+        </div>
+        <h3 class="proj-card__name">Scrawny-Spend</h3>
+        <p class="proj-card__desc">AI-powered expense tracker with smart ML categorization and analytics.</p>
+        <div class="proj-card__btns">
+          <a href="https://scrawnyspend.netlify.app/" class="btn btn--live" target="_blank" rel="noopener" id="feat-scrawny-live">Live ↔</a>
+          <a href="https://github.com/park-bit/Scrawny-Spend" class="btn" target="_blank" rel="noopener" id="feat-scrawny-gh">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SQLide -->
+    <article class="proj-card reveal" id="feat-sqlide">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_sqlide.jpg') }}" alt="SQLide Editor">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">SQLite WASM</span>
+          <span class="tag">Monaco</span>
+        </div>
+        <h3 class="proj-card__name">SQLide</h3>
+        <p class="proj-card__desc">Browser SQL IDE built with SQLite WASM — no backend, runs entirely in-browser.</p>
+        <div class="proj-card__btns">
+          <a href="https://sql-ide.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="feat-sqlide-live">Live ↔</a>
+          <a href="https://github.com/park-bit/SQLide" class="btn" target="_blank" rel="noopener" id="feat-sqlide-gh">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ssup-woofer -->
+    <article class="proj-card reveal" id="feat-ssup">
+      <div class="proj-card__banner">
+        <img src="{{ url_for('static', filename='img/banner_ssup.jpg') }}" alt="ssup-woofer DSP Engine">
+      </div>
+      <div class="proj-card__body">
+        <div class="proj-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">audio-dsp</span>
+          <span class="tag">bluetooth</span>
+        </div>
+        <h3 class="proj-card__name">ssup-woofer</h3>
+        <p class="proj-card__desc">Real-time DSP engine routing low frequencies to Bluetooth with latency compensation.</p>
+        <div class="proj-card__btns">
+          <a href="https://github.com/park-bit/ssup-woofer" class="btn" target="_blank" rel="noopener" id="feat-ssup-gh">Github ↔</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     #skills
+══════════════════════════════════════════════ -->
+<section class="sec" id="skills">
+  <h2 class="sh"><span class="c">#</span>skills</h2>
+
+  <div class="skills-layout">
+    <!-- Decorative left -->
+    <div class="skills-deco">
+      <div class="skills-deco__dots"></div>
+      <div class="skills-deco__rect1"></div>
+      <div class="skills-deco__rect2"></div>
+    </div>
+
+    <!-- Skill boxes -->
+    <div class="skills-grid">
+      <div class="skill-box reveal" id="skill-languages">
+        <p class="skill-box__title">Languages</p>
+        <ul>
+          <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Lua</li><li>Bash</li>
+        </ul>
+      </div>
+      <div class="skill-box reveal" id="skill-ai-ml">
+        <p class="skill-box__title">AI / ML</p>
+        <ul>
+          <li>PyTorch</li><li>LangChain</li><li>HuggingFace</li><li>OpenAI SDK</li><li>DSPy</li>
+        </ul>
+      </div>
+      <div class="skill-box reveal" id="skill-databases">
+        <p class="skill-box__title">Databases</p>
+        <ul>
+          <li>SQLite</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li>
+        </ul>
+      </div>
+      <div class="skill-box reveal" id="skill-devops">
+        <p class="skill-box__title">DevOps</p>
+        <ul>
+          <li>Docker</li><li>Linux</li><li>Nginx</li><li>Git</li><li>CI/CD</li>
+        </ul>
+      </div>
+      <div class="skill-box reveal" id="skill-frameworks">
+        <p class="skill-box__title">Frameworks</p>
+        <ul>
+          <li>Flask</li><li>FastAPI</li><li>Express.js</li><li>React</li><li>Streamlit</li>
+        </ul>
+      </div>
+      <div class="skill-box reveal" id="skill-other">
+        <p class="skill-box__title">Other</p>
+        <ul>
+          <li>REST</li><li>WASM</li><li>WebAudio</li><li>DSP</li><li>RAG</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     #about-me (teaser)
+══════════════════════════════════════════════ -->
+<section class="sec" id="about-me">
+  <h2 class="sh"><span class="c">#</span>about-me</h2>
+
+  <div class="about-layout">
+    <div class="about-text reveal" id="about-text">
+      <p>Hello, I'm <strong class="c">Parth B</strong> — a curious builder from India obsessed with AI, machine learning and DevOps.</p>
+      <p>I turn real-world problems into working software — from RAG-powered document QA to custom DSP audio engines and full-stack apps with ML cores.</p>
+      <p>When I'm not coding, I'm exploring new papers, building hobby projects, or convincing my Bluetooth speaker to behave properly.</p>
+      <a href="/about-me" class="btn" style="width:fit-content;margin-top:8px;" id="read-more-btn">Read more →</a>
+    </div>
+    <div class="about-img">
+      <img src="{{ profile.avatar_url }}" alt="Parth B" id="about-avatar">
+      <div class="about-img__dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     #contacts (teaser)
+══════════════════════════════════════════════ -->
+<section class="sec" id="contacts">
+  <h2 class="sh"><span class="c">#</span>contacts</h2>
+
+  <div class="contacts-teaser reveal" id="contacts-teaser">
+    <div class="contacts-teaser__left">
+      <p>
+        I'm available for <span class="c">freelance</span> work and open to full-time opportunities in AI/ML and DevOps.<br>
+        Whether it's a quick consultation or a long-term project — let's talk.
+      </p>
+    </div>
+    <div class="contacts-teaser__right">
+      <p>Message me here</p>
+      <strong><a href="mailto:parthbhuskade@proton.me" id="teaser-email-link">parthbhuskade@proton.me</a></strong>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
