@@ -1003,3 +1003,19 @@ ul { list-style: none; }
   .footer__right { text-align: center; }
   .footer__right-links { justify-content: center; }
 }
+
+
+/* Center orphaned cards on last row */
+@media (min-width: 769px) {
+  .proj-grid, .proj-grid--sm {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .proj-card {
+    width: calc(33.333% - 14px);
+  }
+  .proj-card.proj-card--sm {
+    width: calc(33.333% - 11px);
+  }
+}
