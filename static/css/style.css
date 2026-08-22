@@ -526,6 +526,58 @@ ul { list-style: none; }
 .proj-card--sm .proj-card__name { font-size: .88rem; }
 .proj-card--sm .proj-card__desc { font-size: .78rem; }
 
+/* ── Dynamic CSS Banners ─────────────────────────────────────────────── */
+.css-banner {
+  width: 100%;
+  height: 100%;
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.css-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 150%, var(--accent) 0%, transparent 70%);
+  opacity: 0.15;
+  transition: opacity 0.4s;
+}
+.proj-card:hover .css-banner::before {
+  opacity: 0.35;
+}
+.css-banner__icon {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: var(--font);
+  color: var(--white);
+  opacity: 0.8;
+  letter-spacing: -1.5px;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
+}
+.proj-card:hover .css-banner__icon {
+  transform: scale(1.1);
+  color: var(--accent);
+}
+.css-banner__grid {
+  position: absolute;
+  top: -50%; left: -50%; right: -50%; bottom: -50%;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transform: perspective(600px) rotateX(60deg) translateY(0) translateZ(-200px);
+  animation: gridMove 20s linear infinite;
+  opacity: 0.5;
+}
+@keyframes gridMove {
+  0% { transform: perspective(600px) rotateX(60deg) translateY(0) translateZ(-200px); }
+  100% { transform: perspective(600px) rotateX(60deg) translateY(48px) translateZ(-200px); }
+}
+
 /* ════════════════════════════════════════════════════════════════════════
    SKILLS SECTION — boxes side-by-side, exact Figma
 ════════════════════════════════════════════════════════════════════════ */
