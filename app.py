@@ -158,13 +158,7 @@ SKILLS = {
     'Other': ['REST APIs', 'WebSockets', 'DSP / Audio', 'Desktop Apps (Tkinter)'],
 }
 
-QUOTES = [
-    ('With great power comes great electricity bill', 'Dr. Who'),
-    ('It works on my machine', 'Every Developer'),
-    ('Talk is cheap. Show me the code.', 'Linus Torvalds'),
-    ('First, solve the problem. Then, write the code.', 'John Johnson'),
-    ('Code never lies, comments sometimes do.', 'Ron Jeffries'),
-]
+QUOTES = requests.get('https://api.kanye.rest/')
 
 # ── GitHub API helpers ─────────────────────────────────────────────────────────
 _cache = {'profile': None, 'repos': None, 'ts': 0}
