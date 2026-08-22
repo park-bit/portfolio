@@ -270,7 +270,7 @@ def contacts():
             discord_url = os.getenv('DISCORD_WEBHOOK_URL')
             if discord_url:
                 discord_data = {
-                    "content": f"**New Contact Message from Portfolio!**\n**Name:** {name}\n**Email:** {email}\n**Message:**\n{message}"
+                    "content": f"**New Contact Message from Portfolio!! @761809603670441994**\n**Name:** {name}\n**Email:** {email}\n**Message:**\n{message}"
                 }
                 try:
                     requests.post(discord_url, json=discord_data, timeout=5)
