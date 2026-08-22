@@ -79,7 +79,7 @@ STATIC_REPOS = [
         'stargazers_count': 2,
         'fork': False,
         'topics': ['audio-dsp', 'bluetooth-audio', 'python', 'scipy', 'subwoofer'],
-        'category': 'complete',
+        'category': 'small',
     },
     {
         'name': 'BingeRecc',
