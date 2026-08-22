@@ -5,17 +5,17 @@
 
 /* ── Tokens ──────────────────────────────────────────────────────────── */
 :root {
-  --bg:       #282C33;
-  --bg2:      #1E2228;
-  --bg3:      #21252B;
-  --accent:   #C778DD;
-  --white:    #FFFFFF;
-  --muted:    #ABB2BF;
-  --border:   #3D4450;
-  --green:    #98C379;
-  --yellow:   #E5C07B;
-  --blue:     #61AFEF;
-  --orange:   #D19A66;
+  --bg:       #000000;
+  --bg2:      #0A0A0A;
+  --bg3:      #111111;
+  --accent:   #0070f3;
+  --white:    #FAFAFA;
+  --muted:    #A1A1AA;
+  --border:   #27272A;
+  --green:    #10B981;
+  --yellow:   #F59E0B;
+  --blue:     #3B82F6;
+  --orange:   #F97316;
   --font: 'Fira Code', 'Cascadia Code', monospace;
   --sidebar: 36px;
   --nav-h:   58px;
@@ -41,6 +41,31 @@ ul { list-style: none; }
 ::-webkit-scrollbar-track { background: var(--bg2); }
 ::-webkit-scrollbar-thumb { background: var(--border); }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Ambient Glow Background ─────────────────────────────────────────── */
+.ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 65vh;
+  background: 
+    radial-gradient(ellipse at 15% 0%, rgba(0, 112, 243, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 35% 0%, rgba(16, 185, 129, 0.20) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 65% 0%, rgba(239, 68, 68, 0.20) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 0%, rgba(139, 92, 246, 0.25) 0%, transparent 50%);
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: pulse-glow 12s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.7; transform: scale(1) translateY(0); }
+  100% { opacity: 1; transform: scale(1.05) translateY(-20px); }
+}
 
 /* ── Accent colour helper ────────────────────────────────────────────── */
 .c { color: var(--accent); }
@@ -94,8 +119,8 @@ ul { list-style: none; }
   height: var(--nav-h);
   z-index: 200;
   border-bottom: 1px solid var(--border);
-  background: rgba(40, 44, 51, .92);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, .85);
+  backdrop-filter: blur(12px);
 }
 .nav__inner {
   max-width: var(--max);
