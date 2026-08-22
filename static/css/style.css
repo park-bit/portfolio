@@ -562,6 +562,18 @@ ul { list-style: none; }
   transform: scale(1.1);
   color: var(--accent);
 }
+.app-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
+  border-radius: 12px;
+}
+.proj-card:hover .app-icon {
+  transform: scale(1.15) translateY(-4px);
+}
 .css-banner__grid {
   position: absolute;
   top: -50%; left: -50%; right: -50%; bottom: -50%;
