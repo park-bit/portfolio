@@ -58,17 +58,7 @@ STATIC_REPOS = [
         'topics': [],
         'category': 'complete',
     },
-    {
-        'name': 'llm-rag-qna-ver3',
-        'description': 'Third version of my RAG document Q&A project — uses both local and online LLM (Groq)',
-        'html_url': 'https://github.com/park-bit/llm-rag-qna-ver3',
-        'homepage': '',
-        'language': 'Python',
-        'stargazers_count': 2,
-        'fork': False,
-        'topics': ['document-qa', 'groq', 'langchain', 'llm', 'nlp', 'ollama', 'python', 'rag'],
-        'category': 'complete',
-    },
+
     {
         'name': 'DocMeant',
         'description': 'Lightweight RAG pipeline for local document Q&A',
@@ -146,17 +136,7 @@ STATIC_REPOS = [
         'topics': ['ai-bot', 'gemini-api', 'minecraft', 'mineflayer', 'nodejs'],
         'category': 'small',
     },
-    {
-        'name': 'glowiq',
-        'description': 'ML-driven fitness & wellness app template',
-        'html_url': 'https://github.com/park-bit/glowiq',
-        'homepage': '',
-        'language': 'Dart',
-        'stargazers_count': 2,
-        'fork': False,
-        'topics': ['dart', 'fitness', 'flutter', 'machine-learning', 'mobile-app'],
-        'category': 'small',
-    },
+
     {
         'name': 'neetcode-submissions',
         'description': 'My NeetCode.io problem submissions',
