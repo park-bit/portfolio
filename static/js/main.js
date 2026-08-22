@@ -53,26 +53,23 @@ const counterObs = new IntersectionObserver((entries) => {
 document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
 
 /* ── Quote rotator ───────────────────────────────────────────────────── */
-const quotes = [
-  { text: 'With great power comes great electricity bill', author: '— Dr. Who' },
-  { text: 'Any sufficiently advanced technology is indistinguishable from magic', author: '— Arthur C. Clarke' },
-  { text: 'First, solve the problem. Then, write the code', author: '— John Johnson' },
-  { text: 'The best way to predict the future is to invent it', author: '— Alan Kay' },
-  { text: 'Talk is cheap. Show me the code', author: '— Linus Torvalds' },
-];
-let qIdx = 0;
 const qText   = document.getElementById('quote-text');
 const qAuthor = document.getElementById('quote-author');
 if (qText && qAuthor) {
-  setInterval(() => {
-    qText.style.opacity = qAuthor.style.opacity = '0';
-    setTimeout(() => {
-      qIdx = (qIdx + 1) % quotes.length;
-      qText.textContent   = quotes[qIdx].text;
-      qAuthor.textContent = quotes[qIdx].author;
-      qText.style.opacity = qAuthor.style.opacity = '1';
-    }, 350);
-  }, 5500);
+  setInterval(async () => {
+    try {
+      const res = await fetch('https://api.kanye.rest/');
+      const data = await res.json();
+      qText.style.opacity = qAuthor.style.opacity = '0';
+      setTimeout(() => {
+        qText.textContent   = data.quote;
+        qAuthor.textContent = '— Kanye West';
+        qText.style.opacity = qAuthor.style.opacity = '1';
+      }, 350);
+    } catch (e) {
+      console.error('Error fetching quote', e);
+    }
+  }, 6500);
 }
 
 /* ── Status pill rotator ─────────────────────────────────────────────── */

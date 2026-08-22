@@ -158,7 +158,7 @@ SKILLS = {
     'Other': ['REST APIs', 'WebSockets', 'DSP / Audio', 'Desktop Apps (Tkinter)'],
 }
 
-QUOTES = requests.get('https://api.kanye.rest/')
+# Quotes are now fetched dynamically in the routes
 
 # ── GitHub API helpers ─────────────────────────────────────────────────────────
 _cache = {'profile': None, 'repos': None, 'ts': 0}
@@ -219,12 +219,17 @@ def home():
     featured = [r for r in repos if r.get('category') == 'complete'][:3]
     if not featured:
         featured = STATIC_REPOS[:3]
+    try:
+        kanye_quote = [(requests.get('https://api.kanye.rest/', timeout=2).json()['quote'], "Kanye West")]
+    except:
+        kanye_quote = [("I'm nice at ping pong", "Kanye West")]
+
     return render_template('index.html',
                            profile=profile,
                            repos=repos,
                            featured=featured,
                            skills=SKILLS,
-                           quotes=QUOTES)
+                           quotes=kanye_quote)
 
 
 @app.route('/projects')
