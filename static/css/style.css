@@ -560,6 +560,10 @@ ul { list-style: none; }
   filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
   border-radius: 12px;
 }
+.app-icon--light-bg {
+  background-color: #f1f1f1;
+  padding: 4px;
+}
 .proj-card:hover .app-icon {
   transform: scale(1.15) translateY(-4px);
 }
