@@ -563,6 +563,12 @@ ul { list-style: none; }
 .proj-card:hover .app-icon {
   transform: scale(1.15) translateY(-4px);
 }
+.app-icon--wide {
+  width: auto;
+  height: 100px;
+  max-width: 90%;
+  border-radius: 8px;
+}
 .css-banner__grid {
   position: absolute;
   top: -50%; left: -50%; right: -50%; bottom: -50%;
