@@ -136,18 +136,6 @@ STATIC_REPOS = [
         'topics': ['ai-bot', 'gemini-api', 'minecraft', 'mineflayer', 'nodejs'],
         'category': 'small',
     },
-
-    {
-        'name': 'neetcode-submissions',
-        'description': 'My NeetCode.io problem submissions',
-        'html_url': 'https://github.com/park-bit/neetcode-submissions',
-        'homepage': '',
-        'language': 'C++',
-        'stargazers_count': 1,
-        'fork': False,
-        'topics': [],
-        'category': 'small',
-    },
     {
         'name': 'Chain100',
         'description': 'IPTV app with public streaming sources',
