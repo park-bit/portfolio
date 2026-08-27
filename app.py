@@ -23,7 +23,7 @@ GITHUB_HEADERS = {
 STATIC_PROFILE = {
     'login': 'park-bit',
     'name': 'Parth B',
-    'bio': 'The Honored One — AI · ML · DS · DevOps | turning caffeine into models ; )',
+    'bio': 'The Honored One - AI · ML · DS · DevOps | turning caffeine into models ; )',
     'location': 'India',
     'email': 'parthbhuskade@proton.me',
     'html_url': 'https://github.com/park-bit',
@@ -116,7 +116,7 @@ STATIC_REPOS = [
     },
     {
         'name': 'wyvern-downloader',
-        'description': 'A simpler GUI for yt-dlp — for people scared of terminals',
+        'description': 'A simpler GUI for yt-dlp - for people scared of terminals',
         'html_url': 'https://github.com/park-bit/wyvern-downloader',
         'homepage': '',
         'language': 'Python',

@@ -1,4 +1,4 @@
-/* park-bit — main.js
+/* park-bit - main.js
    Scroll-reveal · Quote rotator · Stat counters · Mobile nav · Active nav
 */
 
@@ -63,7 +63,7 @@ if (qText && qAuthor) {
       qText.style.opacity = qAuthor.style.opacity = '0';
       setTimeout(() => {
         qText.textContent   = data.quote;
-        qAuthor.textContent = '— Kanye West';
+        qAuthor.textContent = '- Kanye West';
         qText.style.opacity = qAuthor.style.opacity = '1';
       }, 350);
     } catch (e) {

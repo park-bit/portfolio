@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   park-bit — Exact Figma "Portfolio (Community)" template replication
+   park-bit - Exact Figma "Portfolio (Community)" template replication
    ═══════════════════════════════════════════════════════════════════════ */
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
 
@@ -24,7 +24,7 @@
 
 /* ── Reset ───────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body {
   font-family: var(--font);
   background: var(--bg);
@@ -71,7 +71,7 @@ ul { list-style: none; }
 .c { color: var(--accent); }
 
 /* ════════════════════════════════════════════════════════════════════════
-   SIDEBAR — thin left vertical line + icons
+   SIDEBAR - thin left vertical line + icons
 ════════════════════════════════════════════════════════════════════════ */
 .sidebar {
   position: fixed;
@@ -111,7 +111,7 @@ ul { list-style: none; }
 .sidebar__icons svg { width: 18px; height: 18px; }
 
 /* ════════════════════════════════════════════════════════════════════════
-   NAVBAR — exact Figma style
+   NAVBAR - exact Figma style
 ════════════════════════════════════════════════════════════════════════ */
 .nav {
   position: fixed;
@@ -208,7 +208,7 @@ ul { list-style: none; }
   padding: 0 40px;
 }
 
-/* ── Section heading — "#label ────────────" ──────────────────────────── */
+/* ── Section heading - "#label ────────────" ──────────────────────────── */
 .sh {
   display: flex;
   align-items: center;
@@ -231,7 +231,7 @@ ul { list-style: none; }
 .ps { font-size: .85rem; color: var(--muted); }
 
 /* ════════════════════════════════════════════════════════════════════════
-   BUTTONS — exactly as Figma
+   BUTTONS - exactly as Figma
 ════════════════════════════════════════════════════════════════════════ */
 .btn {
   display: inline-flex;
@@ -303,9 +303,9 @@ ul { list-style: none; }
   object-position: top;
   position: relative;
   z-index: 2;
-  /* no border-radius — Figma uses a rect clip */
+  /* no border-radius - Figma uses a rect clip */
 }
-/* Geometric rectangles overlapping the photo — exact Figma */
+/* Geometric rectangles overlapping the photo - exact Figma */
 .hero__rect1 {
   position: absolute;
   top: 24px; right: 0;
@@ -320,7 +320,7 @@ ul { list-style: none; }
   border: 1px solid var(--border);
   z-index: 1;
 }
-/* Dot grid — bottom-right of image */
+/* Dot grid - bottom-right of image */
 .hero__dots {
   position: absolute;
   bottom: -20px; right: -20px;
@@ -329,7 +329,7 @@ ul { list-style: none; }
   background-size: 12px 12px;
   z-index: 0;
 }
-/* Dot grid — left side */
+/* Dot grid - left side */
 .hero__dots2 {
   position: absolute;
   bottom: 60px; left: -30px;
@@ -422,7 +422,7 @@ ul { list-style: none; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   PROJECT CARDS — exact Figma layout
+   PROJECT CARDS - exact Figma layout
    Structure: [IMAGE BANNER] → [TECH TAGS] → [NAME] → [DESC] → [BTNS]
 ════════════════════════════════════════════════════════════════════════ */
 .proj-grid {
@@ -446,7 +446,7 @@ ul { list-style: none; }
 }
 .proj-card:hover { border-color: var(--accent); }
 
-/* Coloured preview banner — top of card */
+/* Coloured preview banner - top of card */
 .proj-card__banner {
   height: 160px;
   overflow: hidden;
@@ -472,7 +472,7 @@ ul { list-style: none; }
 
 .proj-card__body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
 
-/* Tech tags row — appear right below banner */
+/* Tech tags row - appear right below banner */
 .proj-card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -590,7 +590,7 @@ ul { list-style: none; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   SKILLS SECTION — boxes side-by-side, exact Figma
+   SKILLS SECTION - boxes side-by-side, exact Figma
 ════════════════════════════════════════════════════════════════════════ */
 .skills-layout {
   display: grid;
@@ -790,6 +790,7 @@ ul { list-style: none; }
   margin-bottom: 6px;
 }
 .stat-lbl { font-size: .76rem; color: var(--muted); }
+.stats-card { border: 1px solid var(--border); padding: 40px; }
 
 /* ════════════════════════════════════════════════════════════════════════
    CONTACT PAGE
@@ -964,49 +965,90 @@ ul { list-style: none; }
 @media (max-width: 960px) {
   :root { --sidebar: 0px; }
   .sidebar { display: none; }
-  .footer { margin-left: 0; }
+  .footer { margin-left: 0; padding: 24px 20px; }
+
+  /* ── Nav ── */
   .nav__inner { padding: 0 20px; }
   .nav__links { display: none; }
   .nav__links.open {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     position: fixed;
     top: var(--nav-h); left: 0; right: 0;
-    background: var(--bg2);
+    background: rgba(0, 0, 0, .97);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 20px;
-    gap: 20px;
+    padding: 8px 20px 16px;
+    gap: 2px;
   }
-  .nav__burger { display: flex; }
-  .hero { grid-template-columns: 1fr; padding: 40px 20px; }
-  .hero__img-wrap { justify-content: center; order: -1; }
-  .proj-grid { grid-template-columns: 1fr; }
-  .proj-grid--sm { grid-template-columns: 1fr; }
+  .nav__links.open .nav__link {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+  .nav__links.open .nav__lang { margin-top: 8px; }
+  .nav__burger { display: flex; padding: 10px; margin-right: -10px; }
+
+  /* ── Hero ── */
+  .hero { grid-template-columns: 1fr; padding: 32px 20px 56px; gap: 48px; }
+  .hero__img-wrap { justify-content: center; order: -1; width: 240px; margin: 0 auto; }
+  .hero__avatar { width: 220px; height: 268px; }
+  .hero__bio { max-width: 100%; }
+  .hero__ctas { flex-wrap: wrap; }
+
+  /* ── Quote ── */
+  .quote-sec { padding: 32px 20px; }
+  .quote-rect1, .quote-rect2 { display: none; }
+  .quote-mark { font-size: 2.4rem; }
+  .quote-body { padding: 0 14px; }
+
+  /* ── Project grids → 2 columns on tablet ── */
+  .proj-grid { grid-template-columns: repeat(2, 1fr); }
+  .proj-grid--sm { grid-template-columns: repeat(2, 1fr); }
+
+  /* ── Skills / About / Contacts ── */
   .skills-layout { grid-template-columns: 1fr; }
   .skills-deco { display: none; }
+  .skills-grid .skill-box { flex: 1 1 140px; }
   .about-layout { grid-template-columns: 1fr; }
   .about-img { display: none; }
   .contacts-teaser { grid-template-columns: 1fr; }
+  .contacts-teaser__right { min-width: 0; }
   .about-bio-grid { grid-template-columns: 1fr; }
   .about-bio-img { display: none; }
-  .stats-row { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .stats-card { padding: 24px 18px; }
   .contact-grid { grid-template-columns: 1fr; }
+
+  /* ── Spacing ── */
   .sec { padding: 48px 20px; }
   .page-hdr { padding: 36px 20px 24px; }
+
+  /* ── Prevent iOS zoom-on-focus (needs ≥16px) ── */
+  .form-field input,
+  .form-field textarea { font-size: 16px; }
 }
 
 @media (max-width: 600px) {
+  .proj-grid { grid-template-columns: 1fr; }
   .proj-grid--sm { grid-template-columns: 1fr; }
   .facts-grid { grid-template-columns: 1fr; }
-  .stats-row { grid-template-columns: 1fr 1fr; }
   .footer__inner { flex-direction: column; align-items: center; text-align: center; }
   .footer__right { text-align: center; }
   .footer__right-links { justify-content: center; }
 }
 
+@media (max-width: 400px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .hero__ctas .btn { width: 100%; justify-content: center; }
+  .quote-mark { font-size: 2rem; }
+  .pt { font-size: 1.6rem; }
+}
 
-/* Center orphaned cards on last row */
-@media (min-width: 769px) {
+/* Center orphaned cards on last row — desktop only (above the mobile breakpoint) */
+@media (min-width: 961px) {
   .proj-grid, .proj-grid--sm {
     display: flex;
     flex-wrap: wrap;
