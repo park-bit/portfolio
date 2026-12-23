@@ -86,21 +86,24 @@
       <span id="current"></span><button id="motion"></button
       ><a id="next" href="#work0">Scroll ↓</a>
     </footer>
-    <dialog id="library">
+    <dialog id="library" aria-label="Project gallery">
       <div class="row">
         <b>Project gallery</b
         ><button onclick="this.closest('dialog').close()">Close ×</button>
       </div>
+      <small>Completed projects · Highlights first</small>
       <div id="index"></div>
     </dialog>
-    <dialog id="large">
+    <dialog id="large" aria-labelledby="label">
       <div class="row">
-        <b id="label"></b><button id="back" aria-label="Previous">←</button
+        <b id="label" aria-live="polite"></b
+        ><button id="back" aria-label="Previous">←</button
         ><button id="forward" aria-label="Next">→</button
         ><button onclick="this.closest('dialog').close()">Close ×</button>
       </div>
       <img alt="" />
       <div id="cap"></div>
+      <div id="resources"></div>
     </dialog>
     <dialog id="commands" aria-label="Command menu">
       <div class="row">

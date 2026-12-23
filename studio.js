@@ -1,27 +1,13 @@
+import { inspect } from "./gallery.js";
 import * as T from "./assets/three.js";
 import { projects, preview } from "./features.js";
 import { catalog } from "./catalog.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)],
   groups = projects,
-  slides = [],
   library = $("#library"),
   large = $("#large"),
   clamp = (v) => Math.max(0, Math.min(1, v));
-let photo = 0;
-function openPhoto(n) {
-  photo = (n + slides.length) % slides.length;
-  const s = slides[photo];
-  $("#large img").src = s.src;
-  $("#large img").alt = s.caption;
-  $("#label").textContent =
-    s.name + " / " + s.label + (s.demo ? " · Demo data" : "");
-  $("#cap").textContent = s.caption;
-  if (!large.open) large.showModal();
-}
-$("#back").onclick = () => openPhoto(photo - 1);
-$("#forward").onclick = () => openPhoto(photo + 1);
-$("#browse").onclick = () => library.showModal();
 groups.forEach((g, i) => {
   let sec = document.createElement("section");
   sec.id = "work" + i;
@@ -58,11 +44,9 @@ groups.forEach((g, i) => {
   tags.textContent = entry?.tags.join("  /  ") || "";
   copy.querySelector("p").after(tags);
   $("#contact").before(sec);
-  const start = slides.length,
-    screen = sec.querySelector(".shot"),
+  const screen = sec.querySelector(".shot"),
     img = screen.firstElementChild;
   g.slides.forEach((s, j) => {
-    slides.push({ ...s, name: g.name });
     let tab = document.createElement("button");
     tab.textContent = s.label;
     const thumb = new Image();
@@ -74,18 +58,13 @@ groups.forEach((g, i) => {
     tab.onclick = () => {
       img.src = preview(s);
       img.alt = s.caption;
-      screen.onclick = () => openPhoto(start + j);
+      screen.onclick = () => inspect(g.name, j);
       for (let b of tab.parentElement.children) {
         b.classList.toggle("on", b === tab);
         b.setAttribute("aria-pressed", String(b === tab));
       }
     };
     if (j === g.cover) tab.click();
-    let card = document.createElement("button");
-    card.innerHTML = '<img loading=lazy alt="">' + g.name + " / " + s.label;
-    card.firstChild.src = preview(s);
-    card.onclick = () => openPhoto(start + j);
-    $("#index").append(card);
   });
 });
 const sections = all("section"),
@@ -148,8 +127,7 @@ window.onkeydown = (e) => {
   if ($("#commands").open) return;
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
   let d = e.key === "ArrowRight" ? 1 : -1;
-  if (large.open) openPhoto(photo + d);
-  else if (!library.open)
+  if (!large.open && !library.open)
     sections[(active + d + sections.length) % sections.length].scrollIntoView();
 };
 window.onpointermove = (e) => {
