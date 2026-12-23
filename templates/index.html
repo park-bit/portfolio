@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "project_card.html" import project_card %}
 {% block content %}
 
 <!-- ══════════════════════════════════════════════
@@ -58,125 +59,16 @@
   <div class="quote-rect2"></div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     #projects (featured - 3 live/deployed)
-══════════════════════════════════════════════ -->
 <section class="sec" id="projects">
   <div class="sh-row">
-    <h2 class="sh"><span class="c">#</span>projects</h2>
-    <a href="/projects" class="view-all" id="view-all-projects">View all <span>→</span></a>
+    <h2 class="sh"><span class="c">#</span>featured projects</h2>
+    <a href="{{ url_for('projects') }}" class="view-all" id="view-all-projects">View all <span>→</span></a>
   </div>
 
   <div class="proj-grid">
-<article class="proj-card reveal" id="proj-antarixsh">
-      <div class="proj-card__banner">
-        <div class="css-banner">
-          <div class="css-banner__grid"></div>
-          <img src="{{ url_for('static', filename='img/icons/antarixsh_icon.png') }}" class="app-icon" alt="Antarixsh Icon">
-        </div>
-      </div>
-      <div class="proj-card__body">
-        <div class="proj-card__tags">
-          <span class="tag" style="border-color:#d4a042;color:#d4a042;">Private Repo</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Next.js</span>
-          <span class="tag">full-stack</span>
-        </div>
-        <h3 class="proj-card__name">Antarixsh</h3>
-        <p class="proj-card__desc">DSA questions tracker and dashboard for competitive programming patterns and streak tracking.</p>
-        <div class="proj-card__btns">
-          <a href="https://antarixsh.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="btn-antarixsh-live">Live ↔</a>
-          <a href="https://github.com/park-bit/Antarixsh" class="btn" target="_blank" rel="noopener" id="btn-antarixsh-github">Github (Private) ↔</a>
-        </div>
-      </div>
-    </article>
-
-<article class="proj-card  reveal" id="proj-leettrack">
-<div class="proj-card__banner">
-        <div class="css-banner">
-          <div class="css-banner__grid"></div>
-          <img src="{{ url_for('static', filename='img/icons/leettrack_icon.jpg') }}" class="app-icon app-icon--wide" alt="LeetTrack Icon">
-        </div>
-      </div>
-      <div class="proj-card__body">
-        <div class="proj-card__tags">
-          <span class="tag">Python</span>
-        </div>
-        <h3 class="proj-card__name">LeetTrack</h3>
-        <p class="proj-card__desc">Leetcode Tracking Bot for Discord. Original repo- https://gitlab.com/park-bit/dsa-chan</p>
-        <div class="proj-card__btns">
-          <a href="https://github.com/park-bit/LeetTrack" class="btn" target="_blank" rel="noopener">Github ↔</a>
-        </div>
-      </div>
-    </article>
-
-<article class="proj-card  reveal" id="proj-chain100">
-<div class="proj-card__banner">
-        <div class="css-banner">
-          <div class="css-banner__grid"></div>
-          <img src="{{ url_for('static', filename='img/icons/chain100_icon.png') }}" class="app-icon" alt="Chain100 Icon">
-        </div>
-      </div>
-      <div class="proj-card__body">
-        <div class="proj-card__tags">
-          <span class="tag">Python</span>
-          <span class="tag">GitHub API</span>
-          <span class="tag">automation</span>
-          <span class="tag">CLI</span>
-        </div>
-        <h3 class="proj-card__name">Chain100</h3>
-        <p class="proj-card__desc">IPTV app with public streaming sources.</p>
-        <div class="proj-card__btns">
-          <a href="https://github.com/park-bit/Chain100" class="btn" target="_blank" rel="noopener" id="btn-chain-github">Github ↔</a>
-        </div>
-      </div>
-    </article>
-
-<article class="proj-card reveal" id="proj-sqlide">
-      <div class="proj-card__banner">
-        <div class="css-banner">
-          <div class="css-banner__grid"></div>
-          <img src="{{ url_for('static', filename='img/icons/sqlide_icon.png') }}" class="app-icon" alt="SQLide Icon">
-        </div>
-      </div>
-      <div class="proj-card__body">
-        <div class="proj-card__tags">
-          <span class="tag">TypeScript</span>
-          <span class="tag">SQLite WASM</span>
-          <span class="tag">Monaco Editor</span>
-        </div>
-        <h3 class="proj-card__name">SQLide</h3>
-        <p class="proj-card__desc">Browser-based online SQL IDE built with SQLite WASM and Monaco Editor - zero backend, runs entirely in-browser.</p>
-        <div class="proj-card__btns">
-          <a href="https://sql-ide.vercel.app" class="btn btn--live" target="_blank" rel="noopener" id="btn-sqlide-live">Live ↔</a>
-          <a href="https://github.com/park-bit/SQLide" class="btn" target="_blank" rel="noopener" id="btn-sqlide-github">Github ↔</a>
-        </div>
-      </div>
-    </article>
-
-<article class="proj-card reveal" id="proj-docmeant">
-      <div class="proj-card__banner">
-        <div class="css-banner">
-          <div class="css-banner__grid"></div>
-          <img src="{{ url_for('static', filename='img/icons/docmeant_icon.png') }}" class="app-icon" alt="DocMeant Icon">
-        </div>
-      </div>
-      <div class="proj-card__body">
-        <div class="proj-card__tags">
-          <span class="tag">Python</span>
-          <span class="tag">OpenAI</span>
-          <span class="tag">FAISS</span>
-          <span class="tag">RAG</span>
-        </div>
-        <h3 class="proj-card__name">DocMeant</h3>
-        <p class="proj-card__desc">Configurable document RAG pipeline with visual flow editor. Supports chunk tuning, embedding models and retrieval strategies.</p>
-        <div class="proj-card__btns">
-          <a href="https://github.com/park-bit/DocMeant" class="btn" target="_blank" rel="noopener" id="btn-docmeant-github">Github ↔</a>
-        </div>
-      </div>
-    </article>
-
-
+    {% for project in featured %}
+    {{ project_card(project) }}
+    {% endfor %}
   </div>
 </section>
 

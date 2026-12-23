@@ -1,10 +1,9 @@
 import os
-import json
 import time
 import requests
 from flask import Flask, render_template, jsonify, request
 from dotenv import load_dotenv
-from functools import lru_cache
+from project_catalog import CONTRIBUTIONS, FEATURED_PROJECTS, PROJECTS, SMALL_PROJECTS
 
 load_dotenv()
 
@@ -15,9 +14,10 @@ GITHUB_TOKEN = os.getenv('GITHUB_TOKEN', '')
 GITHUB_USERNAME = os.getenv('GITHUB_USERNAME', 'park-bit')
 
 GITHUB_HEADERS = {
-    'Authorization': f'Bearer {GITHUB_TOKEN}',
     'Accept': 'application/vnd.github.v3+json',
 }
+if GITHUB_TOKEN:
+    GITHUB_HEADERS['Authorization'] = f'Bearer {GITHUB_TOKEN}'
 
 # ── Static profile data (fallback if API is down) ──────────────────────────────
 STATIC_PROFILE = {
@@ -125,28 +125,6 @@ STATIC_REPOS = [
         'topics': ['gui', 'python', 'tkinter', 'youtube-downloader', 'yt-dlp'],
         'category': 'small',
     },
-    {
-        'name': 'minecraft-gemini-bot',
-        'description': 'AI-powered Minecraft bot leveraging Google Gemini and Mineflayer',
-        'html_url': 'https://github.com/park-bit/minecraft-gemini-bot',
-        'homepage': '',
-        'language': 'JavaScript',
-        'stargazers_count': 1,
-        'fork': False,
-        'topics': ['ai-bot', 'gemini-api', 'minecraft', 'mineflayer', 'nodejs'],
-        'category': 'small',
-    },
-    {
-        'name': 'Chain100',
-        'description': 'IPTV app with public streaming sources',
-        'html_url': 'https://github.com/park-bit/Chain100',
-        'homepage': '',
-        'language': 'JavaScript',
-        'stargazers_count': 1,
-        'fork': False,
-        'topics': [],
-        'category': 'small',
-    },
 ]
 
 SKILLS = {
@@ -175,13 +153,12 @@ def get_github_data():
             headers=GITHUB_HEADERS, timeout=5
         )
         r_repos = requests.get(
-            f'https://api.github.com/user/repos?per_page=100&sort=updated&affiliation=owner',
+            f'https://api.github.com/users/{GITHUB_USERNAME}/repos',
+            params={'per_page': 100, 'sort': 'updated', 'type': 'owner'},
             headers=GITHUB_HEADERS, timeout=5
         )
         if r_user.ok:
             profile = r_user.json()
-            _cache['profile'] = profile
-            _cache['ts'] = now
         else:
             profile = STATIC_PROFILE
 
@@ -189,7 +166,7 @@ def get_github_data():
             raw = r_repos.json()
             repos = []
             for r in raw:
-                if r.get('fork'):
+                if r.get('private') or r.get('fork'):
                     continue
                 repos.append({
                     'name': r['name'],
@@ -202,7 +179,8 @@ def get_github_data():
                     'fork': False,
                     'category': 'complete' if r.get('stargazers_count', 0) >= 2 else 'small',
                 })
-            _cache['repos'] = repos
+            if r_user.ok:
+                _cache.update(profile=profile, repos=repos, ts=now)
         else:
             repos = STATIC_REPOS
     except Exception:
@@ -215,10 +193,7 @@ def get_github_data():
 # ── Routes ─────────────────────────────────────────────────────────────────────
 @app.route('/')
 def home():
-    profile, repos = get_github_data()
-    featured = [r for r in repos if r.get('category') == 'complete'][:3]
-    if not featured:
-        featured = STATIC_REPOS[:3]
+    profile, _ = get_github_data()
     try:
         kanye_quote = [(requests.get('https://api.kanye.rest/', timeout=2).json()['quote'], "Kanye West")]
     except:
@@ -226,25 +201,17 @@ def home():
 
     return render_template('index.html',
                            profile=profile,
-                           repos=repos,
-                           featured=featured,
+                           featured=FEATURED_PROJECTS,
                            skills=SKILLS,
                            quotes=kanye_quote)
 
 
 @app.route('/projects')
 def projects():
-    profile, repos = get_github_data()
-    complete = [r for r in repos if r.get('category') == 'complete']
-    small = [r for r in repos if r.get('category') == 'small']
-    if not complete:
-        complete = [r for r in STATIC_REPOS if r['category'] == 'complete']
-    if not small:
-        small = [r for r in STATIC_REPOS if r['category'] == 'small']
     return render_template('projects.html',
-                           profile=profile,
-                           complete_projects=complete,
-                           small_projects=small)
+                           complete_projects=PROJECTS,
+                           small_projects=SMALL_PROJECTS,
+                           contributions=CONTRIBUTIONS)
 
 
 @app.route('/about-me')

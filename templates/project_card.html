@@ -1,0 +1,36 @@
+{% macro project_card(project, compact=false) %}
+<article class="proj-card{% if compact %} proj-card--sm{% endif %} reveal" id="proj-{{ project.slug }}" aria-labelledby="title-{{ project.slug }}">
+  {% if not compact %}
+  <div class="proj-card__banner">
+    {% if project.cover %}
+    <img class="proj-card__cover" src="{{ url_for('static', filename=project.cover[0]) }}" alt="{{ project.cover[1] }}" loading="lazy">
+    {% else %}
+    <div class="css-banner">
+      {% if project.image %}
+      <img class="app-icon" src="{{ url_for('static', filename=project.image) }}" alt="" loading="lazy">
+      {% elif project.terminal %}
+      <pre class="proj-card__terminal"><code>{{ project.terminal | join('\n') }}</code></pre>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="proj-card__body">
+    <div class="proj-card__tags">
+      {% for tag in project.tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <h3 class="proj-card__name" id="title-{{ project.slug }}">{{ project.name }}</h3>
+    <p class="proj-card__desc">{{ project.description }}</p>
+    {% if project.links %}
+    <div class="proj-card__btns">
+      {% for label, href in project.links %}
+      <a href="{{ href }}" class="btn{% if loop.first and not label.startswith('GitHub') %} btn--live{% endif %}" target="_blank" rel="noopener"
+        aria-label="{{ label }} for {{ project.name }}">{{ label }} <span aria-hidden="true">↗</span></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
