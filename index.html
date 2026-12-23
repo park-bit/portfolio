@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090a0c" />
+    <meta
+      name="description"
+      content="Parth Bhuskade’s open-source projects, contributions and experiments in machine learning, desktop software and infrastructure."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="assets/mark.svg" />
+    <title>park-bit | Parth Bhuskade</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div class="veil"></div>
+    <div id="progress"></div>
+    <nav>
+      <a class="brand" href="#home"
+        ><svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <path d="M4 35V18a7 7 0 1 1 7 7H4M22 5v18a7 7 0 1 0 7-7h-7" /></svg
+        >park-bit</a
+      ><a href="projects.html">Projects</a><button id="browse">Gallery</button
+      ><a href="about.html">About</a
+      ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
+    </nav>
+    <main>
+      <section id="home">
+        <div>
+          <small>Independent developer &nbsp; / &nbsp; India</small>
+          <h1>Hi, I’m<br /><span class="accent">Parth.</span></h1>
+          <p>
+            I build open-source tools for working with data and connecting
+            devices.
+          </p>
+          <a class="pill" href="#work0">Explore work <span>↓</span></a>
+          <a class="secondary" href="projects.html">All projects</a>
+        </div>
+      </section>
+      <section id="contact">
+        <div>
+          <small>About &nbsp; / &nbsp; Contact</small>
+          <h2>Parth Bhuskade</h2>
+          <p>
+            I’m a developer based in India working across machine learning,
+            desktop software and infrastructure. I’m open to collaborations.
+          </p>
+          <div class="row">
+            <a class="pill" href="mailto:parthbhuskade@proton.me"
+              >Email me
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+              >
+                <path d="M2 14 14 2M3 2h11v11" /></svg></a
+            ><a href="https://github.com/park-bit"
+              >GitHub
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+              >
+                <path d="M2 14 14 2M3 2h11v11" /></svg></a
+            ><a href="about.html">About me</a
+            ><a href="assets/resume.pdf">Résumé</a
+            ><a href="#home">Back to top ↑</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="dots"></div>
+    <footer>
+      <span id="current"></span><button id="motion"></button
+      ><a id="next" href="#work0">Scroll ↓</a>
+    </footer>
+    <dialog id="library">
+      <div class="row">
+        <b>Project gallery</b
+        ><button onclick="this.closest('dialog').close()">Close ×</button>
+      </div>
+      <div id="index"></div>
+    </dialog>
+    <dialog id="large">
+      <div class="row">
+        <b id="label"></b><button id="back" aria-label="Previous">←</button
+        ><button id="forward" aria-label="Next">→</button
+        ><button onclick="this.closest('dialog').close()">Close ×</button>
+      </div>
+      <img alt="" />
+      <div id="cap"></div>
+    </dialog>
+    <dialog id="commands" aria-label="Command menu">
+      <div class="row">
+        <input
+          id="cmd"
+          placeholder="Search or type help"
+          aria-label="Search or enter command"
+          autocomplete="off"
+        /><button id="closecmd">Esc</button>
+      </div>
+      <div id="output" aria-live="polite"></div>
+    </dialog>
+    <script type="module" src="common.js"></script>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

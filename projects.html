@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090a0c" />
+    <meta
+      name="description"
+      content="Parth Bhuskade’s open-source projects, contributions and experiments in machine learning, desktop software and infrastructure."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="assets/mark.svg" />
+    <title>park-bit | Project directory</title>
+  </head>
+  <body class="inside">
+    <nav>
+      <a class="brand" href="./"
+        ><svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <path d="M4 35V18a7 7 0 1 1 7 7H4M22 5v18a7 7 0 1 0 7-7h-7" /></svg
+        >park-bit</a
+      ><a href="projects.html">Projects</a><a href="./#gallery">Gallery</a
+      ><a href="about.html">About</a
+      ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
+    </nav>
+    <main>
+      <small>Work / Index</small>
+      <h1>All projects</h1>
+      <div class="filters">
+        <input
+          type="search"
+          id="find"
+          placeholder="Search by name or technology"
+          aria-label="Search projects"
+        /><select id="category" aria-label="Project type">
+          <option>All work</option>
+          <option>Projects</option>
+          <option>Small builds</option>
+          <option>Contributions</option>
+        </select>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="results"></div>
+    </main>
+    <div class="end">
+      <a href="./">Studio</a
+      ><a href="mailto:parthbhuskade@proton.me">parthbhuskade@proton.me</a>
+    </div>
+    <dialog id="commands" aria-label="Command menu">
+      <div class="row">
+        <input
+          id="cmd"
+          placeholder="Search or type help"
+          aria-label="Search or enter command"
+          autocomplete="off"
+        /><button id="closecmd">Esc</button>
+      </div>
+      <div id="output" aria-live="polite"></div>
+    </dialog>
+    <script type="module" src="common.js"></script>
+  </body>
+</html>
