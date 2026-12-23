@@ -1,5 +1,6 @@
 import * as T from "./assets/three.js";
-import { projects } from "./features.js";
+import { projects, preview } from "./features.js";
+import { catalog } from "./catalog.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)],
   groups = projects,
@@ -24,17 +25,14 @@ $("#browse").onclick = () => library.showModal();
 groups.forEach((g, i) => {
   let sec = document.createElement("section");
   sec.id = "work" + i;
+  sec.dataset.repo = g.repo;
   sec.className = "panel";
   sec.innerHTML =
     "<div class=copy><small>0" +
     (i + 1) +
     " / " +
-    [
-      "Developer tools",
-      "Local networking · Demo data",
-      "Trip planning · Demo data",
-      "Machine learning",
-    ][i] +
+    g.type +
+    (g.slides[0].demo ? " · Demo data" : "") +
     "</small><h2>" +
     g.name +
     "</h2><p>" +
@@ -44,6 +42,21 @@ groups.forEach((g, i) => {
     '">View source</a></div><div class=display><button class=shot aria-label="Inspect ' +
     g.name +
     ' screenshot"><img loading=lazy></button><div class=tools></div></div>';
+  sec.style.setProperty("--tint", g.color);
+  const entry = catalog.find((p) => p.name === g.name);
+  const copy = sec.querySelector(".copy");
+  const live = entry?.links.find(([label]) => label !== "GitHub");
+  if (live) {
+    const link = document.createElement("a");
+    link.href = live[1];
+    link.textContent = live[0];
+    link.className = "secondary";
+    copy.append(link);
+  }
+  const tags = document.createElement("div");
+  tags.className = "stack";
+  tags.textContent = entry?.tags.join("  /  ") || "";
+  copy.querySelector("p").after(tags);
   $("#contact").before(sec);
   const start = slides.length,
     screen = sec.querySelector(".shot"),
@@ -52,23 +65,31 @@ groups.forEach((g, i) => {
     slides.push({ ...s, name: g.name });
     let tab = document.createElement("button");
     tab.textContent = s.label;
+    const thumb = new Image();
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    thumb.src = preview(s);
+    tab.prepend(thumb);
     sec.querySelector(".tools").append(tab);
     tab.onclick = () => {
-      img.src = s.src;
+      img.src = preview(s);
       img.alt = s.caption;
       screen.onclick = () => openPhoto(start + j);
-      for (let b of tab.parentElement.children)
+      for (let b of tab.parentElement.children) {
         b.classList.toggle("on", b === tab);
+        b.setAttribute("aria-pressed", String(b === tab));
+      }
     };
-    if (!j) tab.click();
+    if (j === g.cover) tab.click();
     let card = document.createElement("button");
     card.innerHTML = '<img loading=lazy alt="">' + g.name + " / " + s.label;
-    card.firstChild.src = s.src;
+    card.firstChild.src = preview(s);
     card.onclick = () => openPhoto(start + j);
     $("#index").append(card);
   });
 });
 const sections = all("section"),
+  last = sections.length - 1,
   names = ["Studio", ...groups.map((g) => g.name), "About"];
 sections.forEach((s, i) => {
   let a = document.createElement("a");
@@ -86,21 +107,21 @@ function scroll() {
   const dist = sections.map((s) => s.getBoundingClientRect().top);
   let n = dist.findLastIndex((y) => y <= 0);
   n = Math.max(n, 0);
-  target = n + (n === 5 ? 0 : clamp(-dist[n] / (dist[n + 1] - dist[n])));
-  $("#progress").style.width = target * 20 + "%";
+  target = n + (n === last ? 0 : clamp(-dist[n] / (dist[n + 1] - dist[n])));
+  $("#progress").style.width = (target * 100) / last + "%";
   if (active !== Math.round(target)) {
     active = Math.round(target);
     $("#current").textContent = "0" + active + " / " + names[active];
     all("#dots a").forEach((a, i) => a.classList.toggle("on", active === i));
-    $("#next").href = "#" + sections[(active + 1) % 6].id;
-    $("#next").textContent = active === 5 ? "Top ↑" : "Scroll ↓";
+    $("#next").href = "#" + sections[(active + 1) % sections.length].id;
+    $("#next").textContent = active === last ? "Top ↑" : "Scroll ↓";
   }
   sections.forEach((s, i) => {
     const amount = still
       ? 0
       : clamp(Math.abs(dist[i] / innerHeight) * 1.32 - 0.12);
     s.style.opacity = 1 - amount * 0.88;
-    if (i > 0 && i < 5)
+    if (i > 0 && i < last)
       s.querySelector(".shot").style.transform =
         "rotateY(" + -amount * 20 + "deg) scale(" + (1 - 0.12 * amount) + ")";
   });
@@ -115,7 +136,9 @@ $("#motion").onclick = () => {
   mode();
 };
 mode();
-if (location.hash === "#gallery") library.showModal();
+const linked = groups.findIndex((p) => p.repo === location.hash.slice(1));
+if (linked >= 0) sections[linked + 1].scrollIntoView({ behavior: "instant" });
+else if (location.hash === "#gallery") library.showModal();
 else if (location.hash)
   document
     .getElementById(location.hash.slice(1))
@@ -126,7 +149,8 @@ window.onkeydown = (e) => {
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
   let d = e.key === "ArrowRight" ? 1 : -1;
   if (large.open) openPhoto(photo + d);
-  else if (!library.open) sections[(active + d + 6) % 6].scrollIntoView();
+  else if (!library.open)
+    sections[(active + d + sections.length) % sections.length].scrollIntoView();
 };
 window.onpointermove = (e) => {
   px = e.clientX / innerWidth - 0.5;
@@ -182,8 +206,8 @@ col*=1.-.56*seam;
 gl_FragColor=vec4(mix(col,vec3(.06,.065,.07),smoothstep(6.,34.,distance(cameraPosition,v))),1.);
 }`,
   });
-  box(0, -0.11, -32, 32, 0.2, 120, floor);
-  for (let i = 0; i < 30; i++) {
+  box(0, -0.11, -7 * last, 32, 0.2, 14 * last + 60, floor);
+  for (let i = 0; i < 4 * last + 12; i++) {
     let z = 14 - i * 3.5;
     for (let side of [-1, 1]) {
       box(side * 8, 5, z, 1.4, 10, 1.35, dark);
@@ -212,7 +236,7 @@ gl_FragColor=vec4(mix(col,vec3(.06,.065,.07),smoothstep(6.,34.,distance(cameraPo
     }
     box(0, 10.5, z, 4, 0.1, 3.55, white);
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < sections.length; i++) {
     let z = -14 * i;
     for (let k = 0; k < 3; k++) {
       let disc = mesh(
@@ -249,7 +273,7 @@ gl_FragColor=vec4(mix(col,vec3(.06,.065,.07),smoothstep(6.,34.,distance(cameraPo
     opacity: 0.15,
     depthWrite: false,
   });
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < sections.length; i++) {
     let sp = new T.Sprite(spriteMat);
     sp.position.set(2, 3, -14 * i - 2);
     sp.scale.set(15, 14, 1);

@@ -1,4 +1,4 @@
-export const projects = [
+const existing = [
   {
     repo: "SQLide",
     name: "SQLide",
@@ -84,3 +84,63 @@ export const projects = [
     ],
   },
 ];
+
+const spend = {
+  name: "Scrawny-Spend",
+  repo: "Scrawny-Spend",
+  desc: "See where the month’s money went. Switch from category totals to a year of spending trends, then drill into the biggest expenses.",
+  slides: [
+    {
+      src: "assets/spend.png",
+      label: "Breakdown",
+      caption: "Expenses split across seven categories.",
+      demo: true,
+    },
+    {
+      src: "assets/Trends.png",
+      label: "Trends",
+      caption:
+        "A year of monthly spending and changes from the previous month.",
+      demo: true,
+    },
+    {
+      src: "assets/Categories.png",
+      label: "Categories",
+      caption: "Ranked totals for food, travel, shopping and more.",
+      demo: true,
+    },
+  ],
+};
+const solar = {
+  name: "S0ulmon",
+  repo: "S0ulmon",
+  desc: "Monitor two solar inverters in one place. Compare daily production, check which devices are online and spot low-output days in the 90-day history.",
+  slides: [
+    {
+      src: "assets/solar.png",
+      label: "Power output",
+      caption: "Production from two solar inverters over seven days.",
+      demo: true,
+    },
+    {
+      src: "assets/solar-history.png",
+      label: "Heatmap",
+      caption: "Daily generation intensity over 90 days.",
+      demo: true,
+    },
+  ],
+};
+const metadata = {
+  "skyline-index": ["Aviation analytics", "#fbb64a", 2],
+  SQLide: ["Developer tools", "#72cbbb", 0],
+  ForwardClash: ["Local networking", "#ed98b7", 0],
+  Kompose: ["Trip planning", "#c6b5ff", 0],
+  "Scrawny-Spend": ["Personal finance", "#ffb33d", 0],
+  S0ulmon: ["Solar monitoring", "#61c49c", 0],
+};
+export const projects = [spend, ...existing, solar].map((g) => {
+  const [type, color, cover] = metadata[g.repo];
+  return { ...g, type, color, cover };
+});
+export const preview = (slide) =>
+  slide.src.replace("assets/", "assets/previews/").replace(".png", ".webp");

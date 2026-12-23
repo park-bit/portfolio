@@ -12,7 +12,7 @@
     <link rel="icon" href="assets/mark.svg" />
     <title>park-bit | Project directory</title>
   </head>
-  <body class="inside">
+  <body class="inside collection">
     <nav>
       <a class="brand" href="./"
         ><svg
@@ -28,8 +28,28 @@
       ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
     </nav>
     <main>
-      <small>Work / Index</small>
-      <h1>All projects</h1>
+      <div
+        class="showcase"
+        aria-label="Featured projects"
+        role="region"
+        aria-roledescription="carousel"
+      >
+        <div class="showhead">
+          <small>Selected work</small
+          ><a href="#directory">Browse all projects ↓</a>
+        </div>
+        <div id="deck"></div>
+        <div class="showbar">
+          <button id="previous" aria-label="Previous project">←</button>
+          <div aria-live="polite">
+            <a id="visit"></a>
+            <div id="subhead"></div>
+          </div>
+          <button id="advance" aria-label="Next project">→</button>
+        </div>
+        <div id="steps"></div>
+      </div>
+      <h1 id="directory">All projects</h1>
       <div class="filters">
         <input
           type="search"
@@ -62,5 +82,6 @@
       <div id="output" aria-live="polite"></div>
     </dialog>
     <script type="module" src="common.js"></script>
+    <script type="module" src="showcase.js"></script>
   </body>
 </html>

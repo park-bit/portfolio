@@ -1,3 +1,4 @@
+import { projects } from "./features.js";
 import { catalog } from "./catalog.js";
 const $ = (s) => document.querySelector(s);
 function element(parent, tag, text, href) {
@@ -29,6 +30,7 @@ if ($("#results")) {
     results.replaceChildren();
     for (const item of entries) {
       const article = element(results, "article", "");
+      const featured = projects.find((g) => g.name === item.name);
       element(article, "small", item.category);
       element(article, "h2", item.name);
       element(article, "p", item.description);
@@ -40,6 +42,8 @@ if ($("#results")) {
           render();
           field.focus();
         };
+      if (featured)
+        element(article, "a", "Explore in 3D", "./#" + featured.repo);
       for (const [label, url] of item.links) element(article, "a", label, url);
     }
   }
