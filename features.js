@@ -28,13 +28,21 @@ const existing = [
       {
         src: "assets/ForwardClash0.png",
         label: "Device hub",
-        caption: "Phone status, playback and clipboard controls.",
+        caption:
+          "The paired phone and desktop with shortcuts for sharing files and clipboard content.",
         demo: true,
       },
       {
         src: "assets/ForwardClash1.png",
         label: "Command menu",
         caption: "Quick actions for the paired device.",
+        demo: true,
+      },
+      {
+        src: "assets/ForwardClash3.png",
+        label: "Transfers",
+        caption:
+          "Stage files for the phone, browse folders on the PC and review incoming transfers.",
         demo: true,
       },
       {
