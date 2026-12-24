@@ -18,27 +18,27 @@ groups.forEach((g, i) => {
     (i + 1) +
     " / " +
     g.type +
-    (g.slides[0].demo ? " · Demo data" : "") +
+    (g.note ? " · " + g.note : "") +
     "</small><h2>" +
     g.name +
     "</h2><p>" +
     g.desc +
-    '</p><a class=pill href="https://github.com/park-bit/' +
-    g.repo +
-    '">View source</a></div><div class=display><button class=shot aria-label="Inspect ' +
+    '</p></div><div class=display><button class=shot aria-label="Inspect ' +
     g.name +
     ' screenshot"><img loading=lazy></button><div class=tools></div></div>';
   sec.style.setProperty("--tint", g.color);
   const entry = catalog.find((p) => p.name === g.name);
   const copy = sec.querySelector(".copy");
-  const live = entry?.links.find(([label]) => label !== "GitHub");
-  if (live) {
+  const links = [...entry.links].sort(
+    ([a], [b]) => Number(b === "GitHub") - Number(a === "GitHub"),
+  );
+  links.forEach(([label, url], index) => {
     const link = document.createElement("a");
-    link.href = live[1];
-    link.textContent = live[0];
-    link.className = "secondary";
+    link.href = url;
+    link.textContent = label === "GitHub" ? "View source" : label;
+    link.className = index ? "secondary" : "pill";
     copy.append(link);
-  }
+  });
   const tags = document.createElement("div");
   tags.className = "stack";
   tags.textContent = entry?.tags.join("  /  ") || "";

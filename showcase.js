@@ -37,8 +37,7 @@ function select(index) {
   });
   $("#visit").textContent = g.name;
   $("#visit").href = "./#" + g.repo;
-  $("#subhead").textContent =
-    g.type + (g.slides[g.cover].demo ? " · Demo data" : "");
+  $("#subhead").textContent = g.type + (g.note ? " · " + g.note : "");
 }
 $("#advance").onclick = () => select(current + 1);
 $("#previous").onclick = () => select(current - 1);

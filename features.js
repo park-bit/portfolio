@@ -22,6 +22,7 @@ const existing = [
   {
     repo: "ForwardClash",
     name: "ForwardClash",
+    note: "UI preview · Demo data",
     desc: "Move files between a phone and a computer over local Wi-Fi, with transfers that can resume after a disconnect.",
     slides: [
       {
@@ -130,7 +131,28 @@ const solar = {
     },
   ],
 };
+const antarixsh = {
+  repo: "Antarixsh",
+  name: "Antarixsh",
+  note: "Local build",
+  desc: "Choose a problem by topic, write a solution beside the examples, then try a timed round or challenge a friend.",
+  slides: [
+    {
+      src: "assets/antar-editor.png",
+      label: "Code editor",
+      caption:
+        "Two Sum in the Python editor with an example solution. Captured locally with the bundled problem set.",
+    },
+    {
+      src: "assets/antar-sheet.png",
+      label: "Problem sheet",
+      caption:
+        "Browse the 36 published problems in the local sample dataset by topic and difficulty.",
+    },
+  ],
+};
 const metadata = {
+  Antarixsh: ["Competitive coding", "#94d7ae", 0],
   "skyline-index": ["Aviation analytics", "#fbb64a", 2],
   SQLide: ["Developer tools", "#72cbbb", 0],
   ForwardClash: ["Local networking", "#ed98b7", 0],
@@ -138,9 +160,15 @@ const metadata = {
   "Scrawny-Spend": ["Personal finance", "#ffb33d", 0],
   S0ulmon: ["Solar monitoring", "#61c49c", 0],
 };
-export const projects = [spend, ...existing, solar].map((g) => {
+export const projects = [spend, ...existing, solar, antarixsh].map((g) => {
   const [type, color, cover] = metadata[g.repo];
-  return { ...g, type, color, cover };
+  return {
+    ...g,
+    type,
+    color,
+    cover,
+    note: g.note ?? (g.slides[cover].demo ? "Demo data" : ""),
+  };
 });
 export const preview = (slide) =>
   slide.src.replace("assets/", "assets/previews/").replace(".png", ".webp");

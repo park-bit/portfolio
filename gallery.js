@@ -19,12 +19,7 @@ const selection = [
   ],
   ["sqlide", "Browser database"],
   ["kompose", "Travel planning"],
-  [
-    "antarixsh",
-    "Competitive coding",
-    "#ffa788",
-    '<path d="m108 71-51 44 51 44 M252 71l51 44-51 44 M197 36l-46 89h34l-22 69 53-91h-36z"/>',
-  ],
+  ["antarixsh", "Competitive coding"],
   ["s0ulmon", "Solar monitoring"],
   [
     "entryclash",
@@ -60,11 +55,11 @@ const slides = [];
 let photo = 0;
 function openPhoto(n) {
   photo = (n + slides.length) % slides.length;
-  const { entry, slide } = slides[photo];
+  const { entry, slide, note } = slides[photo];
   $("#large img").src = slide.src;
   $("#large img").alt = slide.caption;
   $("#label").textContent =
-    entry.name + " / " + slide.label + (slide.demo ? " · Demo data" : "");
+    entry.name + " / " + slide.label + (note ? " · " + note : "");
   $("#cap").textContent = slide.caption;
   const links = $("#resources");
   links.replaceChildren();
@@ -96,7 +91,7 @@ selection.forEach(([slug, type, color, paths], i) => {
   const start = slides.length;
   for (let j = 0; j < images.length; j++) {
     const index = (cover + j) % images.length;
-    slides.push({ entry, slide: images[index], index });
+    slides.push({ entry, slide: images[index], index, note: feature?.note });
   }
   const card = document.createElement("button");
   const img = new Image();
