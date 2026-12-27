@@ -27,7 +27,7 @@
     <div class="proj-card__btns">
       {% for label, href in project.links %}
       <a href="{{ href }}" class="btn{% if loop.first and not label.startswith('GitHub') %} btn--live{% endif %}" target="_blank" rel="noopener"
-        aria-label="{{ label }} for {{ project.name }}">{{ label }} <span aria-hidden="true">↗</span></a>
+        aria-label="{{ label }} for {{ project.name }}">{{ label }} <span aria-hidden="true"><i aria-hidden="true">→</i></span></a>
       {% endfor %}
     </div>
     {% endif %}

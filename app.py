@@ -136,7 +136,7 @@ SKILLS = {
     'Other': ['REST APIs', 'WebSockets', 'DSP / Audio', 'Desktop Apps (Tkinter)'],
 }
 
-# Quotes are now fetched dynamically in the routes
+
 
 # ── GitHub API helpers ─────────────────────────────────────────────────────────
 _cache = {'profile': None, 'repos': None, 'ts': 0}
@@ -193,17 +193,7 @@ def get_github_data():
 # ── Routes ─────────────────────────────────────────────────────────────────────
 @app.route('/')
 def home():
-    profile, _ = get_github_data()
-    try:
-        kanye_quote = [(requests.get('https://api.kanye.rest/', timeout=2).json()['quote'], "Kanye West")]
-    except:
-        kanye_quote = [("I'm nice at ping pong", "Kanye West")]
-
-    return render_template('index.html',
-                           profile=profile,
-                           featured=FEATURED_PROJECTS,
-                           skills=SKILLS,
-                           quotes=kanye_quote)
+    return render_template('index.html', featured=FEATURED_PROJECTS)
 
 
 @app.route('/projects')
@@ -225,7 +215,6 @@ def about():
 
 @app.route('/contacts', methods=['GET', 'POST'])
 def contacts():
-    profile, repos = get_github_data()
     success = False
     error = None
     if request.method == 'POST':
@@ -235,17 +224,21 @@ def contacts():
         if name and email and message:
             discord_url = os.getenv('DISCORD_WEBHOOK_URL')
             if discord_url:
-                discord_data = {
-                    "content": f"**New Contact Message from Portfolio!! @761809603670441994**\n**Name:** {name}\n**Email:** {email}\n**Message:**\n{message}"
+                subject = request.form.get('subject', '').strip()
+                payload = {
+                    "content": f"**Portfolio contact**\n{name} <{email}>\n{subject}\n{message}",
+                    "allowed_mentions": {"parse": []},
                 }
                 try:
-                    requests.post(discord_url, json=discord_data, timeout=5)
-                except Exception as e:
-                    print(f"Discord Webhook Error: {e}")
-            success = True
+                    response = requests.post(discord_url, json=payload, timeout=5)
+                    success = 200 <= response.status_code < 300
+                except requests.RequestException:
+                    app.logger.warning("Portfolio contact webhook unavailable")
+            if not success:
+                error = 'Delivery failed. Please email parthbhuskade@proton.me.'
         else:
             error = 'Please fill in all required fields.'
-    return render_template('contact.html', profile=profile, success=success, error=error)
+    return render_template('contact.html', success=success, error=error)
 
 
 @app.route('/api/github')

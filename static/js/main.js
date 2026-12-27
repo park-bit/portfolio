@@ -1,93 +1,109 @@
-/* park-bit - main.js
-   Scroll-reveal · Quote rotator · Stat counters · Mobile nav · Active nav
-*/
+const canvas = document.querySelector('canvas');
+if (canvas) initGlobe(canvas);
 
-/* ── Burger / mobile nav ─────────────────────────────────────────────── */
-const burger = document.getElementById('nav-burger');
-const links  = document.getElementById('nav-links');
-if (burger && links) {
-  burger.addEventListener('click', () => {
-    links.classList.toggle('open');
-  });
-  // Close on any link click
-  links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => links.classList.remove('open'));
-  });
-}
+async function initGlobe(canvas) {
+  const ctx = canvas.getContext('2d');
+  const button = canvas.nextElementSibling.querySelector('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const {sin,cos,PI} = Math;
+  const rad = PI/180;
+  const point = (lat,lon) => [cos(lat*rad)*sin(lon*rad),sin(lat*rad),cos(lat*rad)*cos(lon*rad)];
+  // Natural Earth 1:110m public domain land polygons sampled along parallels.
+  const land = await fetch('/static/land.json').then(r=>r.json()).catch(()=>[]);
+  const dots = land.flatMap(([lat,count,row])=>row.map(i=>point(lat,360*i/count-180)));
+  const sample = fn => Array.from({length:181},(_,i)=>fn(i/180));
+  const grid = [];
+  for(let i=-75;i<=75;i+=15) grid.push(sample(t=>point(i,t*360)));
+  for(let i=0;i<360;i+=15) grid.push(sample(t=>point(t*180-90,i)));
 
-/* ── Scroll-reveal ───────────────────────────────────────────────────── */
-const revealItems = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      // stagger siblings by index
-      const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
-      const idx = siblings.indexOf(e.target);
-      setTimeout(() => e.target.classList.add('visible'), idx * 80);
-      revealObs.unobserve(e.target);
+  const origin = point(19,73);
+  const routes = [[51,0],[-34,151],[36,140],[-26,28],[1,104],[40,116],[30,31],[56,38]].map(([lat,lon])=>{
+    const end = point(lat,lon);
+    return sample(t=>{
+      const v = origin.map((x,i)=>x*(1-t)+end[i]*t);
+      const scale = (1+.28*sin(PI*t))/Math.hypot(...v);
+      return v.map(x=>x*scale);
+    });
+  });
+  const accent = getComputedStyle(document.body).getPropertyValue('--accent');
+  let elapsed=0, last=0, frame, visible=false, playing=!motion.matches;
+  let pointer=0, tilt=0;
+
+  function draw(){
+    const angle = 1.08+.18*sin(elapsed/4100)+pointer*.28+scrollY/1200;
+    const pitch = .36+tilt*.2;
+    const a=cos(angle), b=sin(angle), c=cos(pitch), d=sin(pitch);
+    function rotate([x,y,z]){
+      const depth=x*b+z*a;
+      return [x*a-z*b,depth*d-y*c,depth*c+y*d];
     }
-  });
-}, { threshold: 0.08 });
-revealItems.forEach(el => revealObs.observe(el));
-
-/* ── Stat counters ───────────────────────────────────────────────────── */
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target, 10);
-  if (!target) return;
-  let start = 0;
-  const step = Math.ceil(target / 40);
-  const timer = setInterval(() => {
-    start = Math.min(start + step, target);
-    el.textContent = start;
-    if (start >= target) clearInterval(timer);
-  }, 30);
-}
-const counterObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      animateCounter(e.target);
-      counterObs.unobserve(e.target);
+    ctx.clearRect(-300,-300,600,600);
+    ctx.beginPath();
+    ctx.arc(0,0,230,0,2*PI);
+    ctx.strokeStyle=accent;
+    ctx.lineWidth=.85;
+    ctx.stroke();
+    function trace(path){
+      let pen=false;
+      for(const p of path){
+        const [x,y,z]=rotate(p);
+        if(z<0 && x*x+y*y<1){pen=false;continue}
+        if(pen) ctx.lineTo(x*230,y*230);
+        else ctx.moveTo(x*230,y*230);
+        pen=true;
+      }
     }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
-
-/* ── Quote rotator ───────────────────────────────────────────────────── */
-const qText   = document.getElementById('quote-text');
-const qAuthor = document.getElementById('quote-author');
-if (qText && qAuthor) {
-  setInterval(async () => {
-    try {
-      const res = await fetch('https://api.kanye.rest/');
-      const data = await res.json();
-      qText.style.opacity = qAuthor.style.opacity = '0';
-      setTimeout(() => {
-        qText.textContent   = data.quote;
-        qAuthor.textContent = '- Kanye West';
-        qText.style.opacity = qAuthor.style.opacity = '1';
-      }, 350);
-    } catch (e) {
-      console.error('Error fetching quote', e);
+    ctx.globalAlpha=.27;
+    ctx.beginPath();
+    grid.forEach(trace);
+    ctx.stroke();
+    ctx.globalAlpha=1;
+    ctx.fillStyle=accent;
+    for(const p of dots){
+      const [x,y,z]=rotate(p);
+      if(z>0) ctx.fillRect(x*230-1.42,y*230-1.42,2.84,2.84);
     }
-  }, 6500);
-}
-
-/* ── Status pill rotator ─────────────────────────────────────────────── */
-const statuses = [
-  'Exploring LLM tooling',
-  'Building with RAG',
-  'DSP audio experiments',
-  'Open to freelance',
-];
-let sIdx = 0;
-const statusEl = document.getElementById('status-text');
-if (statusEl) {
-  setInterval(() => {
-    sIdx = (sIdx + 1) % statuses.length;
-    statusEl.style.opacity = '0';
-    setTimeout(() => {
-      statusEl.textContent = statuses[sIdx];
-      statusEl.style.opacity = '1';
-    }, 300);
-  }, 4000);
+    ctx.lineWidth=1.45;
+    routes.forEach((path,i)=>{
+      ctx.beginPath();
+      trace(path);
+      ctx.stroke();
+      for(const j of [0,180,Math.floor((elapsed/35+39*i)%180)]){
+        const [x,y,z]=rotate(path[j]);
+        if(z<0 && x*x+y*y<1) continue;
+        ctx.beginPath();
+        ctx.arc(x*230,y*230,j===0?6:4,0,2*PI);
+        ctx.fillStyle=j===0||j===180?'#21221e':accent;
+        ctx.fill();
+      }
+    });
+  }
+  function tick(now){
+    if(now-last>=32){
+      elapsed+=Math.min(now-last,64);
+      last=now;
+      draw();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    button.textContent=playing?'Pause':'Play';
+    button.setAttribute("aria-label", button.textContent + " globe animation");
+    if(visible && playing) frame=requestAnimationFrame(tick);
+    else draw();
+  }
+  button.onclick=()=>{playing=!playing;sync()};
+  motion.onchange=()=>{playing=!motion.matches;sync()};
+  canvas.onpointermove=e=>{
+    pointer=e.offsetX/canvas.clientWidth-.5;
+    tilt=e.offsetY/canvas.clientHeight-.5;
+  };
+  new ResizeObserver(()=>{
+    const size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
+    canvas.width=canvas.height=size;
+    ctx.setTransform(size/600,0,0,size/600,size/2,size/2);
+    draw();
+  }).observe(canvas);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
 }

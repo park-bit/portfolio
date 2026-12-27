@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="page-hdr">
-  <h1 class="pt"><span class="c">/</span>projects</h1>
+  <h1 class="pt">Projects</h1>
   <nav class="project-nav" aria-label="Project sections">
     <a href="#complete-apps" class="btn">Applications</a>
     <a href="#small-projects" class="btn">Tools &amp; experiments</a>
@@ -12,7 +12,7 @@
 </div>
 
 <section class="sec" id="complete-apps">
-  <h2 class="sh"><span class="c">#</span>applications</h2>
+  <h2 class="sh">applications</h2>
   <div class="proj-grid">
     {% for project in complete_projects %}
     {{ project_card(project) }}
@@ -21,7 +21,7 @@
 </section>
 
 <section class="sec" id="small-projects">
-  <h2 class="sh"><span class="c">#</span>tools &amp; experiments</h2>
+  <h2 class="sh">tools &amp; experiments</h2>
   <div class="proj-grid proj-grid--sm">
     {% for project in small_projects %}
     {{ project_card(project, compact=true) }}
@@ -30,7 +30,7 @@
 </section>
 
 <section class="sec" id="contributions">
-  <h2 class="sh"><span class="c">#</span>open-source contributions</h2>
+  <h2 class="sh">open-source contributions</h2>
   <div class="proj-grid proj-grid--sm">
     {% for project in contributions %}
     {{ project_card(project, compact=true) }}

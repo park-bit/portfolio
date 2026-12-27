@@ -2,7 +2,7 @@
 {% block content %}
 
 <div class="page-hdr">
-  <h1 class="pt"><span class="c">/</span>contacts</h1>
+  <h1 class="pt">Contact</h1>
   <p class="ps">Let's work together</p>
 </div>
 
@@ -20,7 +20,6 @@
         in AI/ML engineering and DevOps.
       </p>
       <p>
-        Whether it's a quick consultation or a long-term collaboration, let's talk.
       </p>
 
       <div class="contact-links" id="contact-links-list">
@@ -66,15 +65,15 @@
       <div class="form-field">
         <label for="cf-message">Message</label>
         <textarea id="cf-message" name="message" rows="7" placeholder="Tell me about your project or idea ..."
-          required></textarea>
+          required>{{ request.form.get("message", "") if error else "" }}</textarea>
       </div>
       <button type="submit" class="form-submit" id="contact-submit-btn">Send message →</button>
 
       {% if success %}
-      <p style="color:var(--green);font-size:.82rem;margin-top:6px;">✓ Message sent! I'll get back to you soon.</p>
+      <p style="color:var(--green);font-size:.82rem;margin-top:6px;">Message sent! I'll get back to you soon.</p>
       {% endif %}
       {% if error %}
-      <p style="color:#e06c75;font-size:.82rem;margin-top:6px;">✗ {{ error }}</p>
+      <p style="color:var(--accent);font-size:.82rem;margin-top:6px;">{{ error }}</p>
       {% endif %}
     </form>
 

@@ -1,171 +1,26 @@
 {% extends "base.html" %}
 {% from "project_card.html" import project_card %}
 {% block content %}
-
-<!-- ══════════════════════════════════════════════
-     HERO
-══════════════════════════════════════════════ -->
-<section class="hero wrap" id="home">
-  <!-- LEFT: text -->
-  <div class="hero__text">
-    <h1>
-      Hi, I'm <strong>Parth B</strong><br>
-      &lt; AI <span class="c">·</span> ML <span class="c">·</span> DS &gt; &amp;<br>
-      DevOps engineer
-    </h1>
-    <p class="hero__bio">
-      just a dev building ai & systems.<br>
-      i write code that actually works.
-    </p>
-    <div class="hero__ctas">
-      <a href="/contacts" class="btn btn--cta" id="hero-contact-btn">Contact me !!</a>
-      <a href="/projects" class="btn" id="hero-projects-btn">View works →</a>
-      <a href="{{ url_for('static', filename='resume.pdf') }}" class="btn" target="_blank" rel="noopener">View Resume →</a>
-    </div>
+<section class="hero">
+  <div>
+    <small>ML &amp; systems engineer &nbsp; / &nbsp; India</small>
+    <h1>Parth<br>Bhuskade<span>.</span></h1>
+    <p>I build forecasting models, search tools and the infrastructure that runs them.</p>
+    <a class="jump" href="#projects">Selected work ↓</a>
   </div>
-
-  <!-- RIGHT: avatar + geometric decorations -->
-  <div class="hero__img-wrap">
-    <div class="hero__rect2"></div>
-    <div class="hero__rect1"></div>
-    <img
-      class="hero__avatar"
-      src="{{ profile.avatar_url }}"
-      alt="Parth B"
-      id="hero-avatar"
-    >
-    <div class="hero__dots"></div>
-    <div class="hero__dots2"></div>
-    <div class="hero__status" id="hero-status">
-      <span class="dot-green"></span>
-      <span id="status-text">Exploring LLM tooling</span>
-    </div>
-  </div>
+  <figure>
+    <canvas aria-label="Rotating globe with illustrative flight paths from India"></canvas>
+    <figcaption><a href="#proj-skyline-index">Skyline Index ↓</a><button aria-label="Pause globe animation" type="button">Pause</button></figcaption>
+  </figure>
 </section>
-
-<!-- ══════════════════════════════════════════════
-     QUOTE
-══════════════════════════════════════════════ -->
-<section class="quote-sec" id="quote-section">
-  <div class="quote-inner">
-    <span class="quote-mark">&ldquo;</span>
-    <div class="quote-body">
-      <p class="quote-text" id="quote-text">{{ quotes[0][0] }}</p>
-      <span class="quote-author" id="quote-author">- {{ quotes[0][1] }}</span>
-    </div>
-    <span class="quote-mark quote-mark--close">&rdquo;</span>
-  </div>
-  <div class="quote-rect1"></div>
-  <div class="quote-rect2"></div>
+<section id="projects">
+  <div class="heading"><h2>Selected work</h2><a href="/projects">All projects →</a></div>
+  {% for project in featured %}{{ project_card(project) }}{% endfor %}
 </section>
-
-<section class="sec" id="projects">
-  <div class="sh-row">
-    <h2 class="sh"><span class="c">#</span>featured projects</h2>
-    <a href="{{ url_for('projects') }}" class="view-all" id="view-all-projects">View all <span>→</span></a>
-  </div>
-
-  <div class="proj-grid">
-    {% for project in featured %}
-    {{ project_card(project) }}
-    {% endfor %}
-  </div>
+<section class="bio">
+  <small>About me</small>
+  <h2>I’m Parth, also known as <a href="https://github.com/park-bit">park-bit</a> on GitHub.</h2>
+  <p>I work in Python and TypeScript. I’m available for freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
+  <nav><a href="/about-me">More about me →</a><a href="/contacts">Get in touch <i aria-hidden="true">→</i></a></nav>
 </section>
-
-<!-- ══════════════════════════════════════════════
-     #skills
-══════════════════════════════════════════════ -->
-<section class="sec" id="skills">
-  <h2 class="sh"><span class="c">#</span>skills</h2>
-
-  <div class="skills-layout">
-    <!-- Decorative left -->
-    <div class="skills-deco">
-      <div class="skills-deco__dots"></div>
-      <div class="skills-deco__rect1"></div>
-      <div class="skills-deco__rect2"></div>
-    </div>
-
-    <!-- Skill boxes -->
-    <div class="skills-grid">
-      <div class="skill-box reveal" id="skill-languages">
-        <p class="skill-box__title">Languages</p>
-        <ul>
-          <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Lua</li><li>Bash</li>
-        </ul>
-      </div>
-      <div class="skill-box reveal" id="skill-ai-ml">
-        <p class="skill-box__title">AI / ML</p>
-        <ul>
-          <li>PyTorch</li><li>LangChain</li><li>HuggingFace</li><li>OpenAI SDK</li><li>DSPy</li>
-        </ul>
-      </div>
-      <div class="skill-box reveal" id="skill-databases">
-        <p class="skill-box__title">Databases</p>
-        <ul>
-          <li>SQLite</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li>
-        </ul>
-      </div>
-      <div class="skill-box reveal" id="skill-devops">
-        <p class="skill-box__title">DevOps</p>
-        <ul>
-          <li>Docker</li><li>Linux</li><li>Nginx</li><li>Git</li><li>CI/CD</li>
-        </ul>
-      </div>
-      <div class="skill-box reveal" id="skill-frameworks">
-        <p class="skill-box__title">Frameworks</p>
-        <ul>
-          <li>Flask</li><li>FastAPI</li><li>Express.js</li><li>React</li><li>Streamlit</li>
-        </ul>
-      </div>
-      <div class="skill-box reveal" id="skill-other">
-        <p class="skill-box__title">Other</p>
-        <ul>
-          <li>REST</li><li>WASM</li><li>WebAudio</li><li>DSP</li><li>RAG</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     #about-me (teaser)
-══════════════════════════════════════════════ -->
-<section class="sec" id="about-me">
-  <h2 class="sh"><span class="c">#</span>about-me</h2>
-
-  <div class="about-layout">
-    <div class="about-text reveal" id="about-text">
-      <p>hello, i'm <strong class="c">Parth B</strong> - a dev from India obsessed with AI and DevOps.</p>
-      <p>i build backend systems, ml pipelines, and things that actually work.</p>
-      <p>When I'm not coding, I'm exploring new papers, building hobby projects, or convincing my Bluetooth speaker to behave properly.</p>
-      <a href="/about-me" class="btn" style="width:fit-content;margin-top:8px;" id="read-more-btn">Read more →</a>
-    </div>
-    <div class="about-img">
-      <img src="{{ profile.avatar_url }}" alt="Parth B" id="about-avatar">
-      <div class="about-img__dots"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     #contacts (teaser)
-══════════════════════════════════════════════ -->
-<section class="sec" id="contacts">
-  <h2 class="sh"><span class="c">#</span>contacts</h2>
-
-  <div class="contacts-teaser reveal" id="contacts-teaser">
-    <div class="contacts-teaser__left">
-      <p>
-        I'm available for <span class="c">freelance</span> work and open to full-time opportunities in AI/ML and DevOps.<br>
-        Whether it's a quick consultation or a long-term project - let's talk.
-      </p>
-    </div>
-    <div class="contacts-teaser__right">
-      <p>Message me here</p>
-      <strong><a href="mailto:parthbhuskade@proton.me" id="teaser-email-link">parthbhuskade@proton.me</a></strong>
-    </div>
-  </div>
-</section>
-
 {% endblock %}
