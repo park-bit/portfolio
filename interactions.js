@@ -89,16 +89,6 @@ export const interactions = {
       "Separate the ring into spending categories.",
     ],
   ],
-  chain100: [
-    "#ed9189",
-    "Channel browser",
-    ["News", "Sport", "Cinema"],
-    [
-      "Tune the display to a news broadcast.",
-      "Switch the display to a sports channel.",
-      "Switch to a widescreen film.",
-    ],
-  ],
   leettrack: [
     "#8fe0a3",
     "Practice report",

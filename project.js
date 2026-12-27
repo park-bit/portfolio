@@ -8,7 +8,26 @@ const index = exhibits.findIndex(
 const project = exhibits[index];
 const [accent, group, options, descriptions] = interactions[project.slug];
 document.body.style.setProperty("--tone", accent);
+$(".stage").style.viewTransitionName = "model-" + project.slug;
 $("#category").textContent = project.type;
+const pager = document.createElement("div");
+pager.className = "pager";
+function pageLink(href, text, description) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = text;
+  link.setAttribute("aria-label", description);
+  pager.append(link);
+}
+const previous = exhibits[(index + exhibits.length - 1) % exhibits.length];
+pageLink(previous.href, "←", "Previous project, " + previous.name);
+pageLink(
+  "gallery.html",
+  String(index + 1).padStart(2, "0") + " / " + exhibits.length,
+  "Project gallery",
+);
+$(".intro").prepend(pager);
+
 $("#tech").textContent = project.tags.join("  /  ");
 for (const [label, url] of project.links) {
   const a = document.createElement("a");
@@ -17,6 +36,7 @@ for (const [label, url] of project.links) {
   $("#outside").append(a);
 }
 const next = exhibits[(index + 1) % exhibits.length];
+pageLink(next.href, "→", "Next project, " + next.name);
 $("#onward").href = next.href;
 $("#onward").textContent = next.name + " →";
 $("#note").textContent = project.note || "";
@@ -26,6 +46,14 @@ function show(n) {
   photo = (n + project.slides.length) % project.slides.length;
   const slide = project.slides[photo];
   $("#full").src = slide.src;
+  if (viewer.open && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    $("#full").animate(
+      [
+        { opacity: 0.25, transform: "scale(.98)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 280, easing: "ease-out" },
+    );
   $("#full").alt = slide.caption;
   $("#caption").textContent = slide.caption;
   $("#original").href = slide.src;
@@ -89,8 +117,23 @@ try {
   model = mount(canvas, project.slug, accent, paused);
   choose(selected);
   canvas.hidden = false;
+  canvas.tabIndex = 0;
+  canvas.removeAttribute("aria-hidden");
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute(
+    "aria-label",
+    project.name +
+      " 3D illustration. Drag or press the arrow keys to rotate. Press Home to reset.",
+  );
+  const hint = document.createElement("span");
+  hint.className = "rotateHint";
+  hint.textContent = "Drag to rotate";
+  $(".stage").append(hint);
+  for (const event of ["pointerdown", "keydown"])
+    canvas.addEventListener(event, () => hint.remove(), { once: true });
   $("#poster").hidden = true;
   pause.hidden = false;
 } catch (error) {
+  canvas.hidden = true;
   console.warn("Using still artwork", error);
 }

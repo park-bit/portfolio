@@ -30,13 +30,6 @@ const selection = [
   ],
   ["scrawny-spend", "Personal finance"],
   [
-    "chain100",
-    "Streaming player",
-    "Channel browser",
-    "Demo data",
-    "The desktop player’s home screen with a local sample channel list.",
-  ],
-  [
     "leettrack",
     "Coding activity",
     "Profile report",

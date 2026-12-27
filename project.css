@@ -101,7 +101,7 @@
   z-index: -1;
   background: radial-gradient(
     ellipse closest-side,
-    color-mix(in srgb, var(--tone) 11%, transparent),
+    color-mix(in srgb, var(--tone) 16%, transparent),
     transparent
   );
 }
@@ -251,13 +251,13 @@
 }
 #collection a div {
   position: relative;
-  aspect-ratio: 1.45;
+  aspect-ratio: 1.32;
   border-radius: 12px;
   margin-bottom: 12px;
   overflow: hidden;
   background: radial-gradient(
     ellipse at 50% 60%,
-    color-mix(in srgb, var(--tone) 12%, #101113),
+    color-mix(in srgb, var(--tone) 15%, #101113),
     #101113 77%
   );
   border: 1px solid #ffffff15;
@@ -273,8 +273,7 @@
   opacity: 0;
   background: #101113;
 }
-#collection.screenshots img + img,
-#collection a:is(:hover, :focus-visible) img + img {
+#collection.screenshots img + img {
   opacity: 1;
 }
 @media (max-width: 1050px) {
@@ -398,4 +397,159 @@
 .archive nav [href="gallery.html"] {
   text-decoration: underline;
   text-underline-offset: 6px;
+}
+.pager {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: clamp(12px, 2.6vw, 42px);
+}
+.pager a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff3;
+  font-size: 20px;
+}
+.pager a:nth-child(2) {
+  border: 0;
+  font: 13px monospace;
+  color: #c6c6c6;
+  letter-spacing: 0.05em;
+}
+.pager a:hover {
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.stage canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage .rotateHint {
+  pointer-events: none;
+  top: auto;
+  bottom: 3.1%;
+  left: auto;
+  right: 2%;
+  width: auto;
+  height: auto;
+  font-size: 12px;
+  color: #b4b5b7;
+}
+#collection canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+#collection .playing img:first-child {
+  opacity: 0;
+  transition: none;
+}
+#collection a div {
+  transition:
+    border-color 0.36s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+#collection strong {
+  transition: color 0.32s;
+}
+#collection img {
+  transition:
+    opacity 0.36s,
+    transform 0.58s cubic-bezier(0.24, 0.76, 0.28, 1);
+}
+#collection.screenshots img:first-child {
+  transform: scale(0.87);
+  opacity: 0;
+}
+#collection:not(.screenshots) img + img {
+  transform: scale(1.08);
+}
+#collection a:is(:hover, :focus-visible) div {
+  transform: translateY(-5px);
+}
+#screens button {
+  overflow: hidden;
+}
+#screens button img {
+  transition:
+    border-color 0.4s,
+    transform 0.5s;
+}
+#screens button:hover img {
+  transform: scale(0.985);
+}
+@media (max-width: 800px) {
+  .pager {
+    margin: 0 0 12px;
+  }
+  .hero {
+    padding-top: 84px;
+  }
+  .stage .rotateHint {
+    right: 0;
+    bottom: 1%;
+    font-size: 11px;
+  }
+  .controls {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #viewer[open] {
+    animation: appear 0.32s ease-out;
+  }
+  #viewer[open]::backdrop {
+    animation: shade 0.3s ease;
+  }
+  .intro h1,
+  .intro p,
+  #tech,
+  #outside {
+    animation: appear 0.66s cubic-bezier(0.2, 0.7, 0.24, 1) backwards;
+  }
+  .intro p {
+    animation-delay: 0.05s;
+  }
+  #tech {
+    animation-delay: 0.1s;
+  }
+  #outside {
+    animation-delay: 0.15s;
+  }
+  @supports (animation-timeline: view()) {
+    #screens button,
+    #collection a {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
