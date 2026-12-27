@@ -26,27 +26,27 @@ const existing = [
     desc: "Move files between a phone and a computer over local Wi-Fi, with transfers that can resume after a disconnect.",
     slides: [
       {
-        src: "assets/ForwardClash0.png",
-        label: "Device hub",
+        src: "assets/ForwardClash0.png?v=citron",
+        label: "Workspace",
         caption:
-          "The paired phone and desktop with shortcuts for sharing files and clipboard content.",
+          "Drop files into the workspace, share clipboard text and control the paired phone.",
         demo: true,
       },
       {
-        src: "assets/ForwardClash1.png",
+        src: "assets/ForwardClash1.png?v=citron",
         label: "Command menu",
         caption: "Quick actions for the paired device.",
         demo: true,
       },
       {
-        src: "assets/ForwardClash3.png",
+        src: "assets/ForwardClash3.png?v=citron",
         label: "Transfers",
         caption:
           "Stage files for the phone, browse folders on the PC and review incoming transfers.",
         demo: true,
       },
       {
-        src: "assets/ForwardClash2.png",
+        src: "assets/ForwardClash2.png?v=citron",
         label: "Notifications",
         caption: "Review build updates from the desktop.",
         demo: true,
@@ -163,7 +163,7 @@ const metadata = {
   Antarixsh: ["Competitive coding", "#94d7ae", 0],
   "skyline-index": ["Aviation analytics", "#fbb64a", 2],
   SQLide: ["Developer tools", "#72cbbb", 0],
-  ForwardClash: ["Local networking", "#ed98b7", 0],
+  ForwardClash: ["Local networking", "#cdf568", 0],
   Kompose: ["Trip planning", "#c6b5ff", 0],
   "Scrawny-Spend": ["Personal finance", "#ffb33d", 0],
   S0ulmon: ["Solar monitoring", "#61c49c", 0],
