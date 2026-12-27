@@ -1,4 +1,4 @@
-import { projects } from "./features.js";
+import { exhibits } from "./exhibits.js";
 import { catalog } from "./catalog.js";
 const $ = (s) => document.querySelector(s);
 function element(parent, tag, text, href) {
@@ -30,7 +30,7 @@ if ($("#results")) {
     results.replaceChildren();
     for (const item of entries) {
       const article = element(results, "article", "");
-      const featured = projects.find((g) => g.name === item.name);
+      const featured = exhibits.find((g) => g.name === item.name);
       element(article, "small", item.category);
       element(article, "h2", item.name);
       element(article, "p", item.description);
@@ -42,8 +42,7 @@ if ($("#results")) {
           render();
           field.focus();
         };
-      if (featured)
-        element(article, "a", "Explore in 3D", "./#" + featured.repo);
+      if (featured) element(article, "a", "Explore in 3D", featured.href);
       for (const [label, url] of item.links) element(article, "a", label, url);
     }
   }
@@ -92,7 +91,7 @@ const dlg = $("#commands"),
 const pages = [
   ["Studio", "./"],
   ["Projects", "projects.html"],
-  ["Gallery", "./#gallery"],
+  ["Gallery", "gallery.html"],
   ["About", "about.html"],
   ["Résumé", "assets/resume.pdf"],
   ["GitHub", "https://github.com/park-bit"],
@@ -105,7 +104,6 @@ function search() {
     if (name.toLowerCase().includes(q)) {
       element(out, "a", name, url).onclick = () => {
         dlg.close();
-        if (name === "Gallery") $("#browse")?.click();
       };
     }
   if (q)
@@ -114,7 +112,8 @@ function search() {
         out,
         "a",
         p.name,
-        "projects.html?q=" + encodeURIComponent(p.name),
+        exhibits.find((item) => item.slug === p.slug)?.href ??
+          "projects.html?q=" + encodeURIComponent(p.name),
       );
   if (!out.childElementCount)
     out.textContent = "Press Enter to run a command. Type help for a list.";

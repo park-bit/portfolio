@@ -4,8 +4,9 @@ import { projects, preview } from "./features.js";
 import { catalog } from "./catalog.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)],
-  groups = projects,
-  library = $("#library"),
+  groups = ["ForwardClash", "skyline-index", "Antarixsh"].map((repo) =>
+    projects.find((g) => g.repo === repo),
+  ),
   large = $("#large"),
   clamp = (v) => Math.max(0, Math.min(1, v));
 groups.forEach((g, i) => {
@@ -29,16 +30,11 @@ groups.forEach((g, i) => {
   sec.style.setProperty("--tint", g.color);
   const entry = catalog.find((p) => p.name === g.name);
   const copy = sec.querySelector(".copy");
-  const links = [...entry.links].sort(
-    ([a], [b]) => Number(b === "GitHub") - Number(a === "GitHub"),
-  );
-  links.forEach(([label, url], index) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.textContent = label === "GitHub" ? "View source" : label;
-    link.className = index ? "secondary" : "pill";
-    copy.append(link);
-  });
+  const open = document.createElement("a");
+  open.href = entry.slug + ".html";
+  open.className = "pill";
+  open.textContent = "Explore project →";
+  copy.append(open);
   const tags = document.createElement("div");
   tags.className = "stack";
   tags.textContent = entry?.tags.join("  /  ") || "";
@@ -115,19 +111,25 @@ $("#motion").onclick = () => {
   mode();
 };
 mode();
-const linked = groups.findIndex((p) => p.repo === location.hash.slice(1));
-if (linked >= 0) sections[linked + 1].scrollIntoView({ behavior: "instant" });
-else if (location.hash === "#gallery") library.showModal();
-else if (location.hash)
-  document
-    .getElementById(location.hash.slice(1))
-    ?.scrollIntoView({ behavior: "instant" });
+function followLegacyLink() {
+  const hash = location.hash.slice(1);
+  const project = projects.find((p) => p.repo === hash);
+  if (project)
+    location.replace(
+      catalog.find((p) => p.name === project.name).slug + ".html",
+    );
+  else if (hash === "gallery") location.replace("gallery.html");
+  else if (hash)
+    document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
+}
+followLegacyLink();
+window.addEventListener("hashchange", followLegacyLink);
 window.addEventListener("scroll", scroll, { passive: true });
 window.onkeydown = (e) => {
   if ($("#commands").open) return;
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
   let d = e.key === "ArrowRight" ? 1 : -1;
-  if (!large.open && !library.open)
+  if (!large.open)
     sections[(active + d + sections.length) % sections.length].scrollIntoView();
 };
 window.onpointermove = (e) => {

@@ -1,4 +1,5 @@
-import { projects, preview } from "./features.js";
+import { exhibits as projects } from "./exhibits.js";
+import { preview } from "./features.js";
 const $ = (q) => document.querySelector(q);
 const deck = $("#deck"),
   steps = $("#steps"),
@@ -36,7 +37,7 @@ function select(index) {
     steps.children[i].setAttribute("aria-pressed", String(!distance));
   });
   $("#visit").textContent = g.name;
-  $("#visit").href = "./#" + g.repo;
+  $("#visit").href = g.href;
   $("#subhead").textContent = g.type + (g.note ? " · " + g.note : "");
 }
 $("#advance").onclick = () => select(current + 1);

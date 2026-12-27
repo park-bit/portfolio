@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skyline Index — Parth Bhuskade</title>
+    <meta
+      name="description"
+      content="Built a forecasting pipeline for airport importance and an interactive map of 4,079 airports. Compared five- and ten-year forecasts against a persistence baseline."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="icon" href="assets/mark.svg" />
+  </head>
+  <body class="case" data-project="skyline-index">
+    <nav>
+      <a class="brand" href="./"
+        ><svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <path d="M4 35V18a7 7 0 1 1 7 7H4M22 5v18a7 7 0 1 0 7-7h-7" /></svg
+        >park-bit</a
+      ><a href="projects.html">Projects</a><a href="gallery.html">Gallery</a
+      ><a href="about.html">About</a
+      ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
+    </nav>
+    <main>
+      <div class="hero">
+        <div class="intro">
+          <small id="category"></small>
+          <h1>Skyline Index</h1>
+          <p>
+            Built a forecasting pipeline for airport importance and an
+            interactive map of 4,079 airports. Compared five- and ten-year
+            forecasts against a persistence baseline.
+          </p>
+          <div id="tech"></div>
+          <div id="outside">
+            <a class="pill" href="#interface">Screenshots ↓</a>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="stage">
+            <img
+              id="poster"
+              src="assets/scenes/skyline-index.webp"
+              alt=""
+            /><canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="controls">
+            <div id="options" role="group"></div>
+            <button id="pause" hidden></button>
+          </div>
+          <p aria-live="polite" id="explanation"></p>
+        </div>
+      </div>
+      <div id="interface">
+        <header>
+          <h2>In use</h2>
+          <span id="note"></span>
+        </header>
+        <div id="screens"></div>
+      </div>
+      <div class="continue">
+        <a href="gallery.html">← Gallery</a><a id="onward"></a>
+      </div>
+      <dialog id="viewer" aria-label="Project screenshots">
+        <div class="row">
+          <a id="original" download>Download PNG</a
+          ><button id="prevShot" aria-label="Previous image">←</button
+          ><button id="nextShot" aria-label="Next image">→</button
+          ><button id="exit">Close ×</button>
+        </div>
+        <img id="full" alt="" />
+        <p id="caption" aria-live="polite"></p>
+      </dialog>
+    </main>
+    <dialog id="commands" aria-label="Command menu">
+      <div class="row">
+        <input
+          id="cmd"
+          placeholder="Search or type help"
+          aria-label="Search or enter command"
+          autocomplete="off"
+        /><button id="closecmd">Esc</button>
+      </div>
+      <div id="output" aria-live="polite"></div>
+    </dialog>
+    <script type="module" src="common.js"></script>
+    <script type="module" src="project.js"></script>
+  </body>
+</html>

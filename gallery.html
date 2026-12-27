@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery — Parth Bhuskade</title>
+    <meta
+      name="description"
+      content="Explore twelve software projects by Parth Bhuskade."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="icon" href="assets/mark.svg" />
+  </head>
+  <body class="archive">
+    <nav>
+      <a class="brand" href="./"
+        ><svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <path d="M4 35V18a7 7 0 1 1 7 7H4M22 5v18a7 7 0 1 0 7-7h-7" /></svg
+        >park-bit</a
+      ><a href="projects.html">Projects</a><a href="gallery.html">Gallery</a
+      ><a href="about.html">About</a
+      ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
+    </nav>
+    <main>
+      <header>
+        <h1>Gallery</h1>
+        <div id="options" role="group" aria-label="Gallery view">
+          <button aria-pressed="true">3D scenes</button
+          ><button aria-pressed="false">Screenshots</button>
+        </div>
+      </header>
+      <div id="collection"></div>
+    </main>
+    <dialog id="commands" aria-label="Command menu">
+      <div class="row">
+        <input
+          id="cmd"
+          placeholder="Search or type help"
+          aria-label="Search or enter command"
+          autocomplete="off"
+        /><button id="closecmd">Esc</button>
+      </div>
+      <div id="output" aria-live="polite"></div>
+    </dialog>
+    <script type="module" src="common.js"></script>
+    <script type="module" src="collection.js"></script>
+  </body>
+</html>
