@@ -46,7 +46,8 @@
     rows.classList.toggle('moving', !quiet && motion);
     const s = $('.slab', rows), pad = parseFloat(getComputedStyle(root).getPropertyValue('font-size')) * 1.2, range = document.createRange(); range.selectNodeContents(a);
     s.style.transform = `translate3d(0,${a.offsetTop + a.parentNode.offsetTop * 0}px,0)`;
-    s.style.width = range.getBoundingClientRect().right - rows.getBoundingClientRect().left - s.offsetLeft + pad + 'px';
+    const rawW = range.getBoundingClientRect().right - rows.getBoundingClientRect().left - s.offsetLeft + pad;
+    s.style.width = Math.min(rawW, innerWidth - Math.max(0, rows.getBoundingClientRect().left + s.offsetLeft)) + 'px';
     if (phone.matches && v !== 'menu') { const n = rows.parentNode; n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: motion && !quiet ? 'smooth' : 'auto' }); }
     if (!quiet) blip();
   }
