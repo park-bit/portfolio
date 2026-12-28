@@ -3,7 +3,7 @@ import time
 import requests
 from flask import Flask, render_template, jsonify, request
 from dotenv import load_dotenv
-from project_catalog import CONTRIBUTIONS, FEATURED_PROJECTS, PROJECTS, SMALL_PROJECTS
+from project_catalog import CONTRIBUTIONS, PROJECTS, SMALL_PROJECTS
 
 load_dotenv()
 
@@ -199,8 +199,6 @@ def home():
 @app.route('/projects')
 def projects():
     return render_template('projects.html',
-                           selected=request.args.get('view') == 'featured',
-                           featured=FEATURED_PROJECTS,
                            complete_projects=PROJECTS,
                            small_projects=SMALL_PROJECTS,
                            contributions=CONTRIBUTIONS)

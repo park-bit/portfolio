@@ -3,14 +3,14 @@
 {% macro project_name(project) -%}
   {%- if project.slug == 'audioplaybackconnectorfork' -%}Audio<wbr>Playback<wbr>Connector<wbr>Fork{%- else -%}{{ project.name }}{%- endif -%}
 {%- endmacro %}
-{% macro project_card(project, label, selected) %}
+{% macro project_card(project, label) %}
 <article class="record" id="proj-{{ project.slug }}" tabindex="-1" aria-labelledby="title-{{ project.slug }}">
   <div class="record-head">
     <h2 id="title-{{ project.slug }}">{{ project_name(project) }}</h2>
     <span>{{ label }}</span>
   </div>
-  <figure class="preview{% if project.slug == 'skyline-index' and selected %} globe{% elif not project.cover %} schematic{% endif %}">
-    {% if project.slug == 'skyline-index' and selected %}
+  <figure class="preview{% if project.slug == 'skyline-index' %} globe{% elif not project.cover %} schematic{% endif %}">
+    {% if project.slug == 'skyline-index' %}
     <canvas class="enhanced" aria-label="Globe with illustrative flight paths from India"></canvas>
     <figcaption class="enhanced"><button type="button" aria-label="Pause globe animation">Pause</button></figcaption>
     {% endif %}

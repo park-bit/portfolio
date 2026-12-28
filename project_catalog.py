@@ -107,8 +107,6 @@ PROJECTS = (
     ),
 )
 
-FEATURED_PROJECTS = PROJECTS[:6]
-
 SMALL_PROJECTS = (
     project(
         "ssup-woofer", "SsupWoofer",

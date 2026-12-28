@@ -2,20 +2,19 @@
 {% from "project_card.html" import project_card, project_name %}
 {% from "project_glyphs.html" import glyph %}
 {% block content %}
-{% set groups = [('projects','Selected work',featured)] if selected else [
+{% set groups = [
   ('complete-apps','Applications', complete_projects),
   ('small-projects','Tools & experiments', small_projects),
   ('contributions','Open-source contributions', contributions)] %}
 <div class="journal">
   <aside class="directory">
     <div class="directory-title">
-      <h1>{{ 'Selected work' if selected else 'All projects' }}</h1>
-      <a href="{{ url_for('projects') if selected else url_for('projects',view='featured') }}">{{ 'All projects' if selected else 'Selected work' }} {{ icon('arrow') }}</a>
+      <h1>All projects</h1>
     </div>
     <nav class="index" aria-label="Project list">
       {% for slug, label, projects in groups %}
       <details class="chapter" open>
-        <summary class="chapter-label">{{ label if not selected else 'Featured projects' }} <span>{{ '%02d'|format(projects|length) }}</span></summary>
+        <summary class="chapter-label">{{ label }} <span>{{ '%02d'|format(projects|length) }}</span></summary>
         {% for project in projects %}
         <a class="index-entry" href="#proj-{{ project.slug }}" aria-controls="proj-{{ project.slug }}">
           {{ glyph(project) }}
@@ -42,12 +41,12 @@
     {% for slug, label, projects in groups %}
     <section id="{{ slug }}" aria-label="{{ label }}">
       {% for project in projects %}
-        {{ project_card(project, label, selected) }}
+        {{ project_card(project, label) }}
       {% endfor %}
     </section>
     {% endfor %}
   </div>
 </div>
-<script defer src="/static/js/journal.js"></script>
-<script defer src="/static/js/globe.js"></script>
+<script defer src="/static/js/journal.js?v=cuts1"></script>
+<script defer src="/static/js/globe.js?v=cuts1"></script>
 {% endblock %}

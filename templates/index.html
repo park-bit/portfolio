@@ -11,7 +11,7 @@
       <p>ML &amp; systems engineer</p>
     </header>
     <nav class="menu" aria-label="Portfolio">
-      {% for label,href in [('Selected work',url_for('projects',view='featured')),('All projects',url_for('projects')),('About me',url_for('about')),('Contact',url_for('contacts'))] %}
+      {% for label,href in [('All projects',url_for('projects')),('About me',url_for('about')),('Contact',url_for('contacts'))] %}
       <a class="option{% if loop.first %} active{% endif %}" href="{{ href }}" aria-label="{{ label }}">{{ letters(label) }}</a>
       {% endfor %}
       <button class="option enhanced" data-settings aria-label="Settings" aria-haspopup="dialog">{{ letters('Settings') }}</button>
