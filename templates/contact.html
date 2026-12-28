@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "splash.html" import splash %}
 {% block content %}
 <div class="sheet contact" id="contact-main">
   <section id="contact-info">
-    <h1>Contact</h1>
+    {{ splash('caller','Con','tact') }}
     <p class="role">Available for work</p>
     <p>I’m open to freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
     <nav class="addresses" aria-label="Contact options">

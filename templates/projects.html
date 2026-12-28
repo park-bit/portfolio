@@ -1,16 +1,15 @@
 {% extends "base.html" %}
 {% from "project_card.html" import project_card, project_name %}
 {% from "project_glyphs.html" import glyph %}
+{% from "splash.html" import splash %}
 {% block content %}
 {% set groups = [
   ('complete-apps','Applications', complete_projects),
   ('small-projects','Tools & experiments', small_projects),
   ('contributions','Open-source contributions', contributions)] %}
 <div class="journal">
+  {{ splash('dealer','All','Projects') }}
   <aside class="directory">
-    <div class="directory-title">
-      <h1>All projects</h1>
-    </div>
     <nav class="index" aria-label="Project list">
       {% for slug, label, projects in groups %}
       <details class="chapter" open>

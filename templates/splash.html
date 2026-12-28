@@ -1,0 +1,8 @@
+{% macro splash(art, first, last) %}
+<div class="splash {{ art }}">
+  <img src="/static/img/{{ art }}.webp" fetchpriority="high" alt="">
+  <h1 aria-label="{{ first }}{{ ' ' if art != 'caller' else '' }}{{ last }}">
+    <span aria-hidden="true">{{ first }}</span><span aria-hidden="true">{{ last }}</span>
+  </h1>
+</div>
+{% endmacro %}

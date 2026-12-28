@@ -1,0 +1,163 @@
+/* The title and silhouette share a stage. Each paper strip is live type. */
+.interior {--content:min(94%,1740px);--stage:clamp(260px,40svh,540px)}
+.interior .environment {background:radial-gradient(#0003 21%,transparent 23%) 0 0/7px 7px,var(--scarlet)}
+.interior .environment::before {background:var(--ink);clip-path:polygon(0 0,100% 0,0 21%,0 30%,33% 48%,0 41%,0 82%,100% 17%,100% 25%,24% 81%,100% 57%,100% 100%,0 100%)}
+.interior .environment::after {clip-path:polygon(0 16%,60% 5%,0 20%,0 66%,75% 42%,0 68%,0 90%,100% 62%,0 100%)}
+.navbar nav a[aria-current]::after {transform:rotate(-6deg);clip-path:polygon(4% 0,96% 8%,100% 88%,0 100%,7% 69%,0 78%)}
+.splash {position:relative;isolation:isolate;height:var(--stage);pointer-events:none}
+.splash img {position:absolute;width:100%;height:100%;object-fit:contain;object-position:50% 0;inset:0;filter:drop-shadow(8px 6px black)}
+.splash::before,.splash::after {content:"";position:absolute;inset:0;z-index:-1}
+.splash::before {background:white;clip-path:polygon(0 17%,48% 44%,25% 0,56% 38%,100% 5%,69% 48%,99% 56%,41% 64%)}
+.splash::after {background:black;clip-path:polygon(11% 0,60% 53%,0 31%,40% 62%,0 75%,77% 85%,100% 25%,67% 50%,82% 0,60% 40%)}
+.interior .splash h1 {
+  position:absolute;left:3%;bottom:1%;transform:rotate(-10deg);width:max-content;
+  font:700 clamp(52px,6.4vw,124px)/.76 var(--print);text-shadow:none;
+  filter:drop-shadow(.06em .07em black);display:flex;align-items:center
+}
+.splash h1 span {padding:.15em .12em .02em;background:black;color:white;transform:skew(-9deg);box-shadow:0 0 0 3px white}
+.splash h1 span+span {background:white;color:black;transform:rotate(5deg) skew(-6deg);font-size:.82em;box-shadow:0 0 0 3px black}
+.interior .sheet {grid-template-columns:46% minmax(0,1fr);gap:3%;padding:3svh 1.5%;align-items:center;font-size:clamp(17px,1.28vw,22px)}
+.sheet>.bio,.sheet>#contact-info {position:relative;top:auto;background:none;box-shadow:none;border:none;padding:0;isolation:isolate}
+.sheet>.bio::before,.sheet>#contact-info::before {
+  content:"";position:absolute;inset:calc(var(--stage) - 13%) -2% -3% -2%;z-index:-1;background:black;
+  clip-path:polygon(0 17%,100% 0,97% 79%,100% 95%,1% 100%,3% 66%)
+}
+.sheet .role {margin:4px 4% 18px;transform:rotate(-3deg);font-size:clamp(16px,1.5vw,25px)}
+.sheet p:not(.role),.bio .link-row {margin-inline:6%;max-width:none}
+.sheet .portrait {position:absolute;z-index:1;top:calc(var(--stage) - 32px);right:4%;width:clamp(44px,4vw,74px);transform:rotate(10deg);border-width:3px;margin:0}
+.bio .link-row {margin-block:18px}
+.sheet .profile-detail,.sheet form {border:0;box-shadow:8px 9px black,-6px -5px white;background:black;padding:clamp(18px,2.2vw,40px);position:relative}
+.sheet .profile-detail::before,.sheet form::before {
+  position:absolute;content:"";inset:-3% -1.5%;z-index:-1;transform:rotate(3deg);background:white
+}
+.sheet .profile-detail::before {inset:-2% 0;background:repeating-linear-gradient(125deg,black 0 8px,white 8px 14px)}
+.profile-switch {display:flex;gap:3%;margin:-4% -3% 5%;transform:rotate(-4deg)}
+.profile-switch a {font:700 clamp(22px,2.6vw,48px)/1 var(--print);text-transform:uppercase;display:grid;align-items:center;min-height:44px;white-space:nowrap;padding:.21em .32em 0;background:white;color:black;transform:skew(-8deg);transition:translate 150ms var(--snap)}
+.profile-switch a[aria-current] {background:var(--selected);color:white;transform:rotate(-4deg);scale:1.12;box-shadow:4px 4px black}
+.profile-switch a:is(:hover,:focus-visible){translate:0 -5px}
+.profile-switch:not([hidden])~section h2 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.profile-detail>section+section {margin-top:0}
+.profile-detail {align-self:start;margin-top:3svh}
+.profile-switch[hidden]~section+section {margin-top:36px}
+.skills>div {padding:12px 0;grid-template-columns:29% 1fr;align-items:center}
+.skills dt {background:white;color:black;transform:skew(-9deg);padding:4px 8px;font-weight:700}
+.skills>div:nth-child(even) dt {transform:rotate(-3deg)}
+.numbers {grid-template-columns:1fr 1fr}
+.numbers dd {font:700 clamp(52px,5vw,100px)/1 var(--print);text-shadow:4px 4px var(--selected)}
+/* Telephone and correspondence */
+.contacts .environment::before {clip-path:polygon(0 0,100% 0,100% 15%,61% 26%,95% 20%,22% 45%,100% 30%,100% 100%,0 100%,0 87%,28% 78%,0 81%,0 43%,27% 37%,0 23%)}
+.caller::after {background:white;clip-path:polygon(78% 34%,98% 6%,83% 36%,100% 27%,84% 43%,99% 53%,77% 48%)}
+.interior .caller h1 {font-size:clamp(64px,8vw,144px)}
+.caller h1 span+span {font-size:1em}
+.addresses {margin:20px 5% 0;display:grid;gap:10px}
+.addresses a {min-height:44px;padding:8px 5%;font-weight:600;background:white;color:black;transform:skew(-9deg);border:none;transition:translate 160ms var(--snap)}
+.addresses a:nth-child(2) {transform:rotate(-2deg);margin-inline:4% -4%}
+.addresses a:is(:hover,:focus-visible) {translate:8px 0}
+.addresses a .icon {color:inherit}
+.contact form {transform:rotate(1deg);box-shadow:-8px 7px black,6px -6px white}
+.contact form::before {background:var(--ink);inset:-2%;transform:rotate(-4deg);border:4px solid white}
+.contact form h2 {background:white;color:black;padding:.18em .36em .02em;justify-self:start;transform:rotate(-4deg);font-size:clamp(32px,3.5vw,70px);box-shadow:5px 5px var(--scarlet)}
+.contact form h2::after {display:none}
+.contact label {margin-top:10px}
+.contact :is(input,textarea) {background:#222;border:0;border-left:5px solid white}
+.contact :is(input,textarea):focus {border-left-color:var(--scarlet);background:white;color:black;caret-color:black}
+.contact .action {background:var(--selected);color:white;border:0;font:700 1.65rem/1 var(--print);padding:12px 20px 6px;justify-self:end;transform:rotate(-4deg)}
+.contact .action:hover {background:white;color:black}
+/* Project deck */
+.projects {--journal-pad:3svh}
+.projects .journal {grid-template-columns:23% 29% minmax(0,1fr);gap:1.6%;align-items:start}
+.dealer {height:max(420px,var(--room));position:sticky;top:calc(var(--nav-h) + var(--journal-pad))}
+.dealer img {width:155%;left:-34%;object-position:60% center;object-fit:contain}
+.interior .dealer h1 {left:1%;bottom:14%;font-size:clamp(48px,5.6vw,104px);flex-direction:column;align-items:start}
+.dealer h1 span+span {font-size:1em}
+.projects .directory {background:transparent;box-shadow:none;padding:0}
+.projects .index {padding:0 7px;scrollbar-color:#fff black}
+.projects .chapter-label {font:700 clamp(22px,2vw,36px)/1 var(--print);padding-top:13px;text-transform:uppercase;clip-path:polygon(0 0,100% 7%,97% 100%,2% 95%)}
+.projects .index-entry {--idle:black;--divider:black;min-height:clamp(62px,8svh,96px);padding-inline:5%;gap:10px}
+.projects .index-entry[aria-current],.projects .index-entry.highlight {filter:drop-shadow(3px 3px black)}
+.projects .browse-tip {color:white;background:black;justify-content:center;padding:8px;gap:12px}
+.projects .records {transform:rotate(.65deg);border-width:5px;box-shadow:9px 9px black;padding-inline:4%}
+.projects .record-head h2 {transform:rotate(-3deg);font-size:clamp(32px,3.4vw,68px);overflow-wrap:anywhere}
+.projects .record-head span {background:var(--selected);padding:4px 8px;color:white;font-weight:700}
+.projects .reader-controls {border-bottom-width:5px}
+@media(max-width:1100px){
+  .projects .journal {grid-template-columns:36% minmax(0,1fr)}
+  .dealer {grid-column:1/-1;position:relative;top:auto;height:clamp(150px,22vw,210px);overflow:clip}
+  .dealer img {width:65%;left:34%;height:165%;object-position:center top}
+  .interior .dealer h1 {flex-direction:row;font-size:clamp(40px,8vw,84px);bottom:22%;left:6%}
+  .projects .journal {row-gap:12px}
+  .projects .records {transform:none}
+  .skills>div {grid-template-columns:1fr;gap:6px}
+  .skills dt {width:fit-content}
+}
+@media(max-width:930px){
+  .interior .sheet {grid-template-columns:minmax(0,1fr);gap:56px;width:min(100%,680px);margin-inline:auto;padding:16px 2% 48px}
+  .interior .splash:not(.dealer) h1 {font-size:clamp(44px,10vw,72px)}
+  .profile-switch a {font-size:clamp(23px,6vw,34px)}
+  .profile-detail {margin-top:0}
+  .contact form {transform:none}
+  .contact form::before,.sheet .profile-detail::before {inset:-1.5% 0;transform:skewY(-3deg)}
+  .sheet .portrait {width:44px;right:0}
+  .sheet .role {font-size:15px;margin-left:2%;padding-inline:8px}
+  .addresses a:nth-child(2) {margin-inline:0}
+}
+@media(max-width:820px){
+  .projects .journal {grid-template-columns:minmax(0,1fr)}
+  .dealer img {left:38%}
+  .interactive.has-selection .dealer {display:none}
+  .projects .index {padding:0}
+  .projects .chapter-label {font-size:23px}
+  .projects .record-head h2 {font-size:clamp(28px,7vw,40px)}
+}
+@media(max-width:480px){
+  .interior {--stage:70vw}
+  .interior .dealer h1 {flex-direction:column;left:2%;font-size:11vw}
+  .dealer img {height:143%;left:39%}
+  .sheet .portrait {display:none}
+  .sheet .role {margin-top:10px}
+  .contacts .addresses a {font-size:15px;gap:6px}
+  .interior .sheet {padding-inline:3%}
+  .contact form {padding:16px}
+  .contact .action {justify-self:stretch}
+}
+
+/* Each entrance uses a different reveal. No motion is required for navigation. */
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion]) .dealer {animation:deal-cut .4s .1s ease-out backwards}
+  .chapter[open] .index-entry:nth-of-type(-n+7) {
+    animation:hand .26s var(--snap) backwards;animation-delay:calc(90ms + var(--order,0)*35ms)
+  }
+  .index-entry:nth-of-type(2) {--order:1}
+  .index-entry:nth-of-type(3) {--order:2}
+  .index-entry:nth-of-type(4) {--order:3}
+  .index-entry:nth-of-type(5) {--order:4}
+  .index-entry:nth-of-type(6) {--order:5}
+  .index-entry:nth-of-type(7) {--order:6}
+  .projects .index-entry.highlight .entry-text {animation:punch .21s var(--snap)}
+  .engineer {animation:profile-cut .4s .09s ease-out backwards}
+  .profile-detail>section:not([hidden]) {animation:page-flip .27s var(--snap)}
+  .profile-detail .skills>div:nth-child(odd) {animation:punch .3s .12s var(--snap) backwards}
+  .engineer h1 span {animation:tag-in .27s .24s var(--snap) backwards}
+  .engineer h1 span+span {animation-delay:.32s}
+  .caller {animation:call-in .38s .1s ease-out backwards}
+  .caller::after {transform-origin:77% 40%;animation:ring .32s .34s ease-out 2}
+  .contact:focus-within .caller::after {animation-name:signal}
+  .contact form {animation:letter .35s .16s var(--snap) backwards}
+  .contact .addresses a {animation:tag-in .24s .22s var(--snap) backwards}
+  .contact .addresses a:nth-child(2) {animation-delay:.28s}
+  .contact .addresses a:nth-child(3) {animation-delay:.34s}
+  .contact label:has(+ :focus) {animation:punch .21s var(--snap);color:var(--red)}
+}
+@keyframes deal-cut {
+  from {clip-path:polygon(-60% 0,-30% 0,-60% 100%,-60% 100%)}
+  to {clip-path:polygon(-60% 0,180% 0,150% 100%,-60% 100%)}
+}
+@keyframes hand {from {translate:-40% 12%;rotate:-10deg;opacity:0}}
+@keyframes profile-cut {from {clip-path:inset(50% -10% 50% -10%)}to {clip-path:inset(-10%)}}
+@keyframes page-flip {from {opacity:0;transform:perspective(800px) rotateY(-12deg) translateX(5%)}}
+@keyframes tag-in {from {translate:0 -18px;rotate:9deg;opacity:0}}
+@keyframes punch {from {translate:-12px 0;opacity:.4}}
+@keyframes call-in {from {clip-path:circle(0 at 65% 34%)}to {clip-path:circle(93% at 65% 34%)}}
+@keyframes ring {50% {scale:1.15;rotate:8deg}}
+@keyframes signal {50% {scale:1.18;rotate:-6deg}}
+@keyframes letter {from {translate:0 6%;rotate:-5deg;opacity:0}}

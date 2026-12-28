@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% from "splash.html" import splash %}
 {% block content %}
 <div class="sheet profile">
   <section class="bio" id="hello">
     <div class="portrait">
       <img src="{{ profile.avatar_url or '' }}" alt="Parth’s GitHub avatar" width="136" height="136" id="about-profile-img" referrerpolicy="no-referrer">
     </div>
-    <h1>Parth Bhuskade</h1>
+    {{ splash('engineer','Parth','Bhuskade') }}
     <p class="role">ML &amp; systems engineer / India</p>
     <p>I’m Parth, also known as <a href="https://github.com/park-bit">park-bit</a> on GitHub. I use Python and TypeScript to build forecasting models, search tools, web applications and the infrastructure that runs them.</p>
     <p>I’m available for freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
@@ -15,6 +16,9 @@
     </nav>
   </section>
   <div class="profile-detail">
+    <nav class="profile-switch" aria-label="Profile sections" hidden>
+      <a href="#skills">Skills</a><a href="#stats">Stats</a><a href="#fun-facts">Fun facts</a>
+    </nav>
     <section id="skills">
       <h2>Skills</h2>
       <dl class="skills">
@@ -49,4 +53,5 @@
     </section>
   </div>
 </div>
+<script defer src="/static/js/profile.js"></script>
 {% endblock %}

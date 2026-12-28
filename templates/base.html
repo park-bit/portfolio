@@ -31,6 +31,7 @@
   {% if request.endpoint == 'projects' %}<link rel="stylesheet" href="/static/css/journal.css?v=cuts1">{% endif %}
   {% if home %}<link rel="stylesheet" href="/static/css/menu.css?v=cuts1">{% endif %}
   <link rel="stylesheet" href="/static/css/motion.css?v=cuts1">
+  {% if not home %}<link rel="stylesheet" href="/static/css/inside.css?v=cast1">{% endif %}
   <script defer src="/static/js/main.js?v=cuts1"></script>
 </head>
 <body class="{{ 'start' if home else 'interior' }} {{ request.endpoint }}">
