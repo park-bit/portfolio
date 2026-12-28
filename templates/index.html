@@ -1,39 +1,30 @@
 {% extends "base.html" %}
+{% macro letters(label) -%}
+  <span class="letters" aria-hidden="true">{% for ch in label %}{% if ch==' ' %}&nbsp;{% else %}<b>{{ch}}</b>{% endif %}{% endfor %}</span>
+{%- endmacro %}
 {% block content %}
 <section class="lobby" aria-label="Main menu">
+  <img class="hero" src="/static/img/coder.webp" width="1254" height="1254" fetchpriority="high" alt="">
   <div class="rail">
-    <div class="serial" aria-hidden="true"><i></i><span>PARK-BIT</span><b></b></div>
-    <div class="menu-group">
-      <h1 class="wordmark">
-        <img src="/static/img/parth.webp" width="1000" height="333" alt="Parth" fetchpriority="high">
-        <span>Bhuskade</span>
-      </h1>
-      <nav class="menu" aria-label="Portfolio">
-        {% for label,href in [('Selected work',url_for('projects',view='featured')),('All projects',url_for('projects')),('About me',url_for('about')),('Contact',url_for('contacts'))] %}
-        <a class="option{% if loop.first %} active{% endif %}" href="{{ href }}">
-          {{ label }}
-          <span class="confirm" aria-hidden="true">{{ icon('enter') }}</span>
-        </a>
-        {% endfor %}
-        <button class="option enhanced" data-settings aria-haspopup="dialog">Settings <span class="confirm" aria-hidden="true">{{ icon('enter') }}</span></button>
-      </nav>
-    </div>
-    <a class="identity" href="https://github.com/park-bit" target="_blank" rel="noopener">{{ icon('github') }} park-bit {{ icon('external') }}</a>
+    <header class="signature">
+      <h1 aria-label="Parth Bhuskade">{{ letters('Parth') }} <span>Bhuskade</span></h1>
+      <p>ML &amp; systems engineer</p>
+    </header>
+    <nav class="menu" aria-label="Portfolio">
+      {% for label,href in [('Selected work',url_for('projects',view='featured')),('All projects',url_for('projects')),('About me',url_for('about')),('Contact',url_for('contacts'))] %}
+      <a class="option{% if loop.first %} active{% endif %}" href="{{ href }}" aria-label="{{ label }}">{{ letters(label) }}</a>
+      {% endfor %}
+      <button class="option enhanced" data-settings aria-label="Settings" aria-haspopup="dialog">{{ letters('Settings') }}</button>
+    </nav>
   </div>
-  <div class="readout">
-    <button type="button" data-scene-toggle class="scene-control enhanced" aria-keyshortcuts="3" title="Switch scene"><kbd>3</kbd> <span data-location>Night City</span>{{ icon('layers') }}</button>
-    <button class="sound enhanced" aria-label="Menu sounds" aria-pressed="false" title="Menu sounds">{{ icon('audio') }}</button>
+  <div class="readout enhanced">
+    <button type="button" data-scene-toggle aria-keyshortcuts="3" aria-label="Switch print" title="Switch print"><kbd>3</kbd> <span data-location>Scarlet</span>{{ icon('layers') }}</button>
+    <button class="sound" aria-label="Menu sounds" aria-pressed="false" title="Menu sounds">{{ icon('audio') }}</button>
   </div>
-  <div class="dock">
-    <a href="/static/resume.pdf" class="resume-link" aria-keyshortcuts="R" target="_blank" rel="noopener">
-      <kbd class="enhanced">R</kbd>View résumé <i aria-hidden="true"></i>
-      <span>ML &amp; systems engineer<br>India / park-bit</span>
-    </a>
-    <div class="hints enhanced" aria-hidden="true">
-      <span class="key-hint"><kbd>{{ icon('up') }}</kbd><kbd>{{ icon('down') }}</kbd> Navigate</span>
-      <span class="key-hint"><kbd>{{ icon('enter') }}</kbd> Select</span>
-      <span class="mouse-hint">{{ icon('mouse') }} Select</span>
-    </div>
-  </div>
+  <footer class="dock">
+    <a href="https://github.com/park-bit" target="_blank" rel="noopener">{{ icon('github') }} park-bit</a>
+    <a class="resume-link" href="/static/resume.pdf" aria-keyshortcuts="R" target="_blank" rel="noopener"><kbd class="enhanced">R</kbd>View résumé {{ icon('external') }}</a>
+    <span class="hints enhanced" aria-hidden="true"><kbd>{{ icon('up') }}</kbd><kbd>{{ icon('down') }}</kbd> Navigate <kbd>{{ icon('enter') }}</kbd> Select</span>
+  </footer>
 </section>
 {% endblock %}

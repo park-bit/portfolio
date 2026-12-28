@@ -1,19 +1,10 @@
 /* Projects are a list of targets and one inspection pane. */
 .projects {
-  --rail-rule: rgb(255 94 95 / 44%);
-  --idle: rgb(46 18 28 / 78%);
-  --hot: rgb(10 48 59 / 94%);
-  --current: rgb(68 58 14 / 81%);
-  --grid: rgb(90 213 230 / 7%);
-  --divider: rgb(244 79 94 / 30%);
-  --frame: rgb(6 9 16 / 88%);
-  --wire: rgb(112 236 244 / 42%);
   --rail-size: clamp(304px,32%,484px);
   --journal-pad: clamp(20px,4svh,48px);
   --footer-h: 68px;
   --room: calc(100dvh - var(--nav-h) - var(--footer-h) - 2 * var(--journal-pad));
 }
-[data-scene=bar] .projects {--current:var(--hot);--frame:rgb(18 9 17 / 90%)}
 [data-contrast] .projects {--frame:var(--black);--idle:var(--black);--rail-rule:var(--red);--wire:var(--cyan)}
 .projects .footer {padding-block:11px;min-height:var(--footer-h)}
 .journal {
@@ -229,4 +220,35 @@ html:not(.js) .globe {grid-template-columns:1fr}
 @media (forced-colors:active) {
   .index-entry {border:1px solid}
   .index-entry.highlight {outline:3px solid Highlight;outline-offset:-3px}
+}
+
+/* Hand-cut strips on the project board */
+.projects {
+  --rail-rule:#888;--idle:#1b1b1b;--hot:var(--selected);--current:var(--selected);
+  --grid:#ffffff12;--frame:var(--ink);--wire:#fff9;--divider:#555;
+}
+.journal {gap:3vw}
+.directory {padding:clamp(12px,1.3vw,24px);border:0;box-shadow:6px 6px var(--white)}
+.directory-title h1,.record-head h2 {font-family:var(--print);font-weight:700;text-shadow:3px 3px var(--selected)}
+.directory-title a,.to-list {font-weight:700;text-decoration:underline}
+.chapter-label {background:var(--white);color:var(--ink);border:none;font-weight:700}
+.chapter-label:hover {background:var(--secondary);color:var(--ink)}
+.index-entry {--row-shape:polygon(0 4%,97% 0,100% 95%,3% 100%);--icon-ink:var(--white)}
+.index-entry:nth-child(odd) {--row-shape:polygon(2% 0,100% 4%,97% 100%,0 96%)}
+.index-entry::after {clip-path:var(--row-shape);background:var(--fill)}
+.index-entry:is(.highlight,[aria-current],:focus-visible)::after {inset:3px 5px}
+.index-entry.highlight .project-glyph {transform:rotate(-10deg) scale(1.13)}
+.index-entry.highlight .entry-text small {color:var(--white)}
+.entry-text strong {font-weight:700}
+.index-entry .marker {opacity:0}
+.index-entry:is([aria-current],.highlight,:focus-visible) .marker {
+  opacity:1;transform:rotate(16deg);width:22px;height:22px;background:var(--white);
+  clip-path:polygon(50% 0,62% 35%,100% 38%,69% 58%,82% 100%,50% 73%,17% 98%,31% 57%,0 34%,38% 36%)
+}
+.records {border:4px solid var(--white);clip-path:none;box-shadow:8px 8px var(--ink)}
+.records::before {display:none}
+.reader-controls {border-bottom:3px solid var(--scarlet)}
+@media(max-width:760px){
+  .records {padding-inline:14px}
+  .directory {box-shadow:none}
 }

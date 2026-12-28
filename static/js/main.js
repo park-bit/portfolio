@@ -32,8 +32,8 @@ function tick(confirm = false) {
 const screenButton = settings.querySelector('[data-option=screen]');
 screenButton.hidden = !document.fullscreenEnabled;
 function syncSettings() {
-  const bar = root.dataset.scene === 'bar';
-  const scene = bar ? 'Afterlife' : 'Night City';
+  const negative = root.dataset.scene === 'negative';
+  const scene = negative ? 'Negative' : 'Scarlet';
   for (const label of document.querySelectorAll('[data-location]')) label.textContent = scene;
   document.querySelector('.sound')?.setAttribute('aria-pressed', sounds);
   const state = {
@@ -49,7 +49,7 @@ function syncSettings() {
   settings.querySelector('.system-note').hidden = !motionMedia.matches;
 }
 function changeScene() {
-  const scene = root.dataset.scene === 'bar' ? 'city' : 'bar';
+  const scene = root.dataset.scene === 'negative' ? 'scarlet' : 'negative';
   root.dataset.scene = scene;
   remember('scene',scene);
   syncSettings();
@@ -87,8 +87,8 @@ settings.querySelector('.reset').onclick = () => {
     root.removeAttribute('data-' + key);
     remember(key,'0');
   }
-  root.dataset.scene = 'city';
-  remember('scene','city');
+  root.dataset.scene = 'scarlet';
+  remember('scene','scarlet');
   syncSettings();
 };
 document.querySelector('.sound')?.addEventListener('click', () => toggle('audio'));
