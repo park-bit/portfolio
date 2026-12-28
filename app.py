@@ -193,12 +193,14 @@ def get_github_data():
 # ── Routes ─────────────────────────────────────────────────────────────────────
 @app.route('/')
 def home():
-    return render_template('index.html', featured=FEATURED_PROJECTS)
+    return render_template('index.html')
 
 
 @app.route('/projects')
 def projects():
     return render_template('projects.html',
+                           selected=request.args.get('view') == 'featured',
+                           featured=FEATURED_PROJECTS,
                            complete_projects=PROJECTS,
                            small_projects=SMALL_PROJECTS,
                            contributions=CONTRIBUTIONS)

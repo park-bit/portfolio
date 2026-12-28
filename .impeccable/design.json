@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T05:23:34.970784+00:00",
+  "title": "Design System: Parth Bhuskade",
+  "extensions": {
+    "colorMeta": {
+      "yellow": {
+        "role": "Night City selection",
+        "displayName": "Yellow",
+        "canonical": "#fff500",
+        "tonalRamp": [
+          "oklch(15% 0.0724 106.7)",
+          "oklch(26% 0.1255 106.7)",
+          "oklch(38% 0.1834 106.7)",
+          "oklch(49% 0.2027 106.7)",
+          "oklch(61% 0.2027 106.7)",
+          "oklch(72% 0.1720 106.7)",
+          "oklch(84% 0.0983 106.7)",
+          "oklch(95% 0.0307 106.7)"
+        ]
+      },
+      "red": {
+        "role": "Afterlife menu",
+        "displayName": "Red",
+        "canonical": "#ff6668",
+        "tonalRamp": [
+          "oklch(15% 0.0668 22.4)",
+          "oklch(26% 0.1157 22.4)",
+          "oklch(38% 0.1692 22.4)",
+          "oklch(49% 0.1870 22.4)",
+          "oklch(61% 0.1870 22.4)",
+          "oklch(72% 0.1586 22.4)",
+          "oklch(84% 0.0907 22.4)",
+          "oklch(95% 0.0283 22.4)"
+        ]
+      },
+      "cyan": {
+        "role": "Afterlife selection",
+        "displayName": "Cyan",
+        "canonical": "#74f2fc",
+        "tonalRamp": [
+          "oklch(15% 0.0402 202.3)",
+          "oklch(26% 0.0698 202.3)",
+          "oklch(38% 0.1020 202.3)",
+          "oklch(49% 0.1127 202.3)",
+          "oklch(61% 0.1127 202.3)",
+          "oklch(72% 0.0956 202.3)",
+          "oklch(84% 0.0546 202.3)",
+          "oklch(95% 0.0171 202.3)"
+        ]
+      },
+      "ice": {
+        "role": "Hover",
+        "displayName": "Ice",
+        "canonical": "#c6fdff",
+        "tonalRamp": [
+          "oklch(15% 0.0198 199.0)",
+          "oklch(26% 0.0343 199.0)",
+          "oklch(38% 0.0502 199.0)",
+          "oklch(49% 0.0555 199.0)",
+          "oklch(61% 0.0555 199.0)",
+          "oklch(72% 0.0471 199.0)",
+          "oklch(84% 0.0269 199.0)",
+          "oklch(95% 0.0084 199.0)"
+        ]
+      },
+      "text": {
+        "role": "Primary text",
+        "displayName": "Text",
+        "canonical": "#f6f3f3",
+        "tonalRamp": [
+          "oklch(15% 0.0011 17.2)",
+          "oklch(26% 0.0020 17.2)",
+          "oklch(38% 0.0029 17.2)",
+          "oklch(49% 0.0032 17.2)",
+          "oklch(61% 0.0032 17.2)",
+          "oklch(72% 0.0027 17.2)",
+          "oklch(84% 0.0016 17.2)",
+          "oklch(95% 0.0005 17.2)"
+        ]
+      },
+      "secondary": {
+        "role": "Secondary text",
+        "displayName": "Secondary",
+        "canonical": "#cbbbc3",
+        "tonalRamp": [
+          "oklch(15% 0.0075 345.8)",
+          "oklch(26% 0.0130 345.8)",
+          "oklch(38% 0.0191 345.8)",
+          "oklch(49% 0.0211 345.8)",
+          "oklch(61% 0.0211 345.8)",
+          "oklch(72% 0.0179 345.8)",
+          "oklch(84% 0.0102 345.8)",
+          "oklch(95% 0.0032 345.8)"
+        ]
+      },
+      "paper": {
+        "role": "Panel",
+        "displayName": "Paper",
+        "canonical": "#100e16",
+        "tonalRamp": [
+          "oklch(15% 0.0060 296.0)",
+          "oklch(26% 0.0104 296.0)",
+          "oklch(38% 0.0151 296.0)",
+          "oklch(49% 0.0167 296.0)",
+          "oklch(61% 0.0167 296.0)",
+          "oklch(72% 0.0142 296.0)",
+          "oklch(84% 0.0081 296.0)",
+          "oklch(95% 0.0025 296.0)"
+        ]
+      },
+      "black": {
+        "role": "Dark text",
+        "displayName": "Black",
+        "canonical": "#09090e",
+        "tonalRamp": [
+          "oklch(15% 0.0039 284.9)",
+          "oklch(26% 0.0067 284.9)",
+          "oklch(38% 0.0099 284.9)",
+          "oklch(49% 0.0109 284.9)",
+          "oklch(61% 0.0109 284.9)",
+          "oklch(72% 0.0092 284.9)",
+          "oklch(84% 0.0053 284.9)",
+          "oklch(95% 0.0017 284.9)"
+        ]
+      },
+      "selected": {
+        "role": "Selection backdrop",
+        "displayName": "Selected",
+        "canonical": "rgb(12 40 49 / 86%)",
+        "tonalRamp": [
+          "oklch(15% 0.0133 222.3)",
+          "oklch(26% 0.0231 222.3)",
+          "oklch(38% 0.0337 222.3)",
+          "oklch(49% 0.0373 222.3)",
+          "oklch(61% 0.0373 222.3)",
+          "oklch(72% 0.0316 222.3)",
+          "oklch(84% 0.0181 222.3)",
+          "oklch(95% 0.0056 222.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "menu": {
+        "displayName": "Menu",
+        "purpose": "Home screen options"
+      },
+      "project": {
+        "displayName": "Project",
+        "purpose": "Project titles"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and biography"
+      },
+      "counter": {
+        "displayName": "Counter",
+        "purpose": "Catalog position and totals"
+      }
+    },
+    "shadows": [
+      {
+        "name": "wordmark",
+        "value": "0 3px 5px rgb(2 0 9 / 82%)",
+        "purpose": "Separate the wordmark from the scene."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "165ms cubic-bezier(.13,.75,.19,1)",
+        "purpose": "Scene icon and key press feedback."
+      },
+      {
+        "name": "rain",
+        "value": ".66s linear infinite",
+        "purpose": "Night City rain when motion is enabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked navigation",
+        "value": "760px"
+      },
+      {
+          "name": "stacked profile and contact",
+        "value": "930px"
+        },
+        {
+          "name": "single-pane project journal",
+          "value": "820px"
+      },
+      {
+        "name": "compact form",
+        "value": "560px"
+      },
+      {
+        "name": "short landscape height",
+        "value": "539px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Night City option",
+      "kind": "nav",
+      "refersTo": "city-option",
+      "description": "Night City option in the portfolio.",
+      "html": "<button class=\"ds-city-option\" type=\"button\">All projects</button>",
+      "css": ".ds-city-option{color:#f6f3f3;background:#100e16;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-align:left;width:min(100%,310px);transform:skewY(-6deg);margin:20px 0;}.ds-city-option:hover{border-color:#74f2fc}.ds-city-option:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-city-option:active{translate:3px 0}"
+    },
+    {
+      "name": "Night City selection",
+      "kind": "nav",
+      "refersTo": "city-option-active",
+      "description": "Night City selection in the portfolio.",
+      "html": "<button class=\"ds-city-option-active\" type=\"button\">Selected work</button>",
+      "css": ".ds-city-option-active{color:#09090e;background:#fff500;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-align:left;width:min(100%,310px);transform:skewY(-6deg);margin:20px 0;text-transform:uppercase;font-weight:700;}.ds-city-option-active:hover{border-color:#74f2fc}.ds-city-option-active:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-city-option-active:active{translate:3px 0}"
+    },
+    {
+      "name": "Afterlife option",
+      "kind": "nav",
+      "refersTo": "bar-option",
+      "description": "Afterlife option in the portfolio.",
+      "html": "<button class=\"ds-bar-option\" type=\"button\">All projects</button>",
+      "css": ".ds-bar-option{color:#ff6668;background:#100e16;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-align:left;width:min(100%,310px);text-transform:uppercase;}.ds-bar-option:hover{border-color:#74f2fc}.ds-bar-option:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-bar-option:active{translate:3px 0}"
+    },
+    {
+      "name": "Afterlife selection",
+      "kind": "nav",
+      "refersTo": "bar-option-active",
+      "description": "Afterlife selection in the portfolio.",
+      "html": "<button class=\"ds-bar-option-active\" type=\"button\">Selected work</button>",
+      "css": ".ds-bar-option-active{color:#74f2fc;background:rgb(12 40 49 / 86%);font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-align:left;width:min(100%,310px);text-transform:uppercase;}.ds-bar-option-active:hover{border-color:#74f2fc}.ds-bar-option-active:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-bar-option-active:active{translate:3px 0}"
+    },
+    {
+      "name": "Night City action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Night City action in the portfolio.",
+      "html": "<button class=\"ds-action\" type=\"button\">Explore map</button>",
+      "css": ".ds-action{color:#09090e;background:#fff500;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-transform:uppercase;}.ds-action:hover{border-color:#74f2fc}.ds-action:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-action:active{translate:3px 0}"
+    },
+    {
+      "name": "Afterlife action",
+      "kind": "button",
+      "refersTo": "action-bar",
+      "description": "Afterlife action in the portfolio.",
+      "html": "<button class=\"ds-action-bar\" type=\"button\">Explore map</button>",
+      "css": ".ds-action-bar{color:#09090e;background:#74f2fc;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-transform:uppercase;}.ds-action-bar:hover{border-color:#74f2fc}.ds-action-bar:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-action-bar:active{translate:3px 0}"
+    },
+    {
+      "name": "Dialog action",
+      "kind": "button",
+      "refersTo": "dialog-action",
+      "description": "Dialog action in the portfolio.",
+      "html": "<button class=\"ds-dialog-action\" type=\"button\">Done</button>",
+      "css": ".ds-dialog-action{color:#74f2fc;background:rgb(12 40 49 / 86%);font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 20px;cursor:pointer;text-transform:uppercase;}.ds-dialog-action:hover{border-color:#74f2fc}.ds-dialog-action:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-dialog-action:active{translate:3px 0}"
+    },
+    {
+      "name": "Project index",
+      "kind": "nav",
+      "refersTo": "project-index",
+      "description": "Individual project entry with its glyph and technology summary. Hover to preview and select to pin.",
+      "html": "<button class=\"ds-project-index\" type=\"button\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M16 2c-2 0-2 4-2 6v4L3 19v3l11-4v7l-4 3v2l6-1 6 1v-2l-4-3v-7l11 4v-3l-11-7V8c0-2 0-6-2-6Z\"/></svg><span>Skyline Index<br><small>Python / LightGBM</small></span></button>",
+      "css": ".ds-project-index{display:flex;align-items:center;gap:16px;color:#f6f3f3;background:#1a1019;font:600 20px/1.1 Rajdhani,sans-serif;min-height:64px;border:1px solid #c04e54;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);padding:8px 16px;cursor:pointer;text-align:left;width:min(100%,400px)}.ds-project-index small{font-size:15px;color:#cbbbc3}.ds-project-index:hover{color:#74f2fc;border-color:currentColor;background:#0a303b}.ds-project-index:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-project-index:active{color:#fff500}"
+    },
+    {
+      "name": "Contact field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Contact field in the portfolio.",
+      "html": "<input aria-label=\"Your name\" class=\"ds-field\" type=\"text\" autocomplete=\"name\">",
+      "css": ".ds-field{color:#f6f3f3;background:#100e16;font:600 18px/1.2 Rajdhani,sans-serif;min-height:44px;border:1px solid currentColor;padding:8px 12px;border-radius:0;}.ds-field:hover{border-color:#74f2fc}.ds-field:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.ds-field:active{translate:3px 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The game menu",
+    "overview": "Night City opens on a rain scene. The Parth wordmark hangs over a tilted menu on the left. The scene stays visible between the menu and the controls at the right edge.\n\nAfterlife brings the rows closer together and levels the menu. A serial strip, a GitHub link and a return arrow frame the selection when space allows.",
+    "keyCharacteristics": [
+      "One highlighted destination at a time.",
+      "A full-screen scene behind a narrow menu.",
+      "Level text and scrollable records inside the portfolio."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the scene controls separate from the five menu choices.",
+      "Do preserve visible focus and usable project links without JavaScript."
+    ],
+    "donts": [
+      "Don't tilt the project records or contact form.",
+      "Don't show keyboard hints on coarse pointers."
+    ]
+  }
+}

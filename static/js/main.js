@@ -1,109 +1,174 @@
-const canvas = document.querySelector('canvas');
-if (canvas) initGlobe(canvas);
+const root = document.documentElement;
+const settings = document.getElementById('settings');
+const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
+const readPref = key => {
+  try { return localStorage.getItem('pb.' + key); } catch { return null; }
+};
+function remember(key, value) {
+  try { localStorage.setItem('pb.' + key, value); } catch { /* Session only. */ }
+}
 
-async function initGlobe(canvas) {
-  const ctx = canvas.getContext('2d');
-  const button = canvas.nextElementSibling.querySelector('button');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const {sin,cos,PI} = Math;
-  const rad = PI/180;
-  const point = (lat,lon) => [cos(lat*rad)*sin(lon*rad),sin(lat*rad),cos(lat*rad)*cos(lon*rad)];
-  // Natural Earth 1:110m public domain land polygons sampled along parallels.
-  const land = await fetch('/static/land.json').then(r=>r.json()).catch(()=>[]);
-  const dots = land.flatMap(([lat,count,row])=>row.map(i=>point(lat,360*i/count-180)));
-  const sample = fn => Array.from({length:181},(_,i)=>fn(i/180));
-  const grid = [];
-  for(let i=-75;i<=75;i+=15) grid.push(sample(t=>point(i,t*360)));
-  for(let i=0;i<360;i+=15) grid.push(sample(t=>point(t*180-90,i)));
+let audio;
+let sounds = readPref('audio') === '1';
+function tick(confirm = false) {
+  if (!sounds || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    const t = audio.currentTime;
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(confirm ? 960 : 620, t);
+    tone.frequency.exponentialRampToValueAtTime(confirm ? 340 : 210, t+.055);
+    gain.gain.setValueAtTime(.055, t);
+    gain.gain.exponentialRampToValueAtTime(.0001, t+.072);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(t);
+    tone.stop(t+.075);
+  } catch { /* Navigation stays usable if the browser disables audio. */ }
+}
 
-  const origin = point(19,73);
-  const routes = [[51,0],[-34,151],[36,140],[-26,28],[1,104],[40,116],[30,31],[56,38]].map(([lat,lon])=>{
-    const end = point(lat,lon);
-    return sample(t=>{
-      const v = origin.map((x,i)=>x*(1-t)+end[i]*t);
-      const scale = (1+.28*sin(PI*t))/Math.hypot(...v);
-      return v.map(x=>x*scale);
-    });
-  });
-  const accent = getComputedStyle(document.body).getPropertyValue('--accent');
-  let elapsed=0, last=0, frame, visible=false, playing=!motion.matches;
-  let pointer=0, tilt=0;
-
-  function draw(){
-    const angle = 1.08+.18*sin(elapsed/4100)+pointer*.28+scrollY/1200;
-    const pitch = .36+tilt*.2;
-    const a=cos(angle), b=sin(angle), c=cos(pitch), d=sin(pitch);
-    function rotate([x,y,z]){
-      const depth=x*b+z*a;
-      return [x*a-z*b,depth*d-y*c,depth*c+y*d];
-    }
-    ctx.clearRect(-300,-300,600,600);
-    ctx.beginPath();
-    ctx.arc(0,0,230,0,2*PI);
-    ctx.strokeStyle=accent;
-    ctx.lineWidth=.85;
-    ctx.stroke();
-    function trace(path){
-      let pen=false;
-      for(const p of path){
-        const [x,y,z]=rotate(p);
-        if(z<0 && x*x+y*y<1){pen=false;continue}
-        if(pen) ctx.lineTo(x*230,y*230);
-        else ctx.moveTo(x*230,y*230);
-        pen=true;
-      }
-    }
-    ctx.globalAlpha=.27;
-    ctx.beginPath();
-    grid.forEach(trace);
-    ctx.stroke();
-    ctx.globalAlpha=1;
-    ctx.fillStyle=accent;
-    for(const p of dots){
-      const [x,y,z]=rotate(p);
-      if(z>0) ctx.fillRect(x*230-1.42,y*230-1.42,2.84,2.84);
-    }
-    ctx.lineWidth=1.45;
-    routes.forEach((path,i)=>{
-      ctx.beginPath();
-      trace(path);
-      ctx.stroke();
-      for(const j of [0,180,Math.floor((elapsed/35+39*i)%180)]){
-        const [x,y,z]=rotate(path[j]);
-        if(z<0 && x*x+y*y<1) continue;
-        ctx.beginPath();
-        ctx.arc(x*230,y*230,j===0?6:4,0,2*PI);
-        ctx.fillStyle=j===0||j===180?'#21221e':accent;
-        ctx.fill();
-      }
-    });
-  }
-  function tick(now){
-    if(now-last>=32){
-      elapsed+=Math.min(now-last,64);
-      last=now;
-      draw();
-    }
-    frame=requestAnimationFrame(tick);
-  }
-  function sync(){
-    cancelAnimationFrame(frame);
-    button.textContent=playing?'Pause':'Play';
-    button.setAttribute("aria-label", button.textContent + " globe animation");
-    if(visible && playing) frame=requestAnimationFrame(tick);
-    else draw();
-  }
-  button.onclick=()=>{playing=!playing;sync()};
-  motion.onchange=()=>{playing=!motion.matches;sync()};
-  canvas.onpointermove=e=>{
-    pointer=e.offsetX/canvas.clientWidth-.5;
-    tilt=e.offsetY/canvas.clientHeight-.5;
+const screenButton = settings.querySelector('[data-option=screen]');
+screenButton.hidden = !document.fullscreenEnabled;
+function syncSettings() {
+  const bar = root.dataset.scene === 'bar';
+  const scene = bar ? 'Afterlife' : 'Night City';
+  for (const label of document.querySelectorAll('[data-location]')) label.textContent = scene;
+  document.querySelector('.sound')?.setAttribute('aria-pressed', sounds);
+  const state = {
+    audio: sounds,
+    motion: root.hasAttribute('data-motion') || motionMedia.matches,
+    contrast: root.hasAttribute('data-contrast'),
+    screen: Boolean(document.fullscreenElement)
   };
-  new ResizeObserver(()=>{
-    const size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
-    canvas.width=canvas.height=size;
-    ctx.setTransform(size/600,0,0,size/600,size/2,size/2);
-    draw();
-  }).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+  for (const control of settings.querySelectorAll('[data-option]')) {
+    control.setAttribute('aria-checked', state[control.dataset.option]);
+  }
+  settings.querySelector('[data-option=motion]').disabled = motionMedia.matches;
+  settings.querySelector('.system-note').hidden = !motionMedia.matches;
+}
+function changeScene() {
+  const scene = root.dataset.scene === 'bar' ? 'city' : 'bar';
+  root.dataset.scene = scene;
+  remember('scene',scene);
+  syncSettings();
+  tick(true);
+}
+async function toggle(key) {
+  if (key === 'audio') {
+    sounds = !sounds;
+    remember(key, sounds ? '1' : '0');
+  } else if (key === 'screen') {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.requestFullscreen();
+    } catch { screenButton.hidden = true; }
+  } else {
+    remember(key, root.toggleAttribute('data-' + key) ? '1' : '0');
+  }
+  syncSettings();
+  tick(true);
+}
+for (const button of document.querySelectorAll('[data-settings]')) {
+  button.addEventListener('click', () => { settings.showModal(); tick(true); });
+}
+for (const button of document.querySelectorAll('[data-scene-toggle]')) button.onclick = changeScene;
+for (const button of settings.querySelectorAll('[data-option]')) button.onclick = () => toggle(button.dataset.option);
+for (const button of settings.querySelectorAll('.dismiss')) button.onclick = () => settings.close();
+settings.addEventListener('click', e => {
+  if (e.target !== settings) return;
+  const box = settings.getBoundingClientRect();
+  if (e.clientX < box.left || e.clientY < box.top || e.clientX > box.right || e.clientY > box.bottom) settings.close();
+});
+settings.querySelector('.reset').onclick = () => {
+  sounds = false;
+  for (const key of ['audio','contrast','motion']) {
+    root.removeAttribute('data-' + key);
+    remember(key,'0');
+  }
+  root.dataset.scene = 'city';
+  remember('scene','city');
+  syncSettings();
+};
+document.querySelector('.sound')?.addEventListener('click', () => toggle('audio'));
+document.addEventListener('fullscreenchange',syncSettings);
+motionMedia.addEventListener('change',syncSettings);
+syncSettings();
+
+const avatar = document.querySelector('#about-profile-img');
+if (avatar) {
+  avatar.onerror = () => { avatar.hidden = true; };
+  if (avatar.complete && !avatar.naturalWidth) avatar.hidden = true;
+}
+const contactForm = document.querySelector('#contact-form');
+if (contactForm) {
+  const submit = contactForm.querySelector('[type=submit]');
+  contactForm.onsubmit = () => {
+    submit.disabled = true;
+    submit.setAttribute('aria-busy','true');
+    submit.firstChild.textContent = 'Sending… ';
+  };
+  addEventListener('pageshow', () => {
+    submit.disabled = false;
+    submit.removeAttribute('aria-busy');
+    submit.firstChild.textContent = 'Send message ';
+  });
+}
+
+const menu = document.querySelector('.menu');
+if (menu) {
+  const options = [...menu.querySelectorAll('.option')];
+  let active = 0;
+  function highlight(index) {
+    if (index === active) return;
+    options[active].classList.remove('active');
+    active = index;
+    options[active].classList.add('active');
+    tick();
+  }
+  options.forEach((item,i) => {
+    item.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      root.classList.remove('keys');
+      if (menu.contains(document.activeElement) && item !== document.activeElement) document.activeElement.blur();
+      highlight(i);
+    });
+    item.addEventListener('focus', () => highlight(i));
+    item.addEventListener('click', () => tick(true));
+  });
+  document.addEventListener('keydown', e => {
+    if (settings.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.repeat && (e.key === '3' || e.key.toLowerCase() === 'r')) return;
+    if (e.key === '3') return changeScene();
+    if (e.key.toLowerCase() === 'r') return document.querySelector('.resume-link').click();
+    if (e.key === 'Tab') root.classList.add('keys');
+    if (e.key === 'Enter' && e.target === document.body) {
+      e.preventDefault();
+      options[active].click();
+    }
+    const next = {
+      ArrowUp: (active + options.length - 1) % options.length,
+      ArrowDown: (active + 1) % options.length,
+      Home: 0, End: options.length - 1
+    }[e.key];
+    if (next === undefined) return;
+    root.classList.add('keys');
+    e.preventDefault();
+    options[next].focus();
+  });
+  // Bookmarks from the original scrolling home page.
+  function openBookmark() {
+    if (location.hash === '#projects' || location.hash.startsWith('#proj-')) {
+      location.replace('/projects?view=featured' + location.hash);
+    }
+  }
+  addEventListener('hashchange',openBookmark);
+  openBookmark();
+} else {
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape' && !e.defaultPrevented && !settings.open && !e.target.matches('input, textarea, select') && !document.fullscreenElement) {
+      document.querySelector('.return').click();
+    }
+  });
 }

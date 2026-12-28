@@ -1,133 +1,52 @@
 {% extends "base.html" %}
 {% block content %}
-
-<div class="page-hdr">
-  <h1 class="pt">About me</h1>
+<div class="sheet profile">
+  <section class="bio" id="hello">
+    <div class="portrait">
+      <img src="{{ profile.avatar_url or '' }}" alt="Parth’s GitHub avatar" width="136" height="136" id="about-profile-img" referrerpolicy="no-referrer">
+    </div>
+    <h1>Parth Bhuskade</h1>
+    <p class="role">ML &amp; systems engineer / India</p>
+    <p>I’m Parth, also known as <a href="https://github.com/park-bit">park-bit</a> on GitHub. I use Python and TypeScript to build forecasting models, search tools, web applications and the infrastructure that runs them.</p>
+    <p>I’m available for freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
+    <nav class="link-row" aria-label="Get in touch">
+      <a class="action" href="/contacts" id="drop-line-btn">Contact me {{ icon('arrow') }}</a>
+      <a href="https://github.com/park-bit" target="_blank" rel="noopener" id="github-profile-btn">GitHub {{ icon('external') }}</a>
+    </nav>
+  </section>
+  <div class="profile-detail">
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+      <div id="skill-lang"><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Lua, Bash</dd></div>
+      <div id="skill-ai"><dt>AI / ML</dt><dd>PyTorch, LangChain, HuggingFace, OpenAI SDK, DSPy, FAISS</dd></div>
+      <div id="skill-db"><dt>Databases</dt><dd>SQLite, PostgreSQL, MongoDB, Redis</dd></div>
+      <div id="skill-dv"><dt>DevOps</dt><dd>Docker, Linux, Nginx, Git, CI/CD, Ansible</dd></div>
+      <div id="skill-fw"><dt>Frameworks</dt><dd>Flask, FastAPI, Express.js, React, Streamlit, Jinja2</dd></div>
+      <div id="skill-oth"><dt>Other</dt><dd>REST APIs, WebAssembly, WebAudio API, DSP, RAG, WebSockets</dd></div>
+      <div id="skill-tools"><dt>Tools</dt><dd>VSCode / NeoVim, Figma, GitHub Actions, Postman</dd></div>
+      </dl>
+    </section>
+    <section id="stats">
+      <h2>Stats</h2>
+      <dl class="numbers">
+        <div><dt>Public repos</dt><dd id="stat-repos">{{ profile.public_repos }}</dd></div>
+        <div><dt>Followers</dt><dd id="stat-followers">{{ profile.followers }}</dd></div>
+        <div><dt>Projects completed</dt><dd id="stat-exp">15+</dd></div>
+        <div><dt>Models deployed</dt><dd id="stat-models">5+</dd></div>
+      </dl>
+    </section>
+    <section id="fun-facts">
+      <h2>Fun facts</h2>
+      <ul class="facts">
+      <li id="fact-1">I've convinced a Bluetooth speaker to act as a subwoofer using Python DSP filters</li>
+      <li id="fact-2">My first project was a Minecraft bot. It still lives in my GitHub graveyard</li>
+      <li id="fact-3">I track every rupee I spend (the ML model does the categorisation, obviously)</li>
+      <li id="fact-4">I use NeoVim btw</li>
+      <li id="fact-5">My RAG pipeline has answered questions more reliably than some humans I know</li>
+      <li id="fact-6">I once automated my entire morning routine using a Python script and regretted it immediately</li>
+      </ul>
+    </section>
+  </div>
 </div>
-
-<!-- ══════════════════════════════════════════════
-     Bio
-══════════════════════════════════════════════ -->
-<section class="sec" id="hello">
-
-  <div class="about-bio-grid">
-    <div class="about-bio-text reveal" id="about-bio-text">
-      <p>
-        I’m Parth Bhuskade, a developer based in India. I go by <span class="c">park-bit</span> online.
-      </p>
-      <p>
-        I use Python and TypeScript to build search tools, forecasting models and web applications.
-      </p>
-      <p>
-        I’m available for <span class="c">freelance</span> or full-time roles.
-      </p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
-        <a href="https://github.com/park-bit" class="btn btn--cta" target="_blank" rel="noopener" id="github-profile-btn">GitHub Profile</a>
-        <a href="/contacts" class="btn" id="drop-line-btn">Drop me a line</a>
-      </div>
-    </div>
-
-    <div class="about-bio-img">
-      <img src="{{ profile.avatar_url }}" alt="Parth B" id="about-profile-img">
-      <div class="about-bio-img__dots"></div>
-      <div class="about-bio-img__rect"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     Skills
-══════════════════════════════════════════════ -->
-<section class="sec" id="skills">
-  <h2 class="sh">skills</h2>
-
-  <div class="skills-grid">
-    <div class="skill-box reveal" id="skill-lang">
-      <p class="skill-box__title">Languages</p>
-      <ul>
-        <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Lua</li><li>Bash</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-ai">
-      <p class="skill-box__title">AI / ML</p>
-      <ul>
-        <li>PyTorch</li><li>LangChain</li><li>HuggingFace</li><li>OpenAI SDK</li><li>DSPy</li><li>FAISS</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-db">
-      <p class="skill-box__title">Databases</p>
-      <ul>
-        <li>SQLite</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-dv">
-      <p class="skill-box__title">DevOps</p>
-      <ul>
-        <li>Docker</li><li>Linux</li><li>Nginx</li><li>Git</li><li>CI/CD</li><li>Ansible</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-fw">
-      <p class="skill-box__title">Frameworks</p>
-      <ul>
-        <li>Flask</li><li>FastAPI</li><li>Express.js</li><li>React</li><li>Streamlit</li><li>Jinja2</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-oth">
-      <p class="skill-box__title">Other</p>
-      <ul>
-        <li>REST APIs</li><li>WebAssembly</li><li>WebAudio API</li><li>DSP</li><li>RAG</li><li>WebSockets</li>
-      </ul>
-    </div>
-    <div class="skill-box reveal" id="skill-tools">
-      <p class="skill-box__title">Tools</p>
-      <ul>
-        <li>VSCode / NeoVim</li><li>Figma</li><li>GitHub Actions</li><li>Postman</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     Fun facts
-══════════════════════════════════════════════ -->
-<section class="sec" id="fun-facts">
-  <h2 class="sh">fun-facts</h2>
-
-  <div class="facts-grid">
-    <div class="fact-box reveal" id="fact-1">I've convinced a Bluetooth speaker to act as a subwoofer using Python DSP filters</div>
-    <div class="fact-box reveal" id="fact-2">My first project was a Minecraft bot - it still lives in my GitHub graveyard</div>
-    <div class="fact-box reveal" id="fact-3">I track every rupee I spend (the ML model does the categorisation, obviously)</div>
-    <div class="fact-box reveal" id="fact-4">I use NeoVim btw</div>
-    <div class="fact-box reveal" id="fact-5">My RAG pipeline has answered questions more reliably than some humans I know</div>
-    <div class="fact-box reveal" id="fact-6">I once automated my entire morning routine using a Python script and regretted it immediately</div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     Stats
-══════════════════════════════════════════════ -->
-<section class="sec" id="stats">
-  <div class="stats-card">
-    <h2 class="sh" style="margin-bottom:40px;">stats</h2>
-    <div class="stats-row">
-      <div class="stat-box">
-        <span class="stat-num counter" data-target="{{ profile.public_repos }}" id="stat-repos">0</span>
-        <span class="stat-lbl">GitHub repos</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num counter" data-target="{{ profile.followers }}" id="stat-followers">0</span>
-        <span class="stat-lbl">Followers</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" id="stat-exp">15+</span>
-        <span class="stat-lbl">Projects completed</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" id="stat-models">5+</span>
-        <span class="stat-lbl">Models deployed</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 {% endblock %}

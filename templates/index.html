@@ -1,26 +1,39 @@
 {% extends "base.html" %}
-{% from "project_card.html" import project_card %}
 {% block content %}
-<section class="hero">
-  <div>
-    <small>ML &amp; systems engineer &nbsp; / &nbsp; India</small>
-    <h1>Parth<br>Bhuskade<span>.</span></h1>
-    <p>I build forecasting models, search tools and the infrastructure that runs them.</p>
-    <a class="jump" href="#projects">Selected work ↓</a>
+<section class="lobby" aria-label="Main menu">
+  <div class="rail">
+    <div class="serial" aria-hidden="true"><i></i><span>PARK-BIT</span><b></b></div>
+    <div class="menu-group">
+      <h1 class="wordmark">
+        <img src="/static/img/parth.webp" width="1000" height="333" alt="Parth" fetchpriority="high">
+        <span>Bhuskade</span>
+      </h1>
+      <nav class="menu" aria-label="Portfolio">
+        {% for label,href in [('Selected work',url_for('projects',view='featured')),('All projects',url_for('projects')),('About me',url_for('about')),('Contact',url_for('contacts'))] %}
+        <a class="option{% if loop.first %} active{% endif %}" href="{{ href }}">
+          {{ label }}
+          <span class="confirm" aria-hidden="true">{{ icon('enter') }}</span>
+        </a>
+        {% endfor %}
+        <button class="option enhanced" data-settings aria-haspopup="dialog">Settings <span class="confirm" aria-hidden="true">{{ icon('enter') }}</span></button>
+      </nav>
+    </div>
+    <a class="identity" href="https://github.com/park-bit" target="_blank" rel="noopener">{{ icon('github') }} park-bit {{ icon('external') }}</a>
   </div>
-  <figure>
-    <canvas aria-label="Rotating globe with illustrative flight paths from India"></canvas>
-    <figcaption><a href="#proj-skyline-index">Skyline Index ↓</a><button aria-label="Pause globe animation" type="button">Pause</button></figcaption>
-  </figure>
-</section>
-<section id="projects">
-  <div class="heading"><h2>Selected work</h2><a href="/projects">All projects →</a></div>
-  {% for project in featured %}{{ project_card(project) }}{% endfor %}
-</section>
-<section class="bio">
-  <small>About me</small>
-  <h2>I’m Parth, also known as <a href="https://github.com/park-bit">park-bit</a> on GitHub.</h2>
-  <p>I work in Python and TypeScript. I’m available for freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
-  <nav><a href="/about-me">More about me →</a><a href="/contacts">Get in touch <i aria-hidden="true">→</i></a></nav>
+  <div class="readout">
+    <button type="button" data-scene-toggle class="scene-control enhanced" aria-keyshortcuts="3" title="Switch scene"><kbd>3</kbd> <span data-location>Night City</span>{{ icon('layers') }}</button>
+    <button class="sound enhanced" aria-label="Menu sounds" aria-pressed="false" title="Menu sounds">{{ icon('audio') }}</button>
+  </div>
+  <div class="dock">
+    <a href="/static/resume.pdf" class="resume-link" aria-keyshortcuts="R" target="_blank" rel="noopener">
+      <kbd class="enhanced">R</kbd>View résumé <i aria-hidden="true"></i>
+      <span>ML &amp; systems engineer<br>India / park-bit</span>
+    </a>
+    <div class="hints enhanced" aria-hidden="true">
+      <span class="key-hint"><kbd>{{ icon('up') }}</kbd><kbd>{{ icon('down') }}</kbd> Navigate</span>
+      <span class="key-hint"><kbd>{{ icon('enter') }}</kbd> Select</span>
+      <span class="mouse-hint">{{ icon('mouse') }} Select</span>
+    </div>
+  </div>
 </section>
 {% endblock %}

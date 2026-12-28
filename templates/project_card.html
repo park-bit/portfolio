@@ -1,36 +1,40 @@
-{% macro project_card(project, compact=false) %}
-<article class="proj-card{% if compact %} proj-card--sm{% endif %} reveal" id="proj-{{ project.slug }}" aria-labelledby="title-{{ project.slug }}">
-  {% if not compact %}
-  <div class="proj-card__banner">
-    {% if project.cover %}
-    <img class="proj-card__cover" src="{{ url_for('static', filename=project.cover[0]) }}" alt="{{ project.cover[1] }}" loading="lazy">
-    {% else %}
-    <div class="css-banner">
-      {% if project.image %}
-      <img class="app-icon" src="{{ url_for('static', filename=project.image) }}" alt="" loading="lazy">
-      {% elif project.terminal %}
-      <pre class="proj-card__terminal"><code>{{ project.terminal | join('\n') }}</code></pre>
-      {% endif %}
-    </div>
-    {% endif %}
+{% from "icons.html" import icon %}
+{% from "project_glyphs.html" import glyph %}
+{% macro project_name(project) -%}
+  {%- if project.slug == 'audioplaybackconnectorfork' -%}Audio<wbr>Playback<wbr>Connector<wbr>Fork{%- else -%}{{ project.name }}{%- endif -%}
+{%- endmacro %}
+{% macro project_card(project, label, selected) %}
+<article class="record" id="proj-{{ project.slug }}" tabindex="-1" aria-labelledby="title-{{ project.slug }}">
+  <div class="record-head">
+    <h2 id="title-{{ project.slug }}">{{ project_name(project) }}</h2>
+    <span>{{ label }}</span>
   </div>
-  {% endif %}
-  <div class="proj-card__body">
-    <div class="proj-card__tags">
-      {% for tag in project.tags %}
-      <span class="tag">{{ tag }}</span>
-      {% endfor %}
-    </div>
-    <h3 class="proj-card__name" id="title-{{ project.slug }}">{{ project.name }}</h3>
-    <p class="proj-card__desc">{{ project.description }}</p>
-    {% if project.links %}
-    <div class="proj-card__btns">
-      {% for label, href in project.links %}
-      <a href="{{ href }}" class="btn{% if loop.first and not label.startswith('GitHub') %} btn--live{% endif %}" target="_blank" rel="noopener"
-        aria-label="{{ label }} for {{ project.name }}">{{ label }} <span aria-hidden="true"><i aria-hidden="true">→</i></span></a>
-      {% endfor %}
-    </div>
+  <figure class="preview{% if project.slug == 'skyline-index' and selected %} globe{% elif not project.cover %} schematic{% endif %}">
+    {% if project.slug == 'skyline-index' and selected %}
+    <canvas class="enhanced" aria-label="Globe with illustrative flight paths from India"></canvas>
+    <figcaption class="enhanced"><button type="button" aria-label="Pause globe animation">Pause</button></figcaption>
     {% endif %}
+    {% if project.cover %}
+    <img class="cover" src="{{ url_for('static', filename=project.cover[0]) }}" alt="{{ project.cover[1] }}" loading="lazy">
+    {% elif project.image %}
+    <img class="app-icon" src="{{ url_for('static', filename=project.image) }}" alt="" loading="lazy">
+    {% elif project.terminal %}
+    <pre><code>{{ project.terminal | join('\n') }}</code></pre>
+    {% else %}
+    <div class="emblem">{{ glyph(project) }}</div>
+    {% endif %}
+  </figure>
+  <p class="record-desc">{{ project.description }}</p>
+  <ul class="stack" aria-label="Technology">
+    {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+  </ul>
+  <div class="record-links link-row">
+    {% for label, href in project.links %}
+    <a href="{{ href }}" {% if loop.first %}class="action"{% endif %} target="_blank" rel="noopener"
+       aria-label="{{ label }} for {{ project.name }}">{{ label }} {{ icon('external') }}</a>
+    {% endfor %}
+    <button type="button" class="permalink enhanced">{{ icon('link') }} <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to {{ project.name }}">
   </div>
 </article>
 {% endmacro %}
