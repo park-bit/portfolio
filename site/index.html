@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parth Bhuskade, ML &amp; systems engineer</title>
-<meta name="description" content="Parth Bhuskade builds forecasting models, search tools and the infrastructure that runs them. Twelve projects, ten tools and six open-source contributions.">
+<meta name="description" content="Parth Bhuskade builds forecasting models, search tools and the infrastructure that runs them. Fourteen projects, ten tools and six open-source contributions.">
 <meta name="theme-color" content="#3a0512">
 <meta property="og:title" content="Parth Bhuskade, ML &amp; systems engineer">
 <meta property="og:description" content="Forecasting models, search tools and the infrastructure that runs them.">
@@ -44,7 +44,7 @@
         <a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a>
         <h2 id="projects-h" tabindex="-1">Projects</h2>
         <p class="lead">Each one is an object in the room.</p>
-        <nav aria-label="Projects"><ul class="rows"><li class="slab" aria-hidden="true"></li><li><a href="#projects/skyline-index">Skyline Index</a></li><li><a href="#projects/profaq">ProFAQ</a></li><li><a href="#projects/antarixsh">Antarixsh</a></li><li><a href="#projects/forwardclash">ForwardClash</a></li><li><a href="#projects/entryclash">EntryClash</a></li><li><a href="#projects/nephilis">Nephilis</a></li><li><a href="#projects/kompose">Kompose</a></li><li><a href="#projects/docmeant">DocMeant</a></li><li><a href="#projects/s0ulmon">S0ulmon</a></li><li><a href="#projects/sqlide">SQLide</a></li><li><a href="#projects/leettrack">LeetTrack</a></li><li><a href="#projects/scrawny-spend">Scrawny-Spend</a></li></ul></nav>
+        <nav aria-label="Projects"><ul class="rows"><li class="slab" aria-hidden="true"></li><li><a href="#projects/skyline-index">Skyline Index</a></li><li><a href="#projects/profaq">ProFAQ</a></li><li><a href="#projects/profaqlm">ProFAQLM</a></li><li><a href="#projects/antarixsh">Antarixsh</a></li><li><a href="#projects/forwardclash">ForwardClash</a></li><li><a href="#projects/entryclash">EntryClash</a></li><li><a href="#projects/nephilis">Nephilis</a></li><li><a href="#projects/kompose">Kompose</a></li><li><a href="#projects/docmeant">DocMeant</a></li><li><a href="#projects/s0ulmon">S0ulmon</a></li><li><a href="#projects/sqlide">SQLide</a></li><li><a href="#projects/leettrack">LeetTrack</a></li><li><a href="#projects/runnerup">RunnerUP</a></li><li><a href="#projects/scrawny-spend">Scrawny-Spend</a></li></ul></nav>
       </div>
       <div class="stage"></div>
       <div class="panel"><div class="in">
@@ -62,6 +62,14 @@
           <ul><li>Qwen 2.5-3B fine-tuned with QLoRA (4-bit NF4, r=16), merged and quantized to Q4_K_M GGUF.</li><li>Routes between Groq, OpenAI, Gemini and Ollama, with confidence scoring on answers.</li></ul>
           <p class="tags">FastAPI, Qdrant, QLoRA</p>
           <p class="links"><a class="btn" href="https://huggingface.co/park-bit/ProFAQLM-3B" target="_blank" rel="noopener" aria-label="Model and notebook: ProFAQ">Model and notebook<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/ProFAQ" target="_blank" rel="noopener" aria-label="GitHub: ProFAQ">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/profaqlm" data-obj="profaqlm">
+          
+          <h3>ProFAQLM</h3>
+          <p>Companion instruction fine-tuning and export pipeline for ProFAQ, built to train lightweight models for citation-grounded document Q&amp;A.</p>
+          <ul><li>Fine-tunes Qwen 2.5-3B-Instruct with 4-bit NF4 QLoRA using PEFT, bitsandbytes and TRL on JSONL datasets.</li><li>Merges adapters to FP16, converts to Q4_K_M GGUF via llama.cpp, and ships an Ollama Modelfile.</li></ul>
+          <p class="tags">QLoRA, GGUF, Ollama</p>
+          <p class="links"><a class="btn" href="https://huggingface.co/park-bit/ProFAQLM-3B" target="_blank" rel="noopener" aria-label="Hugging Face: ProFAQLM">Hugging Face<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/ProFAQLM" target="_blank" rel="noopener" aria-label="GitHub: ProFAQLM">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
         </article>
         <article id="projects/antarixsh" data-obj="antarixsh">
           
@@ -129,6 +137,14 @@
           <p>Discord bot for LeetCode progress, streaks, scheduled reports, and leaderboards backed by MongoDB.</p>
           <p class="tags">Python, Discord, MongoDB</p>
           <p class="links"><a class="btn" href="https://github.com/park-bit/LeetTrack" target="_blank" rel="noopener" aria-label="GitHub: LeetTrack">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/runnerup" data-obj="runnerup">
+          
+          <h3>RunnerUP</h3>
+          <p>A resource-frugal Discord bot that executes Python from fenced code blocks and replies with the output, built to fit on a single free-tier Render instance.</p>
+          <ul><li>Runs only <code>python</code> and <code>py</code> blocks through AST validation, rate limiting, and a single-slot concurrency queue.</li><li>Executes inside a standalone subprocess sandbox with timeouts, output truncation, and file attachments over Discord's 2000-character limit.</li></ul>
+          <p class="tags">Python, Discord, Subprocess sandbox</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/RunnerUP" target="_blank" rel="noopener" aria-label="GitHub: RunnerUP">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
         </article>
         <article id="projects/scrawny-spend" data-obj="scrawny-spend">
           

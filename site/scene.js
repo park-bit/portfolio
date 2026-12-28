@@ -41,7 +41,8 @@
     white: [4, 4, 8, 8], globe: [0, 32, 1024, 512], crt: [1040, 32, 640, 480], sign: [0, 560, 1024, 420],
     cal: [1040, 530, 400, 480], doc: [1460, 530, 300, 420], cv: [1770, 530, 270, 380], lap: [0, 1000, 640, 400],
     phone: [650, 1000, 220, 440], play: [880, 1020, 270, 180], news: [880, 1210, 150, 210], page: [1160, 1020, 280, 380], docl: [880, 1450, 300, 64], calc: [1450, 1020, 260, 400], rcpt: [1720, 1020, 200, 640],
-    solar: [0, 1410, 512, 320], dial: [520, 1460, 256, 256], keys: [520, 1720, 240, 300], tag: [0, 1740, 240, 120], drawer: [250, 1740, 200, 80]
+    solar: [0, 1410, 512, 320], dial: [520, 1460, 256, 256], keys: [520, 1720, 240, 300], tag: [0, 1740, 240, 120], drawer: [250, 1740, 200, 80],
+    profaqlm: [1700, 32, 300, 220], runnerup: [1700, 268, 300, 220]
   };
   const TOOLS = ['SsupWoofer', "That's What I Like", 'ELstrm', 'BingeRecc', 'Wyvern', 'PasMa', 'Flask Namecard', 'Minecraft bot', 'consistent', 'dsASAP'];
   const PATCHES = ['Stash', 'zapfast', 'RushMark', 'supoclip', 'AudioPlayback', 'Awesome HN'];
@@ -112,6 +113,20 @@
     at('keys', .16, (w, h) => { for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { c.fillStyle = g(.92); c.fillRect(20 + q * 70, 20 + r * 68, 58, 54); font(42); c.fillStyle = g(.1); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('123456789*0#'[r * 3 + q], 49 + q * 70, 50 + r * 68); } });
     at('tag', .95, () => { font(52); c.fillStyle = g(.08); c.textBaseline = 'middle'; c.fillText('KOMPOSE', 16, 62); });
     at('drawer', .95, () => { font(54); c.fillStyle = g(.08); c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText('SQL', 100, 44); });
+    at('profaqlm', .08, (w, h) => {
+      c.strokeStyle = g(.9); c.lineWidth = 4; c.strokeRect(10, 10, w - 20, h - 20);
+      font(42); c.fillStyle = g(1); c.textBaseline = 'top'; c.fillText('ProFAQLM', 26, 26);
+      font(28, 600); c.fillStyle = g(.72); c.fillText('QWEN 2.5-3B', 26, 82);
+      c.fillStyle = g(.24); c.fillRect(26, 132, w - 52, 54);
+      font(34); c.fillStyle = g(.95); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Q4_K_M GGUF', w / 2, 160);
+    });
+    at('runnerup', .06, (w, h) => {
+      font(30); c.fillStyle = g(.75); c.textBaseline = 'top'; c.fillText('```py', 24, 24);
+      c.fillStyle = g(1); c.fillText('>>> print("ok")', 24, 72);
+      c.fillStyle = g(.68); c.fillText('ok', 24, 118);
+      c.fillStyle = g(.28); c.fillRect(24, 166, w - 48, 30);
+      font(22); c.fillStyle = g(.95); c.textBaseline = 'middle'; c.fillText('SANDBOX EXIT 0', 36, 182);
+    });
     [...TOOLS, ...PATCHES].forEach((t, i) => at('plate' + i, .95, (w, h) => { font(32); c.fillStyle = g(.05); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, h / 2 + 2, w - 14); }));
     return cv;
   }
@@ -253,6 +268,33 @@
         g.mat(.9, .35).in(m, .15, 0, -.13 + i * .042).box(.05, .008, .034, .001);
       });
       g.mat(.95).in(trs(-1.2, D + .1495, .25, .14), 0, 0, 0, 0, -PI / 2).face(.25, .35, 'doc');
+    });
+
+    add('profaqlm', 'projects', { yaw: -.3, pitch: .24, pad: 1.55 }, g => {
+      // compact quantized model cartridge with heatsink fins beside ProFAQ
+      const m = trs(-1.58, D + .095, .23, .22);
+      g.mat(.32).in(m, 0, -.083, 0).box(.21, .024, .11, .006);
+      for (let i = 0; i < 6; i++) g.mat(.9, .2).in(m, -.072 + i * .029, -.074, .054).box(.016, .012, .006, .001, false);
+      g.mat(.46).in(m).box(.19, .145, .086, .01);
+      g.mat(.1).in(m, 0, .005, .044).box(.156, .114, .004, .001, false);
+      g.mat(1, .88).in(m, 0, .005, .047).face(.148, .106, 'profaqlm');
+      for (let i = 0; i < 5; i++) g.mat(.66).in(m, -.068 + i * .034, .082, 0).box(.014, .022, .078, .003);
+      for (const s of [-1, 1]) { g.mat(.55).in(m, s * .102, 0, 0).box(.016, .112, .062, .003); }
+      g.mat(1, 1.1).in(m, .076, .062, .045).disc(.0075, .005, 14);
+    });
+
+    add('runnerup', 'projects', { yaw: -.18, pitch: .2, pad: 1.55 }, g => {
+      // sandboxed mini-runner enclosure with corner cage and code screen
+      const m = trs(-.42, D + .095, -.22, .12);
+      g.mat(.32).in(m, 0, -.083, 0).box(.22, .024, .18, .006);
+      g.mat(.42).in(m).box(.19, .14, .14, .01);
+      for (const x of [-.095, .095]) for (const z of [-.07, .07]) g.mat(.75).in(m, x, .005, z).box(.014, .162, .014, .003);
+      g.mat(.72).in(m, 0, .085, 0).box(.204, .012, .154, .004);
+      g.mat(.1).in(m, 0, .008, .071).box(.16, .112, .004, .001, false);
+      g.mat(1, .9).in(m, 0, .008, .074).face(.15, .104, 'runnerup');
+      for (let i = 0; i < 4; i++) g.mat(.18).in(m, .096, -.036 + i * .022, 0).box(.006, .008, .088, .001, false);
+      g.mat(1, 1.2).in(m, -.072, .093, .052).box(.022, .008, .012, .001, false);
+      g.mat(.6).in(m, .062, .093, -.038).cyl(.012, .012, .012, 14);
     });
 
     add('antarixsh', 'projects', { yaw: -.3, pitch: .14 }, g => {

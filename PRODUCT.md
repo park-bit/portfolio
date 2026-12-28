@@ -24,15 +24,15 @@ A personal portfolio for Parth Bhuskade (park-bit online). It succeeds when a vi
 
 ## Positioning
 
-Twenty-eight pieces of work from the catalog across forecasting, retrieval, peer-to-peer networking, audio and desktop tools. The range is the point: the same person built all of it.
+Thirty pieces of work from the catalog across forecasting, retrieval, peer-to-peer networking, audio and desktop tools. The range is the point: the same person built all of it.
 
 ## Capabilities and Constraints
 
 - The clone is the only source of facts. No invented employers, metrics, dates, proficiency scores or testimonials.
 - The first screen says "ML & systems engineer" (confirmed). The final-year degree appears on the profile screen.
 - Where the site and the resume differ on a project, the site's catalog wins. Example: the catalog says Nephilis has an optional relay; the resume says zero-relay.
-- The page groups work as 12 projects, 10 tools and experiments, 6 open-source contributions. Chain100 is left out at the user's request. DocMeant, one of the five projects on the resume, moved up from the tools to replace it.
-- Every one of the 28 has its own object in the room. Contributions are to other people's projects and must read that way.
+- The page groups work as 14 projects, 10 tools and experiments, 6 open-source contributions. Chain100 is left out at the user's request. DocMeant, one of the five projects on the resume, moved up from the tools to replace it.
+- Every one of the 30 has its own object in the room. Contributions are to other people's projects and must read that way.
 - "consistent" is a reference fork, not original work, and is labelled so.
 - The contact form posts to `/api/contact`. The email link remains available as a fallback.
 - The phone number and grade average are in the resume PDF but left off the page *(assumed: not everyone wants them public)*.
