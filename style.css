@@ -170,6 +170,11 @@ html:not(.js) .in { padding: 24px; }
 .js .enter :is(.panel, .sheet) { animation: slide-r .42s var(--out); }
 @keyframes slide { from { transform: translateX(-36px); } }
 @keyframes slide-r { from { transform: translateX(60px); } }
+.js :is(#profile, #resume).enter .col { animation: sheet-col .58s cubic-bezier(.22, 1, .36, 1) both; }
+.js :is(#profile, #resume).enter .sheet { animation: sheet-in .58s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes sheet-col { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes sheet-in { from { opacity: 0; transform: translateX(48px); } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(36px); } }
 
 .js :is(#profile, #resume) { grid-template-columns: 27% 1fr; }
 .js :is(#profile, #resume) .stage { grid-area: 1 / 1; }
@@ -242,6 +247,7 @@ html:not(.js) .in { padding: 24px; }
 
   .js :is(#profile, #resume) { grid-template: 24vh minmax(0, 1fr) / 100%; }
   .js :is(#profile, #resume) .col { padding: 10px 0 0 var(--x); }
+  .js :is(#profile, #resume).enter .sheet { animation-name: sheet-up; }
   .js .sheet { grid-area: 2 / 1; clip-path: none; }
   .js .sheet .in { padding: 24px var(--x) 32px; }
   .js .sheet .resume-in { padding-bottom: 20px; }
