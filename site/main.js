@@ -68,6 +68,7 @@
     const from = view, same = from === v; view = v; root.dataset.view = views[v].classList.contains('index') ? 'index' : v; clearInterval(timer); hovering = false; canvas.classList.remove('pick');
     if (!same || how.first) {
       for (const k in views) { const on = k === v; views[k].classList.toggle('on', on); views[k].classList.toggle('enter', on && motion && !how.first); views[k].inert = !on; }
+      if (v === 'contact' && !same) $('.col', views[v]).scrollTop = 0;
     }
     if (v === 'menu') {
       const back = items.find(a => a.hash === '#' + from) || $('#menu a.cur') || items[0]; preview(back, true); if (!same && !how.first) back.focus({ preventScroll: true });
@@ -95,6 +96,7 @@
   items.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !a.classList.contains('cur')) preview(a); }); a.addEventListener('focus', () => { if (!a.classList.contains('cur')) preview(a); }); });
   addEventListener('popstate', () => open(...parse())); addEventListener('hashchange', () => { const [v, s] = parse(); if (v !== view || (s && s !== ($('article.cur', views[v]) || { dataset: { key: '/' } }).dataset.key.split('/')[1])) open(v, s); });
   addEventListener('keydown', e => {
+    if (e.target.closest?.('#contact-form')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return; const V = views[view], rows = $$('.rows a', V), at = rows.findIndex(a => a.classList.contains('cur')), inPanel = e.target.closest && e.target.closest('.panel');
     if (e.key === 'Escape' && view !== 'menu') { e.preventDefault(); if (inPanel) $('.rows a.cur', V).focus(); else go('#menu'); return; }
     if (!rows.length || e.target.closest('footer')) return;
@@ -124,6 +126,41 @@
     const at = $('#copied'), mail = 'parthbhuskade@proton.me';
     try { await navigator.clipboard.writeText(mail); at.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents($('.mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); at.textContent = 'Selected. Press Ctrl+C to copy.'; }
     setTimeout(() => { at.textContent = ''; }, 4000);
+  });
+
+  /* ---------- contact ---------- */
+  const form = $('#contact-form'), send = $('button', form), status = $('#contact-status');
+  const fields = $$('input, textarea', form);
+  // Pages needs the absolute action, which also works without JavaScript.
+  const endpoint = location.hostname === 'park-bit.github.io' ? form.action : '/api/contact';
+  const fallback = 'Unable to send. Please email parthbhuskade@proton.me.';
+  form.addEventListener('input', () => { status.textContent = ''; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    send.disabled = true;
+    fields.forEach(field => { field.readOnly = true; });
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result = await response.json();
+      if (response.status === 200 && result.ok) {
+        form.reset();
+        status.textContent = 'Message sent. Thank you!';
+      } else {
+        status.textContent = result.error || fallback;
+      }
+    } catch {
+      status.textContent = fallback;
+    } finally {
+      send.disabled = false;
+      fields.forEach(field => { field.readOnly = false; });
+      if (view === 'contact') status.scrollIntoView({ block: 'nearest' });
+    }
   });
 
   /* ---------- switches ---------- */

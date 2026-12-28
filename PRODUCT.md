@@ -34,7 +34,7 @@ Twenty-eight pieces of work from the catalog across forecasting, retrieval, peer
 - The page groups work as 12 projects, 10 tools and experiments, 6 open-source contributions. Chain100 is left out at the user's request. DocMeant, one of the five projects on the resume, moved up from the tools to replace it.
 - Every one of the 28 has its own object in the room. Contributions are to other people's projects and must read that way.
 - "consistent" is a reference fork, not original work, and is labelled so.
-- The contact form of the original needs a server. Here contact is an email link (confirmed).
+- The contact form posts to `/api/contact`. The email link remains available as a fallback.
 - The phone number and grade average are in the resume PDF but left off the page *(assumed: not everyone wants them public)*.
 - The original's stat boxes ("15+ projects", "5+ models deployed", follower counts) are left out: the clone holds nothing that backs them up.
 
