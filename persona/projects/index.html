@@ -1,0 +1,1524 @@
+<!doctype html>
+
+
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ee0021">
+  <meta name="description" content="Parth Bhuskade, ML and systems engineer in India. Explore forecasting models, search tools and the infrastructure that runs them.">
+  <meta property="og:image" content="https://park-bit.github.io/portfolio/persona/static/img/coder.webp">
+  <title>Projects | Parth Bhuskade</title>
+  <link rel="icon" href="/portfolio/persona/static/img/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/portfolio/persona/static/fonts/teko.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('pb.scene') === 'negative') document.documentElement.dataset.scene = 'negative';
+      for (const key of ['contrast','motion']) {
+        if (localStorage.getItem('pb.' + key) === '1') document.documentElement.setAttribute('data-' + key, '');
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/portfolio/persona/static/css/style.css">
+  <link rel="stylesheet" href="/portfolio/persona/static/css/journal.css">
+  
+  <script defer src="/portfolio/persona/static/js/main.js"></script>
+</head>
+<body class="interior projects">
+  <div class="environment" aria-hidden="true"></div>
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="navbar">
+    <a class="return" href="/portfolio/persona/" aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 12H4m7-7-7 7 7 7"/>
+
+</svg> <span>Main menu</span></a>
+    <nav aria-label="Portfolio">
+      
+      <a href="/portfolio/persona/projects/" aria-current="page">Projects</a>
+      
+      <a href="/portfolio/persona/about-me/" >About me</a>
+      
+      <a href="/portfolio/persona/contacts/" >Contact</a>
+      
+      <a class="resume" target="_blank" rel="noopener" href="/portfolio/persona/static/resume.pdf">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    </nav>
+    <button class="gear enhanced" data-settings aria-label="Settings" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h6m5 0h7M3 18h11m4 0h3M3 12h1m5 0h12M10 4h4v4h-4zM5 10h4v4H5zm9 6h4v4h-4z"/>
+
+</svg></button>
+  </header>
+  
+  <main id="main">
+
+<div class="journal">
+  <aside class="directory">
+    <div class="directory-title">
+      <h1>All projects</h1>
+      <a href="/portfolio/persona/featured/">Selected work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h18m-7-7 7 7-7 7"/>
+
+</svg></a>
+    </div>
+    <nav class="index" aria-label="Project list">
+      
+      <details class="chapter" open>
+        <summary class="chapter-label">Applications <span>12</span></summary>
+        
+        <a class="index-entry" href="#proj-skyline-index" aria-controls="proj-skyline-index">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 2c-2 0-2 4-2 6v4L3 19v3l11-4v7l-4 3v2l6-1 6 1v-2l-4-3v-7l11 4v-3l-11-7V8c0-2 0-6-2-6Z"/>
+</svg>
+
+          <span class="entry-text"><strong>Skyline Index</strong><small>Python / LightGBM</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-profaq" aria-controls="proj-profaq">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 4h18l4 4v9h-3M4 4v18h5v5l6-5h1M9 10h9M9 15h5M27 21a5 5 0 1 1-10 0 5 5 0 1 1 10 0Zm-1 4 4 4"/>
+</svg>
+
+          <span class="entry-text"><strong>ProFAQ</strong><small>FastAPI / Qdrant</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-antarixsh" aria-controls="proj-antarixsh">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 4l6 1 15 17-4 4L5 10Zm13 19 7-7m-1 8 5 5M20 12l5-7 4-1-1 5-5 6M12 20l-7 7m-1-9 10 10M3 29l4-4"/>
+</svg>
+
+          <span class="entry-text"><strong>Antarixsh</strong><small>FastAPI / React</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-forwardclash" aria-controls="proj-forwardclash">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 21H3V5h24v7M9 26h6M12 21v5m7-10h10v13H19Zm4 10h2M7 12h10l-3-3m3 3-3 3"/>
+</svg>
+
+          <span class="entry-text"><strong>ForwardClash</strong><small>Rust / Android</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-entryclash" aria-controls="proj-entryclash">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 7h10l5 5m4 4 5 5M3 25h8L27 9m-7 0h7v7m-7 7h7v-5M3 4v6m0 12v6"/>
+</svg>
+
+          <span class="entry-text"><strong>EntryClash</strong><small>Python / PyPI</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-nephilis" aria-controls="proj-nephilis">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 7l5-4h15v14H11l-6 5v-5H2ZM12 21v4h11l5 4v-4h2V11h-4M7 9h10m-10 4h6"/>
+</svg>
+
+          <span class="entry-text"><strong>Nephilis</strong><small>Flutter / WebRTC</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-kompose" aria-controls="proj-kompose">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 8l9-5 10 5 9-5v21l-9 5-10-5-9 5ZM11 3v21m10-16v21M5 17l3-3m6 0 4 4m6-2 3-4"/>
+</svg>
+
+          <span class="entry-text"><strong>Kompose</strong><small>LangGraph / FastAPI</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-s0ulmon" aria-controls="proj-s0ulmon">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M21 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM15 2v2M5 4l3 3m17-3-3 3M2 12h4m18 0h5M6 21h20l4 8H2ZM13 21l-1 8m7-8 1 8M5 25h22"/>
+</svg>
+
+          <span class="entry-text"><strong>S0ulmon</strong><small>Python / MongoDB</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-sqlide" aria-controls="proj-sqlide">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 8c0-7 24-7 24 0S4 15 4 8Zm0 0v16c0 7 24 7 24 0V8M4 16c0 7 24 7 24 0M22 24h2"/>
+</svg>
+
+          <span class="entry-text"><strong>SQLide</strong><small>TypeScript / SQLite WASM</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-leettrack" aria-controls="proj-leettrack">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 5h26v20H3ZM3 10h26M7 7h1m4 0h1M8 14l4 3-4 3m7 0h7m-12 9h12"/>
+</svg>
+
+          <span class="entry-text"><strong>LeetTrack</strong><small>Python / Discord</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-scrawny-spend" aria-controls="proj-scrawny-spend">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 9l19-6v6H4v18h24V9H4m24 6h-9v6h9M22 18h1M9 14h5m-5 4h3"/>
+</svg>
+
+          <span class="entry-text"><strong>Scrawny-Spend</strong><small>Python / scikit-learn</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-chain100" aria-controls="proj-chain100">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 12l6-6a6 6 0 0 1 9 9l-6 6m-1-1-6 6a6 6 0 0 1-9-9l6-6M11 21l10-10"/>
+</svg>
+
+          <span class="entry-text"><strong>Chain100</strong><small>Windows / Android TV</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+      </details>
+      
+      <details class="chapter" open>
+        <summary class="chapter-label">Tools &amp; experiments <span>11</span></summary>
+        
+        <a class="index-entry" href="#proj-ssup-woofer" aria-controls="proj-ssup-woofer">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 3h22v26H5Zm14 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-4 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/>
+</svg>
+
+          <span class="entry-text"><strong>SsupWoofer</strong><small>Python / SciPy</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-thats-what-i-like" aria-controls="proj-thats-what-i-like">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 24V7l16-4v18M12 12l16-4M12 24c0 5-9 7-9 2s9-7 9-2Zm16-3c0 5-9 7-9 2s9-7 9-2Z"/>
+</svg>
+
+          <span class="entry-text"><strong>That&#39;s What I Like</strong><small>Python / NumPy</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-elstrm" aria-controls="proj-elstrm">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 7h26v18H3ZM11 29h10M13 12v9l8-5Z"/>
+</svg>
+
+          <span class="entry-text"><strong>ELstrm</strong><small>Android TV / Capacitor</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-docmeant" aria-controls="proj-docmeant">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 3h13l7 7v19H6Zm13 0v8h7M11 16h10m-10 5h10m-10 4h6"/>
+</svg>
+
+          <span class="entry-text"><strong>DocMeant</strong><small>PyTorch / FAISS</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-bingerecc" aria-controls="proj-bingerecc">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 5h26v22H3ZM8 5v22M24 5v22M3 12h5m-5 8h5m16-8h5m-5 8h5M13 11v10l7-5Z"/>
+</svg>
+
+          <span class="entry-text"><strong>BingeRecc</strong><small>Python / Streamlit</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-wyvern" aria-controls="proj-wyvern">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 3v18M8 13l8 8 8-8M4 21v7h24v-7M5 6l5 4m17-4-5 4"/>
+</svg>
+
+          <span class="entry-text"><strong>Wyvern Downloader</strong><small>Python / Tkinter</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-pasma" aria-controls="proj-pasma">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 13h24v16H4Zm5 0V9a7 7 0 0 1 14 0v4m-5 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-2 2v4"/>
+</svg>
+
+          <span class="entry-text"><strong>PasMa Desktop</strong><small>Python / Tkinter</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-namecard" aria-controls="proj-namecard">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 6h28v20H2Zm12 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 22c0-5 10-5 10 0m3-10h7m-7 5h7m-7 5h4"/>
+</svg>
+
+          <span class="entry-text"><strong>Flask Namecard</strong><small>Python / Flask</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-mc-bot" aria-controls="proj-mc-bot">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 9h24v17H4ZM16 4v5m-3-5h6M9 14h3v3H9Zm11 0h3v3h-3ZM11 22h10M1 14v7m30-7v7"/>
+</svg>
+
+          <span class="entry-text"><strong>Minecraft Gemini Bot</strong><small>JavaScript / Mineflayer</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-consistent" aria-controls="proj-consistent">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M13 3h6v6h-6ZM3 19h6v6H3Zm20 0h6v6h-6ZM6 16c0-5 2-8 7-10m6 0c5 2 7 5 7 10M9 25q7 6 14 0M16 9v8l-7 4m7-4 7 4"/>
+</svg>
+
+          <span class="entry-text"><strong>consistent</strong><small>Go / Reference fork</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-dsasap" aria-controls="proj-dsasap">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3h8v7h-8ZM3 22h8v7H3Zm18 0h8v7h-8ZM16 10v6H7v6m9-6h9v6"/>
+</svg>
+
+          <span class="entry-text"><strong>dsASAP</strong><small>Python / Algorithms</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+      </details>
+      
+      <details class="chapter" open>
+        <summary class="chapter-label">Open-source contributions <span>06</span></summary>
+        
+        <a class="index-entry" href="#proj-stash" aria-controls="proj-stash">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 17v-3a13 12 0 0 1 26 0v3M3 17h6v10H5l-2-3Zm26 0h-6v10h4l2-3ZM13 14v5m4-8v11m4-8v5"/>
+</svg>
+
+          <span class="entry-text"><strong>Stash</strong><small>Rust / Windows</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-zapfast" aria-controls="proj-zapfast">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M19 2 5 18h10l-2 12 14-17H17ZM3 8h5M24 24h5"/>
+</svg>
+
+          <span class="entry-text"><strong>zapfast</strong><small>Rust / Desktop</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-rushmark" aria-controls="proj-rushmark">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 8h19v17H3Zm19 6 7-4v13l-7-4M7 12h5v5l-2-1-3 1Zm1 9h9"/>
+</svg>
+
+          <span class="entry-text"><strong>RushMark</strong><small>Python / Video</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-supoclip" aria-controls="proj-supoclip">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M8 10 28 26M8 22 28 6M10 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM16 15v2"/>
+</svg>
+
+          <span class="entry-text"><strong>supoclip</strong><small>Python / Video</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-audioplaybackconnectorfork" aria-controls="proj-audioplaybackconnectorfork">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h5l7-7v22l-7-7H3ZM20 10l9 12-5 5V5l5 5-9 12"/>
+</svg>
+
+          <span class="entry-text"><strong>Audio<wbr>Playback<wbr>Connector<wbr>Fork</strong><small>C++ / Windows Audio</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+        <a class="index-entry" href="#proj-awesome-hacker-news" aria-controls="proj-awesome-hacker-news">
+          
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 4h21v22l2 2H7l-3-3Zm21 8h4v14l-2 2M9 9h11m-11 5h4v5H9Zm8 0h3m-3 5h3M9 23h11"/>
+</svg>
+
+          <span class="entry-text"><strong>Awesome Hacker News</strong><small>JavaScript / Remark</small></span>
+          <span class="marker" aria-hidden="true"></span>
+        </a>
+        
+      </details>
+      
+    </nav>
+    <div class="browse-tip enhanced">
+      <span><kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 21V3M5 10l7-7 7 7"/>
+
+</svg></kbd> <kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 3v18m-7-7 7 7 7-7"/>
+
+</svg></kbd> Browse</span>
+      <span><kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 5v10H3m6-6-6 6 6 6"/>
+
+</svg></kbd> Select</span>
+    </div>
+  </aside>
+  <div class="records">
+    <div class="reader-controls enhanced">
+      <button type="button" class="to-list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 12H4m7-7-7 7 7 7"/>
+
+</svg> Project list</button>
+      <span class="reader-state">Preview</span>
+      <button type="button" class="previous" aria-label="Previous project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 12H4m7-7-7 7 7 7"/>
+
+</svg></button>
+      <output class="position" aria-label="Project number"></output>
+      <button type="button" class="next" aria-label="Next project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h18m-7-7 7 7-7 7"/>
+
+</svg></button>
+    </div>
+    
+    <section id="complete-apps" aria-label="Applications">
+      
+        
+<article class="record" id="proj-skyline-index" tabindex="-1" aria-labelledby="title-skyline-index">
+  <div class="record-head">
+    <h2 id="title-skyline-index">Skyline Index</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview">
+    
+    
+    <img class="cover" src="/portfolio/persona/static/img/projects/skyline-index.webp" alt="Airport forecasts on the Skyline Index world map" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Built a forecasting pipeline for airport importance and an interactive map of 4,079 airports. Compared five- and ten-year forecasts against a persistence baseline.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>LightGBM</li><li>Leaflet</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://skyline-index-web.vercel.app/" class="action" target="_blank" rel="noopener"
+       aria-label="Explore map for Skyline Index">Explore map <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/skyline-index"  target="_blank" rel="noopener"
+       aria-label="GitHub for Skyline Index">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Skyline Index">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-profaq" tabindex="-1" aria-labelledby="title-profaq">
+  <div class="record-head">
+    <h2 id="title-profaq">ProFAQ</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/projects/profaq.webp" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Versioned document Q&amp;A with BM25 and Qdrant retrieval, cross-encoder reranking, and source citations. Published a fine-tuned Qwen adapter and GGUF model.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>FastAPI</li><li>Qdrant</li><li>QLoRA</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://huggingface.co/park-bit/ProFAQLM-3B" class="action" target="_blank" rel="noopener"
+       aria-label="Model and notebook for ProFAQ">Model and notebook <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/ProFAQ"  target="_blank" rel="noopener"
+       aria-label="GitHub for ProFAQ">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to ProFAQ">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-antarixsh" tabindex="-1" aria-labelledby="title-antarixsh">
+  <div class="record-head">
+    <h2 id="title-antarixsh">Antarixsh</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/icons/antarixsh_icon.png" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">A competitive programming platform with timed practice, live head-to-head matches, multi-language grading, and WebSocket score updates.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>FastAPI</li><li>React</li><li>WebSockets</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://antarixsh.vercel.app/" class="action" target="_blank" rel="noopener"
+       aria-label="Open app for Antarixsh">Open app <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Antarixsh">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-forwardclash" tabindex="-1" aria-labelledby="title-forwardclash">
+  <div class="record-head">
+    <h2 id="title-forwardclash">ForwardClash</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview">
+    
+    
+    <img class="cover" src="/portfolio/persona/static/img/projects/forwardclash.webp" alt="ForwardClash file-transfer panel" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Links a phone and computer over local Wi-Fi for clipboard sync, resumable file transfers, and screen mirroring. Ships desktop builds for Windows and macOS.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Rust</li><li>Android</li><li>Local networking</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/ForwardClash/releases" class="action" target="_blank" rel="noopener"
+       aria-label="Downloads for ForwardClash">Downloads <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/ForwardClash"  target="_blank" rel="noopener"
+       aria-label="GitHub for ForwardClash">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to ForwardClash">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-entryclash" tabindex="-1" aria-labelledby="title-entryclash">
+  <div class="record-head">
+    <h2 id="title-entryclash">EntryClash</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <pre><code>$ entryclash wheelhouse/
+dotenv
+  dotenv-cli==3.4.1
+  python-dotenv==1.0.1
+Conflicting commands: 1</code></pre>
+    
+  </figure>
+  <p class="record-desc">Detects command-name collisions across installed Python packages and uninstalled wheels. Available as a CLI and GitHub Action with JSON output and CI exit codes.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>PyPI</li><li>GitHub Actions</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://pypi.org/project/entryclash/" class="action" target="_blank" rel="noopener"
+       aria-label="PyPI for EntryClash">PyPI <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/entryclash"  target="_blank" rel="noopener"
+       aria-label="GitHub for EntryClash">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to EntryClash">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-nephilis" tabindex="-1" aria-labelledby="title-nephilis">
+  <div class="record-head">
+    <h2 id="title-nephilis">Nephilis</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/projects/nephilis.webp" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Direct-first peer messaging with a Flutter client, peer discovery, and WebRTC signaling. An optional relay forwards ciphertext when a direct connection fails.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Flutter</li><li>WebRTC</li><li>Flask</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/Nephilis" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for Nephilis">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Nephilis">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-kompose" tabindex="-1" aria-labelledby="title-kompose">
+  <div class="record-head">
+    <h2 id="title-kompose">Kompose</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview">
+    
+    
+    <img class="cover" src="/portfolio/persona/static/img/projects/kompose.webp" alt="Kompose itinerary with a route map of western India" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">A LangGraph trip planner that gathers constraints, queries travel providers concurrently, and ranks flight, rail, bus, and car options.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>LangGraph</li><li>FastAPI</li><li>Keras</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/Kompose" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for Kompose">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Kompose">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-s0ulmon" tabindex="-1" aria-labelledby="title-s0ulmon">
+  <div class="record-head">
+    <h2 id="title-s0ulmon">S0ulmon</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview">
+    
+    
+    <img class="cover" src="/portfolio/persona/static/img/banner_s0ulmon.jpg" alt="Solar generation history on the S0ulmon dashboard" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Normalizes telemetry from two solar inverter providers and powers a single dashboard with historical yield, scheduled reports, and system health.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>MongoDB</li><li>Data integration</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://s0ulmon.vercel.app/" class="action" target="_blank" rel="noopener"
+       aria-label="Open dashboard for S0ulmon">Open dashboard <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/S0ulmon"  target="_blank" rel="noopener"
+       aria-label="GitHub for S0ulmon">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to S0ulmon">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-sqlide" tabindex="-1" aria-labelledby="title-sqlide">
+  <div class="record-head">
+    <h2 id="title-sqlide">SQLide</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/icons/sqlide_icon.png" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">A browser SQL workbench with SQLite WebAssembly, a Monaco editor, a schema explorer, and database import and export.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>TypeScript</li><li>SQLite WASM</li><li>Monaco</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://sql-ide.vercel.app/" class="action" target="_blank" rel="noopener"
+       aria-label="Open workbench for SQLide">Open workbench <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/SQLide"  target="_blank" rel="noopener"
+       aria-label="GitHub for SQLide">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to SQLide">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-leettrack" tabindex="-1" aria-labelledby="title-leettrack">
+  <div class="record-head">
+    <h2 id="title-leettrack">LeetTrack</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/icons/leettrack_icon.jpg" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Discord bot for LeetCode progress, streaks, scheduled reports, and leaderboards backed by MongoDB.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Discord</li><li>MongoDB</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/LeetTrack" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for LeetTrack">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to LeetTrack">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-scrawny-spend" tabindex="-1" aria-labelledby="title-scrawny-spend">
+  <div class="record-head">
+    <h2 id="title-scrawny-spend">Scrawny-Spend</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/icons/scrawny-spend_icon.jpg" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">Expense tracker with transaction classification, anomaly detection, and spending forecasts. The forecasting and anomaly models were trained on synthetic histories.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>scikit-learn</li><li>React</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://scrawnyspend.netlify.app/" class="action" target="_blank" rel="noopener"
+       aria-label="Open app for Scrawny-Spend">Open app <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <a href="https://github.com/park-bit/Scrawny-Spend"  target="_blank" rel="noopener"
+       aria-label="GitHub for Scrawny-Spend">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Scrawny-Spend">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-chain100" tabindex="-1" aria-labelledby="title-chain100">
+  <div class="record-head">
+    <h2 id="title-chain100">Chain100</h2>
+    <span>Applications</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <img class="app-icon" src="/portfolio/persona/static/img/icons/chain100_icon.png" alt="" loading="lazy">
+    
+  </figure>
+  <p class="record-desc">IPTV player with Windows and Android TV builds and automated release packaging.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Windows</li><li>Android TV</li><li>CI</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Chain100">
+  </div>
+</article>
+
+      
+    </section>
+    
+    <section id="small-projects" aria-label="Tools &amp; experiments">
+      
+        
+<article class="record" id="proj-ssup-woofer" tabindex="-1" aria-labelledby="title-ssup-woofer">
+  <div class="record-head">
+    <h2 id="title-ssup-woofer">SsupWoofer</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 3h22v26H5Zm14 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-4 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Splits laptop audio at a configurable crossover and sends bass to a separate Bluetooth speaker with adjustable delay compensation.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>SciPy</li><li>Audio DSP</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/ssup-woofer" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for SsupWoofer">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to SsupWoofer">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-thats-what-i-like" tabindex="-1" aria-labelledby="title-thats-what-i-like">
+  <div class="record-head">
+    <h2 id="title-thats-what-i-like">That&#39;s What I Like</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 24V7l16-4v18M12 12l16-4M12 24c0 5-9 7-9 2s9-7 9-2Zm16-3c0 5-9 7-9 2s9-7 9-2Z"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Music recommender with implicit ALS, session-aware reranking, and exploration. Includes smoke tests on synthetic interactions.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>NumPy</li><li>Recommenders</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/thats-what-i-like" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for That&#39;s What I Like">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to That&#39;s What I Like">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-elstrm" tabindex="-1" aria-labelledby="title-elstrm">
+  <div class="record-head">
+    <h2 id="title-elstrm">ELstrm</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 7h26v18H3ZM11 29h10M13 12v9l8-5Z"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Android TV streaming player with a Capacitor frontend and an automated APK build workflow.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Android TV</li><li>Capacitor</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/ELstrm" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for ELstrm">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to ELstrm">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-docmeant" tabindex="-1" aria-labelledby="title-docmeant">
+  <div class="record-head">
+    <h2 id="title-docmeant">DocMeant</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 3h13l7 7v19H6Zm13 0v8h7M11 16h10m-10 5h10m-10 4h6"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Earlier offline PDF Q&amp;A project with local Flan-T5 inference, parallel OCR, and a FAISS index.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>PyTorch</li><li>FAISS</li><li>OCR</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/DocMeant" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for DocMeant">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to DocMeant">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-bingerecc" tabindex="-1" aria-labelledby="title-bingerecc">
+  <div class="record-head">
+    <h2 id="title-bingerecc">BingeRecc</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 5h26v22H3ZM8 5v22M24 5v22M3 12h5m-5 8h5m16-8h5m-5 8h5M13 11v10l7-5Z"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Streamlit movie recommender that blends metadata similarity with external film recommendations.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Streamlit</li><li>TF-IDF</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/BingeRecc" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for BingeRecc">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to BingeRecc">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-wyvern" tabindex="-1" aria-labelledby="title-wyvern">
+  <div class="record-head">
+    <h2 id="title-wyvern">Wyvern Downloader</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 3v18M8 13l8 8 8-8M4 21v7h24v-7M5 6l5 4m17-4-5 4"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Desktop interface for yt-dlp with selectable formats, output locations, and download progress.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Tkinter</li><li>yt-dlp</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/wyvern-downloader" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for Wyvern Downloader">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Wyvern Downloader">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-pasma" tabindex="-1" aria-labelledby="title-pasma">
+  <div class="record-head">
+    <h2 id="title-pasma">PasMa Desktop</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 13h24v16H4Zm5 0V9a7 7 0 0 1 14 0v4m-5 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-2 2v4"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">An early desktop utility for password generation and local credential management.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Tkinter</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/PasMa-desktop" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for PasMa Desktop">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to PasMa Desktop">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-namecard" tabindex="-1" aria-labelledby="title-namecard">
+  <div class="record-head">
+    <h2 id="title-namecard">Flask Namecard</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 6h28v20H2Zm12 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 22c0-5 10-5 10 0m3-10h7m-7 5h7m-7 5h4"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">A minimalist personal namecard built with Flask, an earlier version of this portfolio.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Flask</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/my-flask-namecard" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for Flask Namecard">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Flask Namecard">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-mc-bot" tabindex="-1" aria-labelledby="title-mc-bot">
+  <div class="record-head">
+    <h2 id="title-mc-bot">Minecraft Gemini Bot</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 9h24v17H4ZM16 4v5m-3-5h6M9 14h3v3H9Zm11 0h3v3h-3ZM11 22h10M1 14v7m30-7v7"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Mineflayer bot that replies to in-game chat using Gemini.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>JavaScript</li><li>Mineflayer</li><li>Gemini</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Minecraft Gemini Bot">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-consistent" tabindex="-1" aria-labelledby="title-consistent">
+  <div class="record-head">
+    <h2 id="title-consistent">consistent</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M13 3h6v6h-6ZM3 19h6v6H3Zm20 0h6v6h-6ZM6 16c0-5 2-8 7-10m6 0c5 2 7 5 7 10M9 25q7 6 14 0M16 9v8l-7 4m7-4 7 4"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Reference fork of a Go implementation of consistent hashing with bounded loads.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Go</li><li>Reference fork</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/consistent" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for consistent">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to consistent">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-dsasap" tabindex="-1" aria-labelledby="title-dsasap">
+  <div class="record-head">
+    <h2 id="title-dsasap">dsASAP</h2>
+    <span>Tools &amp; experiments</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3h8v7h-8ZM3 22h8v7H3Zm18 0h8v7h-8ZM16 10v6H7v6m9-6h9v6"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">A small data structures and algorithms revision project.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Algorithms</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to dsASAP">
+  </div>
+</article>
+
+      
+    </section>
+    
+    <section id="contributions" aria-label="Open-source contributions">
+      
+        
+<article class="record" id="proj-stash" tabindex="-1" aria-labelledby="title-stash">
+  <div class="record-head">
+    <h2 id="title-stash">Stash</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 17v-3a13 12 0 0 1 26 0v3M3 17h6v10H5l-2-3Zm26 0h-6v10h4l2-3ZM13 14v5m4-8v11m4-8v5"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Added a native Rust desktop port for Windows to the upstream music player.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Rust</li><li>Windows</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/Stash" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for Stash">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Stash">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-zapfast" tabindex="-1" aria-labelledby="title-zapfast">
+  <div class="record-head">
+    <h2 id="title-zapfast">zapfast</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M19 2 5 18h10l-2 12 14-17H17ZM3 8h5M24 24h5"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Contributed an Aurora Glass theme, preview builds, and regression tests to the upstream Rust messaging client.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Rust</li><li>Desktop</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/zapfast" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for zapfast">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to zapfast">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-rushmark" tabindex="-1" aria-labelledby="title-rushmark">
+  <div class="record-head">
+    <h2 id="title-rushmark">RushMark</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 8h19v17H3Zm19 6 7-4v13l-7-4M7 12h5v5l-2-1-3 1Zm1 9h9"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Contributed caption rendering, custom thumbnails, and publishing improvements to the upstream clipping tool.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Video</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/RushMark" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for RushMark">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to RushMark">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-supoclip" tabindex="-1" aria-labelledby="title-supoclip">
+  <div class="record-head">
+    <h2 id="title-supoclip">supoclip</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M8 10 28 26M8 22 28 6M10 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM16 15v2"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Contributed timestamp-range clipping, export to Google Drive, and Hindi romanization.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>Python</li><li>Video</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/supoclip" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for supoclip">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to supoclip">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-audioplaybackconnectorfork" tabindex="-1" aria-labelledby="title-audioplaybackconnectorfork">
+  <div class="record-head">
+    <h2 id="title-audioplaybackconnectorfork">Audio<wbr>Playback<wbr>Connector<wbr>Fork</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h5l7-7v22l-7-7H3ZM20 10l9 12-5 5V5l5 5-9 12"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Contributed volume controls and build automation to a Windows Bluetooth audio receiver fork.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>C++</li><li>Windows Audio</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/AudioPlaybackConnectorFork" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub for AudioPlaybackConnectorFork">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to AudioPlaybackConnectorFork">
+  </div>
+</article>
+
+      
+        
+<article class="record" id="proj-awesome-hacker-news" tabindex="-1" aria-labelledby="title-awesome-hacker-news">
+  <div class="record-head">
+    <h2 id="title-awesome-hacker-news">Awesome Hacker News</h2>
+    <span>Open-source contributions</span>
+  </div>
+  <figure class="preview schematic">
+    
+    
+    <div class="emblem">
+<svg viewBox="0 0 32 32" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 4h21v22l2 2H7l-3-3Zm21 8h4v14l-2 2M9 9h11m-11 5h4v5H9Zm8 0h3m-3 5h3M9 23h11"/>
+</svg>
+</div>
+    
+  </figure>
+  <p class="record-desc">Built a Remark-based link sorter and a GitHub Actions workflow on the auto-sort-links branch.</p>
+  <ul class="stack" aria-label="Technology">
+    <li>JavaScript</li><li>Remark</li><li>GitHub Actions</li>
+  </ul>
+  <div class="record-links link-row">
+    
+    <a href="https://github.com/park-bit/awesome-hacker-news/tree/auto-sort-links" class="action" target="_blank" rel="noopener"
+       aria-label="GitHub branch for Awesome Hacker News">GitHub branch <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+
+</svg></a>
+    
+    <button type="button" class="permalink enhanced"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/>
+
+</svg> <span aria-live="polite">Copy link</span></button>
+    <input class="link-value" readonly hidden aria-label="Link to Awesome Hacker News">
+  </div>
+</article>
+
+      
+    </section>
+    
+  </div>
+</div>
+<script defer src="/portfolio/persona/static/js/journal.js"></script>
+<script defer src="/portfolio/persona/static/js/globe.js"></script>
+</main>
+  
+  <footer class="footer">
+    <a href="/portfolio/persona/" class="back"><kbd>Esc</kbd> Main menu</a>
+    <nav aria-label="External links">
+      <a href="mailto:parthbhuskade@proton.me"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 5h20v14H2zM2 6l10 8 10-8"/>
+
+</svg> <span>Email</span></a>
+      <a href="https://github.com/park-bit" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="currentColor" stroke="none" d="M12 1a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.09c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.24-5.11-5.54 0-1.22.44-2.23 1.15-3.01-.12-.28-.5-1.42.11-2.97 0 0 .94-.3 3.09 1.15A10.7 10.7 0 0 1 12 6.4c.95 0 1.91.13 2.81.38 2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.69.12 2.97.71.78 1.14 1.79 1.14 3.01 0 4.31-2.62 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/>
+
+</svg> <span>GitHub</span></a>
+      <a href="https://linkedin.com/in/parth-bhuskade" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="none" fill="currentColor" d="M3 2h18l1 1v18l-1 1H3l-1-1V3zM5 9v10h3V9zm1.5-4a1.7 1.7 0 1 0 .01 3.4A1.7 1.7 0 0 0 6.5 5ZM10 9v10h3v-5.2c0-2.7 3.2-2.8 3.2 0V19h3v-5.9c0-4.5-4.2-5.1-6.2-2.8V9Z" fill-rule="evenodd"/>
+
+</svg> <span>LinkedIn</span></a>
+      <a href="/portfolio/persona/static/resume.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/>
+
+</svg> <span>Résumé</span></a>
+    </nav>
+  </footer>
+  
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="window-title">
+      <h2 id="settings-title">Settings</h2>
+      <button class="dismiss" aria-label="Close settings" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+
+</svg></button>
+    </div>
+    <button class="scene-setting" data-scene-toggle type="button">Menu print <span><span data-location>Scarlet</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h18m-7-7 7 7-7 7"/>
+
+</svg></span></button>
+    <button type="button" role="switch" aria-checked="false" data-option="audio">Menu sounds <span aria-hidden="true"></span></button>
+    <button type="button" role="switch" aria-checked="false" data-option="motion">Reduce motion <span aria-hidden="true"></span></button>
+    <small class="system-note" hidden>Reduced motion is enabled on this device.</small>
+    <button type="button" role="switch" aria-checked="false" data-option="contrast">High contrast <span aria-hidden="true"></span></button>
+    <button type="button" role="switch" aria-checked="false" data-option="screen" hidden>Fullscreen <span aria-hidden="true"></span></button>
+    <div class="dialog-actions"><button class="reset">Restore defaults</button><button class="dismiss action">Done <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 5v10H3m6-6-6 6 6 6"/>
+
+</svg></button></div>
+  </dialog>
+</body>
+</html>
