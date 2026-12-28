@@ -135,7 +135,10 @@ if (menu) {
       highlight(i);
     });
     item.addEventListener('focus', () => highlight(i));
-    item.addEventListener('click', () => tick(true));
+    item.addEventListener('click', () => {
+      highlight(i);
+      if (!item.hasAttribute('data-settings')) tick(true);
+    });
   });
   document.addEventListener('keydown', e => {
     if (settings.open || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -160,7 +163,7 @@ if (menu) {
   // Bookmarks from the original scrolling home page.
   function openBookmark() {
     if (location.hash === '#projects' || location.hash.startsWith('#proj-')) {
-      location.replace('/portfolio/persona/featured/' + location.hash);
+      location.replace('/portfolio/persona/projects/' + location.hash);
     }
   }
   addEventListener('hashchange',openBookmark);

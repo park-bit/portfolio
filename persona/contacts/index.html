@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ee0021">
   <meta name="description" content="Parth Bhuskade, ML and systems engineer in India. Explore forecasting models, search tools and the infrastructure that runs them.">
@@ -14,6 +15,11 @@
   <link rel="preload" href="/portfolio/persona/static/fonts/teko.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     document.documentElement.classList.add('js');
+    addEventListener('pagereveal', event => {
+      if (document.documentElement.hasAttribute('data-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        event.viewTransition?.skipTransition();
+      }
+    });
     try {
       if (localStorage.getItem('pb.scene') === 'negative') document.documentElement.dataset.scene = 'negative';
       for (const key of ['contrast','motion']) {
@@ -21,10 +27,11 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="/portfolio/persona/static/css/style.css">
+  <link rel="stylesheet" href="/portfolio/persona/static/css/style.css?v=cuts1">
   
   
-  <script defer src="/portfolio/persona/static/js/main.js"></script>
+  <link rel="stylesheet" href="/portfolio/persona/static/css/motion.css?v=cuts1">
+  <script defer src="/portfolio/persona/static/js/main.js?v=cuts1"></script>
 </head>
 <body class="interior contacts">
   <div class="environment" aria-hidden="true"></div>

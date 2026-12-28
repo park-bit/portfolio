@@ -127,7 +127,9 @@
 .previous:hover,.next:hover {background:var(--hot);color:var(--ice)}
 .previous:active,.next:active {color:var(--yellow)}
 .record {
-  padding-top:clamp(16px,2.4svh,32px);scroll-margin-top:16px;
+  padding-top:clamp(16px,2.4svh,32px);scroll-margin-top:16px
+}
+.interactive .record {
   animation:read-in 170ms cubic-bezier(.12,.68,.28,1)
 }
 .record:focus-visible {outline-offset:6px;outline:1px solid var(--wire)}

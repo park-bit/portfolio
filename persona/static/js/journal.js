@@ -52,6 +52,9 @@
     entries[i].setAttribute('aria-current','location');
     journal.classList.add('has-selection');
     show(i);
+    if (write && !motionMedia.matches && !root.hasAttribute('data-motion')) {
+      state.animate([{transform:'scale(1.3) rotate(-7deg)'},{transform:'none'}],{duration:190,easing:'ease-out'});
+    }
     reveal(i);
     if (write) {
       if (location.hash !== entries[i].hash) {
@@ -108,7 +111,7 @@
       if (compact.matches || event.pointerType === 'touch' || settings.open) return;
       clearTimeout(pending);
       // A short dwell prevents flickering through crossed rows on the way to the panel.
-      pending = setTimeout(() => show(i,true), 65);
+      pending = setTimeout(() => show(i,true), 45);
     });
     link.addEventListener('pointerleave', () => clearTimeout(pending));
     link.addEventListener('focus', () => {

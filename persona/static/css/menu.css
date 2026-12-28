@@ -28,18 +28,17 @@
 .signature .letters {background:var(--ink);padding:.14em .1em 0;box-shadow:.06em .06em var(--white)}
 .signature h1>span+span {background:var(--white);color:var(--ink);padding:.11em .12em 0;font-size:.78em;transform:rotate(5deg);box-shadow:.08em .09em var(--ink)}
 .signature p {width:fit-content;margin:0 0 0 17%;background:var(--ink);padding:4px 16px;font:700 clamp(15px,1.42vw,30px)/1 var(--hud);text-transform:uppercase;transform:rotate(3deg)}
-.menu {margin-left:3vw;display:grid;justify-items:start;gap:max(6px,1svh);transform:rotate(-9deg)}
+.menu {margin-left:3vw;display:grid;justify-items:start;gap:max(8px,1.5svh);transform:rotate(-9deg)}
 .option {
   --angle:0deg;
   position:relative;isolation:isolate;display:flex;align-items:center;
   min-height:44px;padding:.15em .36em 0 .25em;
   font:700 max(36px,calc(var(--unit) * 5.05))/.88 var(--print);
-  text-transform:uppercase;transform:rotate(var(--angle));transition:translate var(--speed);
+  text-transform:uppercase;transform:rotate(var(--angle));transition:scale 90ms;
 }
 .option:nth-child(2) {--angle:3deg;margin-left:.65em}
 .option:nth-child(3) {--angle:-2deg;margin-left:.18em}
 .option:nth-child(4) {--angle:2deg;margin-left:.7em}
-.option:nth-child(5) {--angle:-3deg;margin-left:1.1em}
 .option::before,.option::after {content:"";position:absolute;z-index:-1;pointer-events:none}
 .option::before {inset:0;background:var(--ink);clip-path:polygon(0 4%,100% 0,96% 100%,4% 94%)}
 .option:nth-child(even)::before {clip-path:polygon(5% 0,99% 8%,100% 91%,0 100%)}
@@ -49,17 +48,17 @@
 .letters b:nth-child(4n) {transform:rotate(-7deg) scale(1.09,.91)}
 .letters b:nth-child(5n) {transform:rotate(4deg) translateY(-.04em)}
 .option .letters b:first-child {transform:scale(1.19) rotate(-8deg);margin-right:.04em}
-.option.active {color:var(--ink);translate:.36em 0;filter:drop-shadow(.07em .09em var(--ink))}
+.option.active {color:var(--ink);filter:drop-shadow(.07em .09em var(--ink))}
 .option.active::before {background:var(--white);inset:-5% -5% -4% -10%;clip-path:polygon(0 0,22% 9%,96% 0,92% 21%,100% 13%,93% 92%,60% 91%,8% 100%,11% 81%)}
 .option.active::after {
   width:1.2em;aspect-ratio:1;left:-1.07em;top:-.14em;transform:rotate(-22deg);
   background:var(--white);clip-path:polygon(50% 0,61% 36%,100% 38%,69% 58%,82% 100%,50% 73%,17% 98%,31% 57%,0 34%,38% 36%);
-  animation:stamp 165ms ease-out;
+  animation:stamp 210ms cubic-bezier(.17,.89,.27,1.35);
 }
-.option.active .letters b:nth-child(3) {background:var(--scarlet);color:white;transform:rotate(8deg) scale(1.1);padding:0 .03em}
+.option.active .letters b:nth-child(3) {background:var(--scarlet);color:white;transform:rotate(8deg) scale(1.1);box-shadow:0 0 0 .025em var(--scarlet)}
 .option:focus-visible {outline:3px dashed var(--white)}
-.option:active {translate:.5em 0}
-@keyframes stamp {from {scale:1.65;rotate:-28deg}}
+.option:active {scale:.96}
+@keyframes stamp {from {scale:.25;rotate:-85deg}}
 @keyframes slide-in {from {translate:-4% 0;opacity:.4}}
 .rail {animation:slide-in .24s ease-out}
 .readout,.dock,.readout button,.dock a,.hints {display:flex;align-items:center;gap:8px}

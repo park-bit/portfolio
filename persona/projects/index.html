@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ee0021">
   <meta name="description" content="Parth Bhuskade, ML and systems engineer in India. Explore forecasting models, search tools and the infrastructure that runs them.">
@@ -14,6 +15,11 @@
   <link rel="preload" href="/portfolio/persona/static/fonts/teko.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     document.documentElement.classList.add('js');
+    addEventListener('pagereveal', event => {
+      if (document.documentElement.hasAttribute('data-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        event.viewTransition?.skipTransition();
+      }
+    });
     try {
       if (localStorage.getItem('pb.scene') === 'negative') document.documentElement.dataset.scene = 'negative';
       for (const key of ['contrast','motion']) {
@@ -21,10 +27,11 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="/portfolio/persona/static/css/style.css">
-  <link rel="stylesheet" href="/portfolio/persona/static/css/journal.css">
+  <link rel="stylesheet" href="/portfolio/persona/static/css/style.css?v=cuts1">
+  <link rel="stylesheet" href="/portfolio/persona/static/css/journal.css?v=cuts1">
   
-  <script defer src="/portfolio/persona/static/js/main.js"></script>
+  <link rel="stylesheet" href="/portfolio/persona/static/css/motion.css?v=cuts1">
+  <script defer src="/portfolio/persona/static/js/main.js?v=cuts1"></script>
 </head>
 <body class="interior projects">
   <div class="environment" aria-hidden="true"></div>
@@ -60,10 +67,6 @@
   <aside class="directory">
     <div class="directory-title">
       <h1>All projects</h1>
-      <a href="/portfolio/persona/featured/">Selected work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
-<path d="M3 12h18m-7-7 7 7-7 7"/>
-
-</svg></a>
     </div>
     <nav class="index" aria-label="Project list">
       
@@ -413,7 +416,10 @@
     <h2 id="title-skyline-index">Skyline Index</h2>
     <span>Applications</span>
   </div>
-  <figure class="preview">
+  <figure class="preview globe">
+
+    <canvas class="enhanced" aria-label="Globe with illustrative flight paths from India"></canvas>
+    <figcaption class="enhanced"><button type="button" aria-label="Pause globe animation">Pause</button></figcaption>
     
     
     <img class="cover" src="/portfolio/persona/static/img/projects/skyline-index.webp" alt="Airport forecasts on the Skyline Index world map" loading="lazy">
@@ -1472,8 +1478,8 @@ Conflicting commands: 1</code></pre>
     
   </div>
 </div>
-<script defer src="/portfolio/persona/static/js/journal.js"></script>
-<script defer src="/portfolio/persona/static/js/globe.js"></script>
+<script defer src="/portfolio/persona/static/js/journal.js?v=cuts1"></script>
+<script defer src="/portfolio/persona/static/js/globe.js?v=cuts1"></script>
 </main>
   
   <footer class="footer">
