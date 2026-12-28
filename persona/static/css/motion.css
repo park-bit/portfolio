@@ -1,0 +1,86 @@
+/* The incoming sheet cuts across the outgoing one. Native navigation keeps
+   browser history, modifier clicks and focus handling intact. */
+::view-transition {pointer-events:none;background:#ef0021}
+::view-transition-group(root) {animation-duration:360ms}
+::view-transition-image-pair(root) {background:linear-gradient(115deg,#050505 35%,white 35% 38%,#ef0021 38% 62%,#050505 62%)}
+::view-transition-old(root),::view-transition-new(root) {
+  mix-blend-mode:normal;animation:cut-out 290ms cubic-bezier(.55,0,.3,1) both
+}
+::view-transition-new(root) {animation:cut-in 300ms 60ms cubic-bezier(.55,0,.15,1) both}
+@keyframes cut-out {
+  from {clip-path:polygon(-38% 0,100% 0,100% 100%,-38% 100%,-20% 59%,-29% 65%)}
+  to {clip-path:polygon(134% 0,134% 0,134% 100%,100% 100%,118% 59%,109% 65%)}
+}
+@keyframes cut-in {
+  from {clip-path:polygon(0 0,0 0,-23% 42%,-11% 36%,-38% 100%,0 100%)}
+  to {clip-path:polygon(0 0,138% 0,115% 42%,127% 36%,100% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .option.active .letters::after {display:none}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {animation:none}
+}
+html[data-motion] .option.active .letters::after {display:none}
+html[data-motion]::view-transition-group(root),html[data-motion]::view-transition-old(root),
+html[data-motion]::view-transition-new(root) {animation:none}
+:root {--snap:cubic-bezier(.16,.95,.25,1.27)}
+/* Move the paper and lettering independently of the pointer target. */
+.option .letters,.option::before {transition:translate 145ms var(--snap)}
+.option.active .letters,.option.active::before,.option.active::after {translate:.4em 0}
+.option.active .letters {position:relative}
+.option.active .letters::after {
+  content:"";position:absolute;left:105%;top:-18%;width:.98em;height:96%;
+  background:var(--ink);pointer-events:none;
+  clip-path:polygon(0 36%,70% 0,20% 41%,100% 46%,20% 54%,77% 95%,0 60%);
+  transform-origin:left center;animation:flare 270ms ease-out both
+}
+@keyframes flare {0% {scale:.2} 43% {scale:1.15} 100% {translate:35% 0;scale:.5;opacity:0}}
+.option.active b {animation:kick 210ms var(--snap)}
+.option.active b:nth-child(2n) {animation-delay:30ms;--lift:.11em}
+.option.active b:nth-child(3n) {animation-delay:50ms}
+@keyframes kick {
+  0% {translate:0 0}
+  35% {translate:0 var(--lift,-.12em);rotate:-6deg;scale:1.13}
+}
+.option.active:active .letters {scale:.94;rotate:2deg}
+.option.active:active::before {background:var(--ice)}
+.option.active:active::after {rotate:35deg}
+.menu .option {animation:deal 285ms var(--snap) backwards}
+.menu .option:nth-child(2) {animation-delay:36ms}
+.menu .option:nth-child(3) {animation-delay:72ms}
+.menu .option:nth-child(4) {animation-delay:108ms}
+@keyframes deal {from {translate:-28% 8%;rotate:-8deg;opacity:0}}
+dialog[open] {animation:unfold 205ms var(--snap);transform-origin:30% 65%}
+@keyframes unfold {from {transform:rotate(-9deg) scale(.74);opacity:.2}}
+:where(.navbar nav a,.return,.action,.dock a,.reader-controls button,.link-row a,.addresses a,.footer a,.gear,.readout button,dialog button) {
+  transition:scale 140ms var(--snap),rotate 140ms var(--snap),color 90ms,background-color 90ms
+}
+:is(.navbar nav a,.return,.action,.dock a,.reader-controls button,.link-row a,.footer a,.gear,.readout button):is(:hover,:focus-visible) {
+  scale:1.07;rotate:-3deg
+}
+:is(.navbar a,.dock a,.reader-controls button,dialog button,.action):active {scale:.94}
+dialog button:not(:disabled):is(:hover,:focus-visible),.addresses a:is(:hover,:focus-visible) {
+  background:var(--selected);color:var(--white)
+}
+.index-entry .entry-text {transition:translate 145ms var(--snap)}
+.index-entry:is(.highlight,:focus-visible) .entry-text {translate:4px 0}
+.index-entry.highlight::after {animation:stripe 155ms var(--snap);transform-origin:left}
+@keyframes stripe {from {scale:.76 1;rotate:2deg}}
+.index-entry.highlight .marker {animation:pop-star 225ms var(--snap)}
+@keyframes pop-star {from {scale:.22;rotate:-110deg}}
+.index-entry[aria-current] .project-glyph {animation:stamp-icon 210ms var(--snap)}
+@keyframes stamp-icon {from {scale:1.55;rotate:15deg}}
+.interactive .record .record-head {animation:headline 200ms var(--snap)}
+@keyframes headline {from {translate:4% 0;rotate:1deg}}
+.interactive .record .preview {animation:reveal-art 190ms ease-out}
+@keyframes reveal-art {
+  from {clip-path:polygon(0 0,28% 0,4% 100%,0 100%)}
+  to {clip-path:polygon(0 0,124% 0,100% 100%,0 100%)}
+}
+@media(max-width:820px) {
+  .interactive.has-selection .records {animation:unfold 180ms var(--snap)}
+  .interactive:not(.has-selection) .directory {animation:headline 180ms var(--snap)}
+}
+@media(pointer:coarse) {
+  .option:active .letters {scale:.94}
+  .index-entry:active::after {background:var(--selected)}
+}
