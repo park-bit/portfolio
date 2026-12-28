@@ -28,14 +28,15 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/portfolio/persona/static/css/style.css?v=cuts1">
-  
-  
+
+
   <link rel="stylesheet" href="/portfolio/persona/static/css/motion.css?v=cuts1">
+  <link rel="stylesheet" href="/portfolio/persona/static/css/inside.css?v=cast1">
   <script defer src="/portfolio/persona/static/js/main.js?v=cuts1"></script>
 </head>
 <body class="interior about">
   <div class="environment" aria-hidden="true"></div>
-  
+
   <a class="skip" href="#main">Skip to content</a>
   <header class="navbar">
     <a class="return" href="/portfolio/persona/" aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
@@ -43,13 +44,13 @@
 
 </svg> <span>Main menu</span></a>
     <nav aria-label="Portfolio">
-      
+
       <a href="/portfolio/persona/projects/" >Projects</a>
-      
+
       <a href="/portfolio/persona/about-me/" aria-current="page">About me</a>
-      
+
       <a href="/portfolio/persona/contacts/" >Contact</a>
-      
+
       <a class="resume" target="_blank" rel="noopener" href="/portfolio/persona/static/resume.pdf">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
 <path d="M5 19 19 5M6 5h13v13"/>
 
@@ -60,14 +61,21 @@
 
 </svg></button>
   </header>
-  
+
   <main id="main">
 <div class="sheet profile">
   <section class="bio" id="hello">
     <div class="portrait">
       <img src="https://avatars.githubusercontent.com/u/195942031?v=4" alt="Parth’s GitHub avatar" width="136" height="136" id="about-profile-img" referrerpolicy="no-referrer">
     </div>
-    <h1>Parth Bhuskade</h1>
+
+<div class="splash engineer">
+  <img src="/portfolio/persona/static/img/engineer.webp" fetchpriority="high" alt="">
+  <h1 aria-label="Parth Bhuskade">
+    <span aria-hidden="true">Parth</span><span aria-hidden="true">Bhuskade</span>
+  </h1>
+</div>
+
     <p class="role">ML &amp; systems engineer / India</p>
     <p>I’m Parth, also known as <a href="https://github.com/park-bit">park-bit</a> on GitHub. I use Python and TypeScript to build forecasting models, search tools, web applications and the infrastructure that runs them.</p>
     <p>I’m available for freelance projects and full-time roles in machine learning, backend engineering and DevOps.</p>
@@ -83,6 +91,9 @@
     </nav>
   </section>
   <div class="profile-detail">
+    <nav class="profile-switch" aria-label="Profile sections" hidden>
+      <a href="#skills">Skills</a><a href="#stats">Stats</a><a href="#fun-facts">Fun facts</a>
+    </nav>
     <section id="skills">
       <h2>Skills</h2>
       <dl class="skills">
@@ -117,8 +128,9 @@
     </section>
   </div>
 </div>
+<script defer src="/portfolio/persona/static/js/profile.js"></script>
 </main>
-  
+
   <footer class="footer">
     <a href="/portfolio/persona/" class="back"><kbd>Esc</kbd> Main menu</a>
     <nav aria-label="External links">
@@ -140,7 +152,7 @@
 </svg> <span>Résumé</span></a>
     </nav>
   </footer>
-  
+
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="window-title">
       <h2 id="settings-title">Settings</h2>
