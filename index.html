@@ -1,115 +1,327 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090a0c" />
-    <meta
-      name="description"
-      content="Parth Bhuskade’s open-source projects, contributions and experiments in machine learning, desktop software and infrastructure."
-    />
-    <link rel="stylesheet" href="site.css" />
-    <link rel="icon" href="assets/mark.svg" />
-    <title>park-bit | Parth Bhuskade</title>
-  </head>
-  <body>
-    <canvas id="world"></canvas>
-    <div class="veil"></div>
-    <div id="progress"></div>
-    <nav>
-      <a class="brand" href="#home"
-        ><svg
-          viewBox="0 0 40 40"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="4"
-        >
-          <path d="M4 35V18a7 7 0 1 1 7 7H4M22 5v18a7 7 0 1 0 7-7h-7" /></svg
-        >park-bit</a
-      ><a href="projects.html">Projects</a><a href="gallery.html">Gallery</a
-      ><a href="about.html">About</a
-      ><button id="menu" aria-label="Open command menu">&gt;_ K</button>
-    </nav>
-    <main>
-      <section id="home">
-        <div>
-          <small>Independent developer &nbsp; / &nbsp; India</small>
-          <h1>Hi, I’m<br /><span class="accent">Parth.</span></h1>
-          <p>
-            I build open-source tools for working with data and connecting
-            devices.
-          </p>
-          <a class="pill" href="gallery.html">Explore in 3D <span>→</span></a>
-          <a class="secondary" href="projects.html">All projects</a>
-        </div>
-      </section>
-      <section id="contact">
-        <div>
-          <small>About &nbsp; / &nbsp; Contact</small>
-          <h2>Parth Bhuskade</h2>
-          <p>
-            I’m a developer based in India working across machine learning,
-            desktop software and infrastructure. I’m open to collaborations.
-          </p>
-          <div class="row">
-            <a class="pill" href="mailto:parthbhuskade@proton.me"
-              >Email me
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                stroke="currentColor"
-                stroke-width="1.5"
-                fill="none"
-              >
-                <path d="M2 14 14 2M3 2h11v11" /></svg></a
-            ><a href="https://github.com/park-bit"
-              >GitHub
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                stroke="currentColor"
-                stroke-width="1.5"
-                fill="none"
-              >
-                <path d="M2 14 14 2M3 2h11v11" /></svg></a
-            ><a href="about.html">About me</a
-            ><a href="assets/resume.pdf">Résumé</a
-            ><a href="#home">Back to top ↑</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parth Bhuskade, ML &amp; systems engineer</title>
+<meta name="description" content="Parth Bhuskade builds forecasting models, search tools and the infrastructure that runs them. Twelve projects, ten tools and six open-source contributions.">
+<meta name="theme-color" content="#3a0512">
+<meta property="og:title" content="Parth Bhuskade, ML &amp; systems engineer">
+<meta property="og:description" content="Forecasting models, search tools and the infrastructure that runs them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+<main>
+    <section class="view on" id="menu" aria-label="Main menu">
+      <div class="col">
+        <h1><span class="sr">Parth Bhuskade</span><svg class="mark" viewBox="0 0 75.8 22.4" aria-hidden="true">
+          <defs><g id="w" fill="none" stroke="currentColor" stroke-width="2.4" stroke-miterlimit="6"><path transform="translate(0 0)" d="M1.2 10V1.2H5.6L7 2.6V5L5.6 6.4H1.2"/><path transform="translate(9.5 0)" d="M1.2 10V3.4L3.4 1.2H7V10M1.2 6.4H7"/><path transform="translate(19 0)" d="M1.2 10V1.2H5.6L7 2.6V4.6L5.4 6.2H1.2M4.3 6.2 7 8.2V10"/><path transform="translate(28.5 0)" d="M-.2 1.2H7.6M3.7 1.2V10"/><path transform="translate(38 0)" d="M1.2 0V10M7 0V10M1.2 5H7"/><path d="M45 5H70.4M72 5H74.8"/><path transform="translate(0 12)" d="M1.2 1.2H5.4L6.6 2.4V3.8L5.4 5 7 6.4V7.6L5.8 8.8H1.2ZM1.2 5H5.4"/><path transform="translate(9.5 12)" d="M1.2 0V10M7 0V10M1.2 5H7"/><path transform="translate(19 12)" d="M1.2 0V7.4L2.6 8.8H5.6L7 7.4V0"/><path transform="translate(28.5 12)" d="M7.6 1.2H2.6L1.2 2.6V3.8L2.4 5H5.8L7 6.2V7.4L5.6 8.8H.4"/><path transform="translate(38 12)" d="M1.2 0V10M7 0V2.4L4.4 5 7 7.6V10M1.2 5H4.4"/><path transform="translate(47.5 12)" d="M1.2 10V3.4L3.4 1.2H7V10M1.2 6.4H7"/><path transform="translate(57 12)" d="M1.2 1.2H4.8L7 3.4V6.6L4.8 8.8H1.2Z"/><path transform="translate(66.5 12)" d="M7.8 1.2H1.2V8.8H7.8M1.2 5H6.6"/></g>
+            <clipPath id="up"><path d="M-2-2H90V2.6L-2 7.8ZM-2 19.6 90 13.6V11.2H-2Z"/></clipPath>
+            <clipPath id="lo"><path d="M-2 8.3 90 3.1V11.2H-2ZM-2 20.1 90 14.1V30H-2Z"/></clipPath></defs>
+          <use href="#w" clip-path="url(#up)"/><g transform="translate(.7 0)"><use href="#w" clip-path="url(#lo)"/></g>
+        </svg></h1>
+        <p class="role">ML &amp; systems engineer, India</p>
+        <p class="lead">I build forecasting models, search tools and the infrastructure that runs them.</p>
+        <nav aria-label="Main menu"><ul class="rows">
+          <li class="slab" aria-hidden="true"></li>
+          <li><a href="#projects" data-light="cycle">Projects</a></li>
+          <li><a href="#tools" data-light="tools" data-note="10 tools and experiments">Tools &amp; experiments</a></li>
+          <li><a href="#open-source" data-light="open-source" data-note="6 contributions">Open source</a></li>
+          <li><a href="#profile" data-light="profile" data-note="Parth">Profile</a></li>
+          <li><a href="Parth_Bhuskade_Resume.pdf" target="_blank" rel="noopener" data-light="resume" data-note="PDF, 1 page">Résumé<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a href="#contact" data-light="contact" data-note="parthbhuskade@proton.me">Contact</a></li>
+        </ul></nav>
+      </div>
+      <div class="stage"></div>
+    </section>
+
+    <section class="view index" id="projects" aria-labelledby="projects-h">
+      <div class="col">
+        <a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a>
+        <h2 id="projects-h" tabindex="-1">Projects</h2>
+        <p class="lead">Each one is an object in the room.</p>
+        <nav aria-label="Projects"><ul class="rows"><li class="slab" aria-hidden="true"></li><li><a href="#projects/skyline-index">Skyline Index</a></li><li><a href="#projects/profaq">ProFAQ</a></li><li><a href="#projects/antarixsh">Antarixsh</a></li><li><a href="#projects/forwardclash">ForwardClash</a></li><li><a href="#projects/entryclash">EntryClash</a></li><li><a href="#projects/nephilis">Nephilis</a></li><li><a href="#projects/kompose">Kompose</a></li><li><a href="#projects/docmeant">DocMeant</a></li><li><a href="#projects/s0ulmon">S0ulmon</a></li><li><a href="#projects/sqlide">SQLide</a></li><li><a href="#projects/leettrack">LeetTrack</a></li><li><a href="#projects/scrawny-spend">Scrawny-Spend</a></li></ul></nav>
+      </div>
+      <div class="stage"></div>
+      <div class="panel"><div class="in">
+        <article id="projects/skyline-index" data-obj="skyline-index">
+          <img src="img/skyline-index.webp" width="896" height="560" alt="Airport forecasts on the Skyline Index world map" loading="lazy" decoding="async">
+          <h3>Skyline Index</h3>
+          <p>Built a forecasting pipeline for airport importance and an interactive map of 4,079 airports. Compared five- and ten-year forecasts against a persistence baseline.</p>
+          <p class="tags">Python, LightGBM, Leaflet</p>
+          <p class="links"><a class="btn" href="https://skyline-index-web.vercel.app/" target="_blank" rel="noopener" aria-label="Explore map: Skyline Index">Explore map<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/skyline-index" target="_blank" rel="noopener" aria-label="GitHub: Skyline Index">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/profaq" data-obj="profaq">
+          
+          <h3>ProFAQ</h3>
+          <p>Versioned document Q&amp;A with BM25 and Qdrant retrieval, cross-encoder reranking, and source citations. Published a fine-tuned Qwen adapter and GGUF model.</p>
+          <ul><li>Qwen 2.5-3B fine-tuned with QLoRA (4-bit NF4, r=16), merged and quantized to Q4_K_M GGUF.</li><li>Routes between Groq, OpenAI, Gemini and Ollama, with confidence scoring on answers.</li></ul>
+          <p class="tags">FastAPI, Qdrant, QLoRA</p>
+          <p class="links"><a class="btn" href="https://huggingface.co/park-bit/ProFAQLM-3B" target="_blank" rel="noopener" aria-label="Model and notebook: ProFAQ">Model and notebook<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/ProFAQ" target="_blank" rel="noopener" aria-label="GitHub: ProFAQ">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/antarixsh" data-obj="antarixsh">
+          
+          <h3>Antarixsh</h3>
+          <p>A competitive programming platform with timed practice, live head-to-head matches, multi-language grading, and WebSocket score updates.</p>
+          <ul><li>876 problems across 18 categories.</li><li>Grades Python, Node, C++, Java and Go in local subprocess runners.</li><li>Fixed race conditions and WebSocket state bugs such as duplicate match-finished events.</li></ul>
+          <p class="tags">FastAPI, React, WebSockets</p>
+          <p class="links"><a class="btn" href="https://antarixsh.vercel.app/" target="_blank" rel="noopener" aria-label="Open app: Antarixsh">Open app<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/forwardclash" data-obj="forwardclash">
+          <img src="img/forwardclash.webp" width="847" height="560" alt="ForwardClash file-transfer panel" loading="lazy" decoding="async">
+          <h3>ForwardClash</h3>
+          <p>Links a phone and computer over local Wi-Fi for clipboard sync, resumable file transfers, and screen mirroring. Ships desktop builds for Windows and macOS.</p>
+          <p class="tags">Rust, Android, Local networking</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/ForwardClash/releases" target="_blank" rel="noopener" aria-label="Downloads: ForwardClash">Downloads<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/ForwardClash" target="_blank" rel="noopener" aria-label="GitHub: ForwardClash">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/entryclash" data-obj="entryclash">
+          
+          <h3>EntryClash</h3>
+          <p>Detects command-name collisions across installed Python packages and uninstalled wheels. Available as a CLI and GitHub Action with JSON output and CI exit codes.</p>
+          <p class="tags">Python, PyPI, GitHub Actions</p>
+          <p class="links"><a class="btn" href="https://pypi.org/project/entryclash/" target="_blank" rel="noopener" aria-label="PyPI: EntryClash">PyPI<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/entryclash" target="_blank" rel="noopener" aria-label="GitHub: EntryClash">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/nephilis" data-obj="nephilis">
+          
+          <h3>Nephilis</h3>
+          <p>Direct-first peer messaging with a Flutter client, peer discovery, and WebRTC signaling. An optional relay forwards ciphertext when a direct connection fails.</p>
+          <ul><li>Challenge-response sign-in with Ed25519 signatures; messages encrypted on the client with XChaCha20-Poly1305.</li><li>Identity commitments, key rotation and revocation live in an EVM smart contract.</li></ul>
+          <p class="tags">Flutter, WebRTC, Flask</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/Nephilis" target="_blank" rel="noopener" aria-label="GitHub: Nephilis">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/kompose" data-obj="kompose" class="long">
+          <img src="img/kompose.webp" width="900" height="428" alt="Kompose itinerary with a route map of western India" loading="lazy" decoding="async">
+          <h3>Kompose</h3>
+          <p>A LangGraph trip planner that gathers constraints, queries travel providers concurrently, and ranks flight, rail, bus, and car options.</p>
+          <ul><li>Gemini 2.5 Flash calls flight, routing and rail tariff tools in parallel.</li><li>Two custom Keras networks: a fare-spike forecaster and an option ranker.</li><li>Runs under a 1.5 GB VRAM cap on 6 GB consumer GPUs, packaged as a Windows app.</li></ul>
+          <p class="tags">LangGraph, FastAPI, Keras</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/Kompose" target="_blank" rel="noopener" aria-label="GitHub: Kompose">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/docmeant" data-obj="docmeant">
+          
+          <h3>DocMeant</h3>
+          <p>Offline PDF Q&amp;A with local Flan-T5 inference, parallel OCR, and a FAISS index.</p>
+          <ul><li>All inference runs locally on the GPU, so no document leaves the machine.</li><li>Reads 50+ page PDFs with PyMuPDF and Tesseract, indexed with MiniLM embeddings.</li><li>A fine-tuned Flan-T5 answers from the retrieved passages, behind a rate-limited FastAPI service.</li></ul>
+          <p class="tags">PyTorch, FAISS, OCR</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/DocMeant" target="_blank" rel="noopener" aria-label="GitHub: DocMeant">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/s0ulmon" data-obj="s0ulmon">
+          <img src="img/s0ulmon.webp" width="900" height="604" alt="Solar generation history on the S0ulmon dashboard" loading="lazy" decoding="async">
+          <h3>S0ulmon</h3>
+          <p>Normalizes telemetry from two solar inverter providers and powers a single dashboard with historical yield, scheduled reports, and system health.</p>
+          <p class="tags">Python, MongoDB, Data integration</p>
+          <p class="links"><a class="btn" href="https://s0ulmon.vercel.app/" target="_blank" rel="noopener" aria-label="Open dashboard: S0ulmon">Open dashboard<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/S0ulmon" target="_blank" rel="noopener" aria-label="GitHub: S0ulmon">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/sqlide" data-obj="sqlide">
+          
+          <h3>SQLide</h3>
+          <p>A browser SQL workbench with SQLite WebAssembly, a Monaco editor, a schema explorer, and database import and export.</p>
+          <p class="tags">TypeScript, SQLite WASM, Monaco</p>
+          <p class="links"><a class="btn" href="https://sql-ide.vercel.app/" target="_blank" rel="noopener" aria-label="Open workbench: SQLide">Open workbench<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/SQLide" target="_blank" rel="noopener" aria-label="GitHub: SQLide">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/leettrack" data-obj="leettrack">
+          
+          <h3>LeetTrack</h3>
+          <p>Discord bot for LeetCode progress, streaks, scheduled reports, and leaderboards backed by MongoDB.</p>
+          <p class="tags">Python, Discord, MongoDB</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/LeetTrack" target="_blank" rel="noopener" aria-label="GitHub: LeetTrack">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="projects/scrawny-spend" data-obj="scrawny-spend">
+          
+          <h3>Scrawny-Spend</h3>
+          <p>Expense tracker with transaction classification, anomaly detection, and spending forecasts. The forecasting and anomaly models were trained on synthetic histories.</p>
+          <p class="tags">Python, scikit-learn, React</p>
+          <p class="links"><a class="btn" href="https://scrawnyspend.netlify.app/" target="_blank" rel="noopener" aria-label="Open app: Scrawny-Spend">Open app<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a class="btn" href="https://github.com/park-bit/Scrawny-Spend" target="_blank" rel="noopener" aria-label="GitHub: Scrawny-Spend">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+      </div></div>
+    </section>
+
+    <section class="view index" id="tools" aria-labelledby="tools-h">
+      <div class="col">
+        <a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a>
+        <h2 id="tools-h" tabindex="-1">Tools &amp; experiments</h2>
+        <p class="lead">Smaller builds and earlier work, one object each.</p>
+        <nav aria-label="Tools &amp; experiments"><ul class="rows"><li class="slab" aria-hidden="true"></li><li><a href="#tools/ssup-woofer">SsupWoofer</a></li><li><a href="#tools/thats-what-i-like">That&#x27;s What I Like</a></li><li><a href="#tools/elstrm">ELstrm</a></li><li><a href="#tools/bingerecc">BingeRecc</a></li><li><a href="#tools/wyvern">Wyvern Downloader</a></li><li><a href="#tools/pasma">PasMa Desktop</a></li><li><a href="#tools/namecard">Flask Namecard</a></li><li><a href="#tools/mc-bot">Minecraft Gemini Bot</a></li><li><a href="#tools/consistent">consistent</a></li><li><a href="#tools/dsasap">dsASAP</a></li></ul></nav>
+      </div>
+      <div class="stage"></div>
+      <div class="panel"><div class="in">
+        <article id="tools/ssup-woofer" data-obj="tool-0">
+          
+          <h3>SsupWoofer</h3>
+          <p>Splits laptop audio at a configurable crossover and sends bass to a separate Bluetooth speaker with adjustable delay compensation.</p>
+          <p class="tags">Python, SciPy, Audio DSP</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/ssup-woofer" target="_blank" rel="noopener" aria-label="GitHub: SsupWoofer">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/thats-what-i-like" data-obj="tool-1">
+          
+          <h3>That&#x27;s What I Like</h3>
+          <p>Music recommender with implicit ALS, session-aware reranking, and exploration. Includes smoke tests on synthetic interactions.</p>
+          <p class="tags">Python, NumPy, Recommenders</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/thats-what-i-like" target="_blank" rel="noopener" aria-label="GitHub: That&#x27;s What I Like">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/elstrm" data-obj="tool-2">
+          
+          <h3>ELstrm</h3>
+          <p>Android TV streaming player with a Capacitor frontend and an automated APK build workflow.</p>
+          <p class="tags">Android TV, Capacitor</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/ELstrm" target="_blank" rel="noopener" aria-label="GitHub: ELstrm">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/bingerecc" data-obj="tool-3">
+          
+          <h3>BingeRecc</h3>
+          <p>Streamlit movie recommender that blends metadata similarity with external film recommendations.</p>
+          <p class="tags">Python, Streamlit, TF-IDF</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/BingeRecc" target="_blank" rel="noopener" aria-label="GitHub: BingeRecc">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/wyvern" data-obj="tool-4">
+          
+          <h3>Wyvern Downloader</h3>
+          <p>Desktop interface for yt-dlp with selectable formats, output locations, and download progress.</p>
+          <p class="tags">Python, Tkinter, yt-dlp</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/wyvern-downloader" target="_blank" rel="noopener" aria-label="GitHub: Wyvern Downloader">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/pasma" data-obj="tool-5">
+          
+          <h3>PasMa Desktop</h3>
+          <p>An early desktop utility for password generation and local credential management.</p>
+          <p class="tags">Python, Tkinter</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/PasMa-desktop" target="_blank" rel="noopener" aria-label="GitHub: PasMa Desktop">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/namecard" data-obj="tool-6">
+          
+          <h3>Flask Namecard</h3>
+          <p>A minimalist personal namecard built with Flask, an earlier version of this portfolio.</p>
+          <p class="tags">Python, Flask</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/my-flask-namecard" target="_blank" rel="noopener" aria-label="GitHub: Flask Namecard">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/mc-bot" data-obj="tool-7">
+          
+          <h3>Minecraft Gemini Bot</h3>
+          <p>Mineflayer bot that replies to in-game chat using Gemini.</p>
+          <p class="tags">JavaScript, Mineflayer, Gemini</p>
+        </article>
+        <article id="tools/consistent" data-obj="tool-8">
+          
+          <h3>consistent</h3>
+          <p>Reference fork of a Go implementation of consistent hashing with bounded loads.</p>
+          <p class="tags">Go, Reference fork</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/consistent" target="_blank" rel="noopener" aria-label="GitHub: consistent">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="tools/dsasap" data-obj="tool-9">
+          
+          <h3>dsASAP</h3>
+          <p>A small data structures and algorithms revision project.</p>
+          <p class="tags">Python, Algorithms</p>
+        </article>
+      </div></div>
+    </section>
+
+    <section class="view index" id="open-source" aria-labelledby="open-source-h">
+      <div class="col">
+        <a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a>
+        <h2 id="open-source-h" tabindex="-1">Open source</h2>
+        <p class="lead">Other people's projects, each with my changes plugged in.</p>
+        <nav aria-label="Open source"><ul class="rows"><li class="slab" aria-hidden="true"></li><li><a href="#open-source/stash">Stash</a></li><li><a href="#open-source/zapfast">zapfast</a></li><li><a href="#open-source/rushmark">RushMark</a></li><li><a href="#open-source/supoclip">supoclip</a></li><li><a href="#open-source/audioplaybackconnectorfork">AudioPlaybackConnectorFork</a></li><li><a href="#open-source/awesome-hacker-news">Awesome Hacker News</a></li></ul></nav>
+      </div>
+      <div class="stage"></div>
+      <div class="panel"><div class="in">
+        <article id="open-source/stash" data-obj="patch-0">
+          
+          <h3>Stash</h3>
+          <p>Added a native Rust desktop port for Windows to the upstream music player.</p>
+          <p class="tags">Rust, Windows</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/Stash" target="_blank" rel="noopener" aria-label="GitHub: Stash">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="open-source/zapfast" data-obj="patch-1">
+          
+          <h3>zapfast</h3>
+          <p>Contributed an Aurora Glass theme, preview builds, and regression tests to the upstream Rust messaging client.</p>
+          <p class="tags">Rust, Desktop</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/zapfast" target="_blank" rel="noopener" aria-label="GitHub: zapfast">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="open-source/rushmark" data-obj="patch-2">
+          
+          <h3>RushMark</h3>
+          <p>Contributed caption rendering, custom thumbnails, and publishing improvements to the upstream clipping tool.</p>
+          <p class="tags">Python, Video</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/RushMark" target="_blank" rel="noopener" aria-label="GitHub: RushMark">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="open-source/supoclip" data-obj="patch-3">
+          
+          <h3>supoclip</h3>
+          <p>Contributed timestamp-range clipping, export to Google Drive, and Hindi romanization.</p>
+          <p class="tags">Python, Video</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/supoclip" target="_blank" rel="noopener" aria-label="GitHub: supoclip">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="open-source/audioplaybackconnectorfork" data-obj="patch-4">
+          
+          <h3>AudioPlaybackConnectorFork</h3>
+          <p>Contributed volume controls and build automation to a Windows Bluetooth audio receiver fork.</p>
+          <p class="tags">C++, Windows Audio</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/AudioPlaybackConnectorFork" target="_blank" rel="noopener" aria-label="GitHub: AudioPlaybackConnectorFork">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+        <article id="open-source/awesome-hacker-news" data-obj="patch-5">
+          
+          <h3>Awesome Hacker News</h3>
+          <p>Built a Remark-based link sorter and a GitHub Actions workflow on the auto-sort-links branch.</p>
+          <p class="tags">JavaScript, Remark, GitHub Actions</p>
+          <p class="links"><a class="btn" href="https://github.com/park-bit/awesome-hacker-news/tree/auto-sort-links" target="_blank" rel="noopener" aria-label="GitHub branch: Awesome Hacker News">GitHub branch<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>
+        </article>
+      </div></div>
+    </section>
+
+    <section class="view" id="profile" aria-labelledby="profile-h">
+      <div class="col"><a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a></div>
+      <div class="stage"></div>
+      <div class="sheet"><div class="in">
+        <h2 id="profile-h" tabindex="-1">I'm Parth Bhuskade, a developer based in India. I go by park-bit online.</h2>
+        <p class="big">I use Python and TypeScript to build search tools, forecasting models and web applications. I'm available for freelance or full-time roles.</p>
+        <div class="cols">
+          <div>
+            <h3>Education</h3>
+            <p><b>B.E. in Artificial Intelligence &amp; Data Science</b><br>Prof. Ram Meghe Institute of Technology &amp; Research, Amravati<br>2023 to present, final year</p>
+            <h3>Certificates</h3>
+            <ul><li>Python for MLOps, LinkedIn Learning</li><li>Machine Learning with Python: A Mathematical Perspective, Udemy</li><li>Data Engineer Foundations: Build Modern Data Systems, LinkedIn Learning</li></ul>
+            <h3>Fun facts</h3>
+            <ul><li>I&#x27;ve convinced a Bluetooth speaker to act as a subwoofer using Python DSP filters.</li><li>My first project was a Minecraft bot. It still lives in my GitHub graveyard.</li><li>I track every rupee I spend (the ML model does the categorisation, obviously).</li><li>I use NeoVim btw.</li></ul>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <dl><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Lua, Bash</dd><dt>AI and ML</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, LangChain, LangGraph, Hugging Face, DSPy</dd><dt>Retrieval</dt><dd>FAISS, Qdrant, hybrid dense and sparse search, cross-encoder reranking</dd><dt>Frameworks</dt><dd>FastAPI, Flask, React, Express, Streamlit</dd><dt>Databases</dt><dd>PostgreSQL, SQLite, MongoDB, Redis</dd><dt>DevOps</dt><dd>Docker, Linux, Nginx, GitHub Actions, Ansible</dd><dt>Also</dt><dd>WebSockets, WebAssembly, audio DSP</dd></dl>
           </div>
         </div>
-      </section>
-    </main>
-    <div id="dots"></div>
-    <footer>
-      <span id="current"></span><button id="motion"></button
-      ><a id="next" href="#work0">Scroll ↓</a>
-    </footer>
+      </div></div>
+    </section>
 
-    <dialog id="large" aria-labelledby="label">
-      <div class="row">
-        <b id="label" aria-live="polite"></b
-        ><button id="back" aria-label="Previous">←</button
-        ><button id="forward" aria-label="Next">→</button
-        ><button onclick="this.closest('dialog').close()">Close ×</button>
+    <section class="view" id="contact" aria-labelledby="contact-h">
+      <div class="col">
+        <a class="back" href="#menu"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg>Menu</a>
+        <h2 id="contact-h" tabindex="-1">Contact</h2>
+        <p class="lead">I'm open to freelance projects and full-time roles in AI/ML engineering and DevOps.</p>
+        <a class="mail" href="mailto:parthbhuskade@proton.me">parthbhuskade<wbr>@proton.me</a>
+        <p class="links"><button class="btn" type="button" id="copy">Copy address</button><span id="copied" role="status"></span></p>
+        <ul class="ways">
+          <li><a href="https://github.com/park-bit" target="_blank" rel="noopener">GitHub<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/parth-bhuskade" target="_blank" rel="noopener">LinkedIn<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a href="Parth_Bhuskade_Resume.pdf" target="_blank" rel="noopener">Résumé<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+        </ul>
       </div>
-      <img alt="" />
-      <div id="cap"></div>
-      <div id="resources"></div>
-    </dialog>
-    <dialog id="commands" aria-label="Command menu">
-      <div class="row">
-        <input
-          id="cmd"
-          placeholder="Search or type help"
-          aria-label="Search or enter command"
-          autocomplete="off"
-        /><button id="closecmd">Esc</button>
-      </div>
-      <div id="output" aria-live="polite"></div>
-    </dialog>
-    <script type="module" src="common.js"></script>
-    <script type="module" src="studio.js"></script>
-  </body>
+      <div class="stage"></div>
+    </section>
+</main>
+<div id="tag" aria-hidden="true"><b></b></div>
+<footer>
+  <p class="open">Available for freelance and full-time roles</p>
+  <p class="keys" aria-hidden="true"><span class="k-move"><kbd><svg class="i" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></kbd><kbd><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></kbd>Move</span><span class="k-open"><kbd>Enter</kbd>Open</span><span class="k-back"><kbd>Esc</kbd>Back</span></p>
+  <button type="button" id="motion" aria-pressed="true">Motion <span>on</span></button>
+  <button type="button" id="sound" aria-pressed="false">Sound <span>off</span></button>
+</footer>
+<script src="land.js"></script>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
 </html>
