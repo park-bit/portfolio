@@ -81,7 +81,7 @@
       if (!same && !how.first) link.focus({ preventScroll: true });
       if (location.hash !== '#' + art.dataset.key) history.replaceState(null, '', '#' + art.dataset.key);
     } else { light(v); if (room) room.look(v, box(v), { jump: how.first }); if (!same && !how.first) $('h2', views[v]).focus({ preventScroll: true }); }
-    document.title = (v === 'menu' ? '' : v === 'profile' || v === 'contact' ? v[0].toUpperCase() + v.slice(1) + ', ' : $('article.cur h3', views[v]).textContent + ', ') + 'Parth Bhuskade' + (v === 'menu' ? ', ML & systems engineer' : '');
+    document.title = (v === 'menu' ? '' : v === 'resume' ? 'Résumé, ' : v === 'profile' || v === 'contact' ? v[0].toUpperCase() + v.slice(1) + ', ' : $('article.cur h3', views[v]).textContent + ', ') + 'Parth Bhuskade' + (v === 'menu' ? ', ML & systems engineer' : '');
     scrollTo(0, 0);
   }
   function go(hash) {
@@ -119,7 +119,7 @@
     if (view === 'menu') { if (h) { hovering = true; if (h.id !== lit) light(h.id, h.id === 'resume' ? 'Résumé, PDF' : h.id === 'contact' ? 'Contact' : h.id === 'profile' ? 'Profile' : ''); } else hovering = false; }
   });
   canvas.addEventListener('pointerleave', () => { hovering = false; });
-  canvas.addEventListener('click', e => { const h = hit(e); if (!h) return; if (h.id === 'resume') window.open($('#menu a[data-light=resume]').href, '_blank', 'noopener'); else go(target(h)); });
+  canvas.addEventListener('click', e => { const h = hit(e); if (!h) return; go(target(h)); });
   addEventListener('pointermove', e => { if (room && e.pointerType === 'mouse') room.pointer(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
 
   $('#copy').addEventListener('click', async () => {
