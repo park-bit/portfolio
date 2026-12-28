@@ -128,7 +128,8 @@ if (menu) {
     tick();
   }
   options.forEach((item,i) => {
-    item.addEventListener('pointerenter', e => {
+    // Closing a dialog can fire pointerenter while the mouse is stationary.
+    item.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       root.classList.remove('keys');
       if (menu.contains(document.activeElement) && item !== document.activeElement) document.activeElement.blur();
