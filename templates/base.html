@@ -32,7 +32,8 @@
   {% if home %}<link rel="stylesheet" href="/static/css/menu.css?v=cuts1">{% endif %}
   <link rel="stylesheet" href="/static/css/motion.css?v=cuts1">
   {% if not home %}<link rel="stylesheet" href="/static/css/inside.css?v=cast1">{% endif %}
-  <script defer src="/static/js/main.js?v=cast2"></script>
+  <link rel="stylesheet" href="/static/css/settings.css">
+  <script defer src="/static/js/main.js?v=mix1"></script>
 </head>
 <body class="{{ 'start' if home else 'interior' }} {{ request.endpoint }}">
   <div class="environment" aria-hidden="true"></div>
@@ -61,18 +62,6 @@
     </nav>
   </footer>
   {% endif %}
-  <dialog id="settings" aria-labelledby="settings-title">
-    <div class="window-title">
-      <h2 id="settings-title">Settings</h2>
-      <button class="dismiss" aria-label="Close settings" autofocus>{{ icon('close') }}</button>
-    </div>
-    <button class="scene-setting" data-scene-toggle type="button">Menu print <span><span data-location>Scarlet</span> {{ icon('arrow') }}</span></button>
-    <button type="button" role="switch" aria-checked="false" data-option="audio">Menu sounds <span aria-hidden="true"></span></button>
-    <button type="button" role="switch" aria-checked="false" data-option="motion">Reduce motion <span aria-hidden="true"></span></button>
-    <small class="system-note" hidden>Reduced motion is enabled on this device.</small>
-    <button type="button" role="switch" aria-checked="false" data-option="contrast">High contrast <span aria-hidden="true"></span></button>
-    <button type="button" role="switch" aria-checked="false" data-option="screen" hidden>Fullscreen <span aria-hidden="true"></span></button>
-    <div class="dialog-actions"><button class="reset">Restore defaults</button><button class="dismiss action">Done {{ icon('enter') }}</button></div>
-  </dialog>
+  {% include 'settings.html' %}
 </body>
 </html>

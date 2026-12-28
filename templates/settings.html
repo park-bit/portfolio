@@ -1,0 +1,30 @@
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="mix-stage">
+    <button class="dismiss mix-close" aria-label="Close settings">{{ icon('close') }}</button>
+    <div class="technician">
+      <img src="/static/img/mixer.webp" alt="" width="1122" height="1402" loading="lazy">
+      <h2 id="settings-title" aria-label="Settings"><span aria-hidden="true">Set</span><span aria-hidden="true">tings</span></h2>
+    </div>
+    <div class="mix-board">
+      <div class="meter" aria-hidden="true">{% for height in [3,6,4,7,5,3,4,2,3,5,7,6,4,3,5,6,3,1,4,6,5,4,7,5,6,3,4,2,4,6,3,2] %}<i style="--level:{{ height }};--beat:{{ loop.index % 5 }}"></i>{% endfor %}</div>
+      <button class="mix-row" data-scene-toggle autofocus>
+        Menu print <strong data-location>Scarlet</strong>
+      </button>
+      {% for key, label in [('audio','Menu sounds'), ('motion','Reduce motion'), ('contrast','High contrast'), ('screen','Fullscreen')] %}
+      <button class="mix-row" role="switch" aria-checked="false" data-option="{{ key }}" {% if key == 'screen' %}hidden{% endif %}>
+        {{ label }} <strong aria-hidden="true"></strong>
+      </button>
+      {% if key == 'motion' %}<small class="system-note" hidden>Reduced motion is enabled on this device.</small>{% endif %}
+      {% endfor %}
+      <div class="mix-actions">
+        <button class="reset">Restore defaults</button>
+        <button class="dismiss">Done {{ icon('enter') }}</button>
+      </div>
+    </div>
+    <div class="mix-keys" aria-hidden="true">
+      <span><kbd>{{ icon('up') }}</kbd><kbd>{{ icon('down') }}</kbd> Navigate</span>
+      <span><kbd>{{ icon('enter') }}</kbd> Select</span>
+      <span><kbd>Esc</kbd> Back</span>
+    </div>
+  </div>
+</dialog>

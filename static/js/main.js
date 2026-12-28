@@ -71,10 +71,48 @@ async function toggle(key) {
   tick(true);
 }
 for (const button of document.querySelectorAll('[data-settings]')) {
-  button.addEventListener('click', () => { settings.showModal(); tick(true); });
+  button.addEventListener('click', () => { settings.showModal(); settings.scrollTop = 0; tick(true); });
 }
 for (const button of document.querySelectorAll('[data-scene-toggle]')) button.onclick = changeScene;
 for (const button of settings.querySelectorAll('[data-option]')) button.onclick = () => toggle(button.dataset.option);
+// Keep the choice under keyboard control until the pointer actually moves.
+const mixRows = [...settings.querySelectorAll('.mix-row')];
+function cue(row) {
+  if (row.classList.contains('cued')) return;
+  for (const other of mixRows) other.classList.toggle('cued', other === row);
+  tick();
+}
+mixRows.forEach(row => {
+  row.addEventListener('focus', () => cue(row));
+  row.addEventListener('pointermove', e => {
+    if (!row.disabled && e.pointerType !== 'touch') cue(row);
+  });
+  row.addEventListener('click', () => cue(row));
+});
+settings.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const choices = [...settings.querySelectorAll('.mix-board button:not([hidden]):enabled')];
+  const current = choices.indexOf(e.target);
+  const next = {
+    ArrowUp: current <= 0 ? choices.length - 1 : current - 1,
+    ArrowDown: (current + 1) % choices.length,
+    Home: 0, End: choices.length - 1
+  }[e.key];
+  if (next !== undefined) {
+    e.preventDefault();
+    choices[next].focus();
+  } else if (['ArrowLeft','ArrowRight'].includes(e.key) && mixRows.includes(e.target)) {
+    e.preventDefault();
+    if (!e.repeat) e.target.click();
+  } else if (e.key === 'Enter' && mixRows.includes(e.target)) {
+    const row = settings.querySelector('.cued');
+    if (row && row !== e.target && !row.disabled && !row.hidden) {
+      e.preventDefault();
+      row.focus();
+      row.click();
+    }
+  }
+});
 for (const button of settings.querySelectorAll('.dismiss')) button.onclick = () => settings.close();
 settings.addEventListener('click', e => {
   if (e.target !== settings) return;
