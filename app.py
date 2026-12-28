@@ -15,6 +15,7 @@ app = Flask(__name__, static_folder="site", static_url_path="")
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "park-bit")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 CONTACT_EMAIL = "parthbhuskade@proton.me"
+DISCORD_MENTION_ID = "761809603670441994"
 ALLOWED_ORIGINS = {"https://park-bit.github.io"}
 CACHE_TTL = 3600
 
@@ -156,14 +157,14 @@ def api_contact():
             )
         )
 
-    lines = ["**Portfolio contact**", f"{name} <{email}>"]
+    lines = [f"<@{DISCORD_MENTION_ID}> **Portfolio contact**", f"{name} <{email}>"]
     if subject:
         lines.append(subject)
     lines.append(message)
 
     webhook_payload = {
         "content": "\n".join(lines)[:2000],
-        "allowed_mentions": {"parse": []},
+        "allowed_mentions": {"users": [DISCORD_MENTION_ID]},
     }
 
     try:
