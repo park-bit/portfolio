@@ -131,8 +131,9 @@
   /* ---------- contact ---------- */
   const form = $('#contact-form'), send = $('button', form), status = $('#contact-status');
   const fields = $$('input, textarea', form);
-  // Pages needs the absolute action, which also works without JavaScript.
-  const endpoint = location.hostname === 'park-bit.github.io' ? form.action : '/api/contact';
+  // Static copies need the final API URL because preflight requests cannot follow redirects.
+  const endpoint = location.protocol === 'file:' || location.hostname === 'park-bit.github.io'
+    ? form.action : '/api/contact';
   const fallback = 'Unable to send. Please email parthbhuskade@proton.me.';
   form.addEventListener('input', () => { status.textContent = ''; });
   form.addEventListener('submit', async e => {
@@ -144,6 +145,7 @@
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
